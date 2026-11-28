@@ -65,7 +65,7 @@ export default function PropertyBooking({ slug, name }: { slug: string; name: st
 
         <CheckAvailabilityWidget variant="stack" fixedPropertySlug={slug} />
 
-        <p className="text-xs text-center text-charcoal-muted mt-4 mb-1">Book direct with Ritumbhara {"—"} no OTA booking fees</p>
+        {hostexId ? null : <p className="text-xs text-center text-charcoal-muted mt-4 mb-1">Book direct with Ritumbhara {"—"} no OTA booking fees</p>}
         <a href="#before-you-book" className="flex items-center justify-center min-h-[44px] text-xs font-semibold text-burgundy underline decoration-burgundy/30 underline-offset-4 hover-fine:decoration-burgundy">
           Check-in, cancellation &amp; FAQs
         </a>
