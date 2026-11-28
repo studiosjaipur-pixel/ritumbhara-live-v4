@@ -32,6 +32,11 @@ export default function AvailabilityDialog() {
 
   if (!open) return null;
 
+  // Opened from the header on a property page: book that stay.
+  const pathProperty = !detail.property && !detail.destination && pathname && pathname.startsWith("/properties/")
+    ? pathname.split("/")[2]
+    : undefined;
+
   return (
     <div className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center">
       <div className="absolute inset-0 bg-charcoal/55 backdrop-blur-[2px] rb-fade" onClick={close} aria-hidden="true" />
@@ -54,12 +59,12 @@ export default function AvailabilityDialog() {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </button>
         </div>
-        <p className="text-sm text-charcoal-soft mb-5">Pick your dates and we&rsquo;ll check with the team. You&rsquo;ll get a direct reply, not a call centre.</p>
+        <p className="text-sm text-charcoal-soft mb-5">Pick your dates to see live prices and book direct.</p>
         <CheckAvailabilityWidget
           key={openCount}
           variant="stack"
           defaultDestination={detail.destination}
-          fixedPropertySlug={detail.property}
+          fixedPropertySlug={detail.property || pathProperty}
         />
         <p className="text-center text-sm text-charcoal-soft mt-4">
           Prefer to talk? <a href="tel:+919503002629" className="font-semibold text-burgundy underline decoration-burgundy/30 underline-offset-4">+91 95030 02629</a>

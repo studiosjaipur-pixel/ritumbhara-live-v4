@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useId, useState } from "react";
+import { HostexQuote, fetchHostexQuote, hostexCheckoutUrl, hostexSearchPath } from "@/lib/hostex";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { destinations } from "@/config/destinations.config";
@@ -10,9 +11,10 @@ import { useTrip } from "@/lib/useTrip";
 import { formatLong, nightsBetween, plural, todayISO, tripSummary, validateDates } from "@/lib/trip";
 import DateGuestFields, { fieldClass, labelClass } from "@/components/DateGuestFields";
 
-// The site's main booking control. Visitors pick a stay, dates and guests; the dates are remembered across pages
-// and the button opens WhatsApp with everything pre-filled, so the team can answer with real availability.
-// (This website does not take reservations or payments; the room's own booking page is offered alongside.)
+// The site's main booking control. Visitors pick a stay, dates and guests; the dates are remembered across pages.
+// When the stay is on Hostex, the form checks live price and availability and the button goes straight to Hostex
+// checkout with dates and guests filled in. With "Any stay" it opens our /book results for those dates.
+// Stays not on Hostex (and unavailable dates) fall back to WhatsApp with everything pre-filled.
 //
 // variant "hero" / "inline": a framed card for page sections. "stack": no frame, for dialogs and side panels.
 // fixedPropertySlug: used on a property page, where the stay is already known.
@@ -54,6 +56,25 @@ export default function CheckAvailabilityWidget({
   const guests = fixedProperty && fixedProperty.maxGuests ? Math.min(trip.guests, fixedProperty.maxGuests) : trip.guests;
   const dateError = validateDates(trip.checkIn, trip.checkOut, today);
   const hasRange = !!(trip.checkIn && trip.checkOut && trip.checkOut > trip.checkIn);
+
+  // Direct booking on Hostex.
+  const hostexId = selectedStay ? selectedStay.hostexListingId : undefined;
+  const anyHostexHere = destinationStays.some(function (p) { return !!p.hostexListingId; });
+  const canQuote = !!hostexId && hasRange && !dateError;
+  const [quote, setQuote] = useState<{ key: string; status: "loading" | "ready" | "error"; data?: HostexQuote }>({ key: "", status: "loading" });
+  const quoteKey = canQuote ? [hostexId, trip.checkIn, trip.checkOut, guests].join("|") : "";
+  useEffect(function () {
+    if (!quoteKey || !hostexId) return;
+    const ctrl = new AbortController();
+    setQuote({ key: quoteKey, status: "loading" });
+    const t = setTimeout(function () {
+      fetchHostexQuote(hostexId, trip.checkIn, trip.checkOut, guests, ctrl.signal)
+        .then(function (data) { setQuote({ key: quoteKey, status: "ready", data: data }); })
+        .catch(function () { if (!ctrl.signal.aborted) setQuote({ key: quoteKey, status: "error" }); });
+    }, 250);
+    return function () { clearTimeout(t); ctrl.abort(); };
+  }, [quoteKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  const q = quote.key === quoteKey ? quote : { key: quoteKey, status: "loading" as const, data: undefined };
 
   // Does the group fit? Uses capacities listed on the booking engine only; unknown capacities are never assumed.
   const pool = selectedStay ? [selectedStay] : destinationStays;
@@ -144,27 +165,93 @@ export default function CheckAvailabilityWidget({
         {fitNote && !dateError ? <p className="text-charcoal-muted text-xs mt-1">{fitNote}</p> : null}
       </div>
 
-      {dateError ? (
-        <button type="button" aria-disabled="true" onClick={function () { document.getElementById(uid + "-dest")?.focus(); }} className={ctaClass + " opacity-60 cursor-not-allowed"}>
-          Fix the dates above to continue
-        </button>
-      ) : (
-        <a
-          href={buildWhatsAppUrl(buildMessage(), waRef)}
-          // Context for click tracking (components/WhatsAppClickTracker.tsx). Booking details only, no personal data.
-          data-wa-ref={waRef}
-          data-wa-cta="availability"
-          data-wa-destination={selectedStay ? selectedStay.slug : destinationSlug}
-          data-wa-check-in={trip.checkIn}
-          data-wa-check-out={trip.checkOut}
-          data-wa-guests={String(guests)}
-          target="_blank"
-          rel="noopener"
-          className={ctaClass}
-        >
-          Check Availability via WhatsApp
-        </a>
-      )}
+      {(function () {
+        if (dateError) {
+          return (
+            <button type="button" aria-disabled="true" onClick={function () { document.getElementById(uid + "-dest")?.focus(); }} className={ctaClass + " opacity-60 cursor-not-allowed"}>
+              Fix the dates above to continue
+            </button>
+          );
+        }
+        const waLink = (label: string, primary: boolean) => (
+          <a
+            href={buildWhatsAppUrl(buildMessage(), waRef)}
+            // Context for click tracking (components/WhatsAppClickTracker.tsx). Booking details only, no personal data.
+            data-wa-ref={waRef}
+            data-wa-cta="availability"
+            data-wa-destination={selectedStay ? selectedStay.slug : destinationSlug}
+            data-wa-check-in={trip.checkIn}
+            data-wa-check-out={trip.checkOut}
+            data-wa-guests={String(guests)}
+            target="_blank"
+            rel="noopener"
+            className={primary ? ctaClass : "flex items-center justify-center min-h-[44px] mt-1 text-sm font-semibold text-burgundy underline decoration-burgundy/30 underline-offset-4 hover-fine:decoration-burgundy"}
+          >
+            {label}
+          </a>
+        );
+
+        // A specific Hostex stay: live price, then straight to Hostex checkout.
+        if (hostexId) {
+          if (!hasRange) {
+            return (
+              <>
+                <button type="button" aria-disabled="true" className={ctaClass + " opacity-60 cursor-not-allowed"}>Choose dates to book</button>
+                {waLink("Or ask us on WhatsApp", false)}
+              </>
+            );
+          }
+          if (q.status === "loading") {
+            return <button type="button" aria-disabled="true" aria-busy="true" className={ctaClass + " opacity-80 cursor-wait"}>Checking live price…</button>;
+          }
+          if (q.status === "ready" && q.data && q.data.available && q.data.ratePlanId) {
+            return (
+              <>
+                <p className="text-sm text-charcoal mb-2">
+                  <span className="font-display text-[1.35rem]">{"₹" + q.data.totalStr}</span>
+                  <span className="text-charcoal-soft">{" total · ₹" + q.data.averageStr + " / night"}</span>
+                </p>
+                <a
+                  href={hostexCheckoutUrl(hostexId, q.data.ratePlanId, trip.checkIn, trip.checkOut, guests)}
+                  data-book-cta="hostex-checkout"
+                  data-book-property={selectedStay ? selectedStay.slug : ""}
+                  className={ctaClass}
+                >
+                  Book now
+                </a>
+                {waLink("Questions first? Ask us on WhatsApp", false)}
+              </>
+            );
+          }
+          if (q.status === "ready") {
+            return (
+              <>
+                <p role="status" className="text-sm text-burgundy font-medium mb-2">Not available for these dates. Try other dates, or ask us for options.</p>
+                {waLink("Ask on WhatsApp", true)}
+              </>
+            );
+          }
+          // Couldn't reach Hostex: let them pick on the booking page instead.
+          return (
+            <>
+              <Link href={hostexSearchPath(trip.checkIn, trip.checkOut, guests)} className={ctaClass}>Continue to booking</Link>
+              {waLink("Or ask us on WhatsApp", false)}
+            </>
+          );
+        }
+
+        // Any stay in a destination with Hostex stays: open our booking results for these dates.
+        if (!selectedStay && anyHostexHere && hasRange) {
+          return (
+            <>
+              <Link href={hostexSearchPath(trip.checkIn, trip.checkOut, guests)} data-book-cta="hostex-search" className={ctaClass}>See available stays &amp; prices</Link>
+              {waLink("Or ask us on WhatsApp", false)}
+            </>
+          );
+        }
+
+        return waLink("Check Availability via WhatsApp", true);
+      })()}
 
       {fixedProperty && fixedProperty.hostexListingId ? null : fixedProperty ? (
         <a
@@ -175,13 +262,15 @@ export default function CheckAvailabilityWidget({
         >
           {fixedProperty.hotelSpiderBookingUrl ? "Check Live Price & Book" : "Browse Bookable Rooms"}
         </a>
-      ) : destination ? (
+      ) : destination && !fixedProperty ? (
         <Link href={"/destinations/" + destination.slug} className="flex items-center justify-center min-h-[44px] mt-1 text-sm font-semibold text-burgundy underline decoration-burgundy/30 underline-offset-4 hover-fine:decoration-burgundy transition-colors">
           {"See all stays in " + destination.name + " →"}
         </Link>
       ) : null}
 
-      <p className="text-xs text-center text-charcoal-muted mt-3">We reply directly {"—"} no OTA fees, real-time human answers</p>
+      <p className="text-xs text-center text-charcoal-muted mt-3">
+        {hostexId || anyHostexHere ? "Book direct with Ritumbhara \u2014 no OTA fees" : "We reply directly \u2014 no OTA fees, real-time human answers"}
+      </p>
     </div>
   );
 }
