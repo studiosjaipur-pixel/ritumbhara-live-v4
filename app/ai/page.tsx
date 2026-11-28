@@ -133,7 +133,7 @@ export default function AiPage() {
       <section className="ai-mesh pt-14 lg:pt-20 pb-16 lg:pb-28">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
           <div>
-            <p className={eyebrow}><span aria-hidden className="w-1.5 h-1.5 rounded-full bg-burgundy" />Now opening to hosts across India</p>
+            <p className={eyebrow}><span aria-hidden className="w-1.5 h-1.5 rounded-full bg-burgundy" />Ritumbhara AI · Software for hosts · Now opening across India</p>
             <h1 className="text-[2.5rem] sm:text-[3.2rem] lg:text-[4.2rem] text-charcoal mb-6">
               Run more rentals with <span className="ai-grad">less chasing</span>
             </h1>
@@ -145,6 +145,7 @@ export default function AiPage() {
               <a href="#how-it-works" className={btnGhost}>See how it works</a>
             </div>
             <p className="text-sm text-charcoal-muted">Works with Airbnb, Booking.com, Agoda and WhatsApp</p>
+            <p className="text-sm text-charcoal-muted mt-2">A separate product from the Ritumbhara team. Looking for a place to stay? <Link href="/destinations" className="underline underline-offset-2">Browse our stays</Link>.</p>
           </div>
           <HeroChat />
         </div>

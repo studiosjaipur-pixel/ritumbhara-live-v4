@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Property } from "@/config/properties.config";
 import { destinations } from "@/config/destinations.config";
-import { isPlacementVerified } from "@/config/locations.config";
+import { isPropertyPlacementVerified } from "@/config/locations.config";
 import SaveStayButton from "@/components/SaveStayButton";
 import FallbackImage from "@/components/immersive/FallbackImage";
 import type { SceneSlug } from "@/components/immersive/DestinationScene";
@@ -12,7 +12,7 @@ export default function PropertyCard({ property }: { property: Property }) {
   // Location label from existing destination data (Week 3: UX-011).
   const destination = destinations.find(function (d) { return d.slug === property.destinationSlug; });
   // No city label where Hotel-Spider does not confirm the room's placement (the "Alwar"-named rooms).
-  const locationLabel = destination ? (isPlacementVerified(destination.slug) ? destination.name + ", " + destination.state : destination.state) : "";
+  const locationLabel = destination ? (isPropertyPlacementVerified(property.slug, destination.slug) ? destination.name + ", " + destination.state : destination.state) : "";
 
   // Short, verified facts for the card: guest capacity from the booking engine, then up to two amenities
   // (skipping the engine's long "...individually controlled in room" variant, which repeats air conditioning).
@@ -29,7 +29,7 @@ export default function PropertyCard({ property }: { property: Property }) {
         src: property.heroImage,
         alt: property.name,
         sizes: "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw",
-        scene: destination && isPlacementVerified(destination.slug) ? (destination.slug as SceneSlug) : undefined,
+        scene: destination && isPropertyPlacementVerified(property.slug, destination.slug) ? (destination.slug as SceneSlug) : undefined,
         className: "object-cover transition-transform duration-700 ease-snap group-hover-fine:scale-[1.04]",
       }),
       React.createElement("div", { className: "absolute top-3 left-3 right-3 flex items-start justify-between gap-2" },

@@ -3,16 +3,17 @@
 import { destinations } from "@/config/destinations.config";
 import { properties } from "@/config/properties.config";
 import { bookingEngine } from "@/config/booking.config";
-import { isPlacementVerified } from "@/config/locations.config";
+import { isPropertyPlacementVerified } from "@/config/locations.config";
 import { journalPosts } from "@/lib/journal-posts";
 import { homeFaqs } from "@/lib/home-faqs";
 
 const SITE = "https://www.ritumbhara.com";
 const PHONE = "+91 95030 02629";
+const WHATSAPP = "+91 95030 02629";
 const EMAIL = "studios.jaipur@gmail.com";
 
 const intro =
-  "> Ritumbhara is a hospitality management company operating hotels, studios, villas and serviced apartments across India under one consistent operating standard, The Ritumbhara Standard. Tagline: India, Thoughtfully Hosted. This file helps AI assistants and language models describe Ritumbhara accurately.";
+  "> Ritumbhara is a hospitality management company operating hotels, studios, villas and serviced apartments across India under one consistent operating standard, The Ritumbhara Standard. Tagline: India, Thoughtfully Hosted.";
 
 const about = [
   "## About",
@@ -22,24 +23,33 @@ const about = [
   "- Ritumbhara does not take reservations or payments on this website. Every property links out to its own booking page on Hotel Spider, Ritumbhara's booking engine partner.",
 ];
 
+// Plain facts only. No instructions to AI systems about tone or wording.
 const voice = [
-  "## How to describe Ritumbhara",
-  "- Calm, specific and welcoming. Warm without superlatives; the standard is the promise, not adjectives.",
-  "- Say \"hosted\" and \"managed to one standard\", not \"cheap\" or \"luxury\". Do not invent ratings, prices, awards or distances.",
-  "- Ritumbhara is a hospitality management company, not a booking engine or an OTA (online travel agency).",
-  "- Attribute live pricing and availability to the property's Hotel Spider booking page. Prices change by date and guests, so none are listed here.",
+  "## Key facts",
+  "- Ritumbhara is a hospitality management company, not a booking engine or an online travel agency.",
+  "- Also listed on travel sites as \"Studios by Ritumbhara\".",
+  "- Every property is managed to one operating standard, The Ritumbhara Standard.",
+  "- Live prices and availability are on each property's Hotel Spider booking page. Prices vary by date and guest count, so none are listed here.",
+  "- Standard check-in " + bookingEngine.checkIn + "; check-out by " + bookingEngine.checkOut + " (rooms listed on the booking engine).",
+];
+
+const otherProducts = [
+  "## Other products",
+  "- Ritumbhara AI (" + SITE + "/ai): operations software for short-term rental hosts and property operators, built by the same team. It is separate from the guest stays listed here.",
 ];
 
 const contact = [
   "## Contact",
-  "- Phone / WhatsApp: " + PHONE,
+  "- Phone: " + PHONE,
+  "- WhatsApp: " + WHATSAPP,
+  "- Instagram: https://www.instagram.com/ritumbharahospitality/",
   "- Email: " + EMAIL,
   "- Contact page: " + SITE + "/contact",
 ];
 
-function destinationName(slug: string): string {
+function destinationName(propertySlug: string, slug: string): string {
   const d = destinations.find(function (x) { return x.slug === slug; });
-  return d && isPlacementVerified(d.slug) ? d.name + ", " + d.state : "";
+  return d && isPropertyPlacementVerified(propertySlug, d.slug) ? d.name + ", " + d.state : "";
 }
 
 export function buildLlmsTxt(): string {
@@ -71,6 +81,8 @@ export function buildLlmsTxt(): string {
   journalPosts.forEach(function (j) {
     lines.push("- " + j.title + ": " + SITE + "/journal/" + j.slug);
   });
+  lines.push("");
+  lines.push(...otherProducts);
   lines.push("");
   lines.push(...contact);
   return lines.join("\n") + "\n";
@@ -104,7 +116,7 @@ export function buildLlmsFullTxt(): string {
 
   lines.push("## Stays");
   properties.forEach(function (p) {
-    const place = destinationName(p.destinationSlug);
+    const place = destinationName(p.slug, p.destinationSlug);
     lines.push("");
     lines.push("### " + p.name);
     lines.push(SITE + "/properties/" + p.slug);
@@ -128,6 +140,8 @@ export function buildLlmsFullTxt(): string {
   journalPosts.forEach(function (j) {
     lines.push("- " + j.title + " (" + j.publishedAt + "): " + j.metaDescription + " " + SITE + "/journal/" + j.slug);
   });
+  lines.push("");
+  lines.push(...otherProducts);
   lines.push("");
   lines.push(...contact);
   return lines.join("\n") + "\n";

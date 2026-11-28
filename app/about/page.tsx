@@ -6,7 +6,7 @@ import type { Faq } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import FaqSection from "@/components/FaqSection";
 
-const aboutTitle = "Our Story & FOCO Property Management";
+const aboutTitle = "About Us: Hosted Stays Across Rajasthan";
 const aboutDescription = "Ritumbhara is a hospitality management company built to bring one consistent standard to hotels, studios, villas and serviced apartments across India.";
 
 export const metadata = {

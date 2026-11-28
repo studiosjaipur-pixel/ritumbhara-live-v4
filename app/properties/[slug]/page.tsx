@@ -3,7 +3,7 @@ import Image from "next/image";
 import { properties } from "@/config/properties.config";
 import { destinations } from "@/config/destinations.config";
 import { testimonials } from "@/config/testimonials.config";
-import { getLocationDetails, isPlacementVerified } from "@/config/locations.config";
+import { getLocationDetails, isPropertyPlacementVerified } from "@/config/locations.config";
 import { bookingEngine } from "@/config/booking.config";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -29,24 +29,25 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const params = await props.params;
   const property = properties.find(function (p) { return p.slug === params.slug; });
   if (!property) return {};
-  const title = property.name;
+  const title = property.seoTitle || property.name;
+  const description = property.seoDescription || property.description;
   return {
     title: title,
-    description: property.description,
+    description: description,
     alternates: { canonical: "/properties/" + property.slug },
     openGraph: {
       type: "website",
       locale: "en_IN",
       siteName: "Ritumbhara",
       title: title,
-      description: property.description,
+      description: description,
       url: "/properties/" + property.slug,
       images: [{ url: property.heroImage }],
     },
     twitter: {
       card: "summary_large_image",
       title: title,
-      description: property.description,
+      description: description,
       images: [property.heroImage],
     },
   };
@@ -59,9 +60,12 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
   const destination = destinations.find(function (d) { return d.slug === property.destinationSlug; });
   // Hotel-Spider does not confirm where the "Alwar"-named rooms are, so their pages make no city claim:
   // no destination name, area, distances, destination links or destination-matched testimonial.
-  const placementVerified = !!destination && isPlacementVerified(destination.slug);
+  const placementVerified = !!destination && isPropertyPlacementVerified(property.slug, destination.slug);
   const placeDestination = placementVerified ? destination : undefined;
   const matchingTestimonial = placeDestination ? testimonials.find(function (t) { return t.location.toLowerCase() === placeDestination.name.toLowerCase(); }) : undefined;
+
+  const schemaLocation = placeDestination ? getLocationDetails(property.slug, placeDestination.slug) : undefined;
+  const engineCheckIn = bookingEngine.checkIn.split(/\s*\u2013\s*|\s*-\s*/)[0];
 
   const lodgingSchema = {
     "@context": "https://schema.org",
@@ -73,13 +77,25 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
     email: property.contact.email,
     url: "https://www.ritumbhara.com/properties/" + property.slug,
     address: placeDestination
-      ? { "@type": "PostalAddress", addressLocality: placeDestination.name, addressRegion: placeDestination.state, addressCountry: "IN" }
+      ? {
+          "@type": "PostalAddress",
+          streetAddress: schemaLocation && schemaLocation.streetAddress ? schemaLocation.streetAddress : undefined,
+          addressLocality: schemaLocation && schemaLocation.locality ? schemaLocation.locality : placeDestination.name,
+          addressRegion: placeDestination.state,
+          addressCountry: "IN",
+        }
       : property.bookingEngineListed
         ? { "@type": "PostalAddress", postalCode: "302022", addressLocality: "Jaipur", addressRegion: "Rajasthan", addressCountry: "IN" }
         : undefined,
     amenityFeature: property.amenities.map(function (a) {
       return { "@type": "LocationFeatureSpecification", name: a, value: true };
     }),
+    // Booking-engine terms apply only to rooms listed there.
+    checkinTime: property.bookingEngineListed ? engineCheckIn : undefined,
+    checkoutTime: property.bookingEngineListed ? bookingEngine.checkOut : undefined,
+    occupancy: property.maxGuests ? { "@type": "QuantitativeValue", maxValue: property.maxGuests, unitText: "guests" } : undefined,
+    numberOfRooms: property.bedrooms,
+    sameAs: property.googleBusinessProfile ? [property.googleBusinessProfile] : undefined,
     // Verified facts only: the managing company and the property's existing Hotel Spider booking page.
     parentOrganization: { "@type": "Organization", "@id": "https://www.ritumbhara.com/#organization", name: "Ritumbhara", url: "https://www.ritumbhara.com" },
     potentialAction: property.hotelSpiderBookingUrl ? { "@type": "ReserveAction", target: property.hotelSpiderBookingUrl } : undefined,
