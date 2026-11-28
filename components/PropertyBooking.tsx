@@ -6,6 +6,7 @@ import { useTrip } from "@/lib/useTrip";
 import { formatDayMonth, formatLong, nightsBetween, plural } from "@/lib/trip";
 import { useModal } from "@/lib/useModal";
 import CheckAvailabilityWidget from "@/components/CheckAvailabilityWidget";
+import { HostexBookingWidget } from "@/components/HostexWidget";
 
 // The booking side of a property page.
 // Desktop: a sticky card with dates, guests and the booking buttons.
@@ -13,7 +14,8 @@ import CheckAvailabilityWidget from "@/components/CheckAvailabilityWidget";
 // chosen dates and opens the same controls in a sheet, so booking is always one tap away.
 export default function PropertyBooking({ slug, name }: { slug: string; name: string }) {
   const property = properties.find(function (p) { return p.slug === slug; });
-  const hasRoomLink = !!(property && property.hotelSpiderBookingUrl);
+  const hostexId = property ? property.hostexListingId : undefined;
+  const hasRoomLink = !!(property && (property.hotelSpiderBookingUrl || hostexId));
   const [trip] = useTrip();
   const [cardVisible, setCardVisible] = useState(true);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -54,11 +56,19 @@ export default function PropertyBooking({ slug, name }: { slug: string; name: st
           <p className="text-xs font-semibold text-sage mb-1">Price per night</p>
           <p className="font-display text-[1.45rem] leading-tight text-charcoal mb-1">{hasRoomLink ? "Live price for your dates" : "Price on request"}</p>
           <p className="text-sm text-charcoal-soft leading-snug">
-            {hasRoomLink
+            {hostexId
+              ? "Pick your dates below to see the price in ₹ and send a booking request. Rates change with dates and availability."
+              : hasRoomLink
               ? "Shown in ₹ on our booking page for your dates and number of guests, before you pay. Rates change with dates and availability."
               : "This stay isn’t on our online booking engine — message us on WhatsApp with your dates for a price."}
           </p>
         </div>
+
+        {hostexId ? (
+          <div className="mb-5">
+            <HostexBookingWidget listingId={hostexId} />
+          </div>
+        ) : null}
 
         <CheckAvailabilityWidget variant="stack" fixedPropertySlug={slug} />
 
@@ -132,6 +142,11 @@ export default function PropertyBooking({ slug, name }: { slug: string; name: st
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
               </button>
             </div>
+            {hostexId ? (
+              <div className="mb-5">
+                <HostexBookingWidget listingId={hostexId} />
+              </div>
+            ) : null}
             <CheckAvailabilityWidget variant="stack" fixedPropertySlug={slug} />
           </div>
         </div>

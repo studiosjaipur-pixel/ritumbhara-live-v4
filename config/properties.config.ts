@@ -26,6 +26,9 @@ export interface Property {
   // Room-specific Hotel-Spider link. Omitted when the room is not listed on the engine (Oct 2026 check);
   // the page then offers a WhatsApp enquiry and the engine's general page instead of a broken room link.
   hotelSpiderBookingUrl?: string;
+  // Hostex direct-booking listing ID (Booking Site "ritumbhara.com"). When set, the property page shows the
+  // Hostex booking widget instead of the Hotel-Spider link.
+  hostexListingId?: string;
   contact: { phone: string; email: string };
   featured: boolean;
 }
@@ -38,6 +41,7 @@ export const properties: Property[] = [
   {
     name: "Studio 925",
     slug: "studio-925",
+    hostexListingId: "124487",
     seoTitle: "Studio 925, Serviced Studio in Jagatpura, Jaipur",
     seoDescription: "A compact, well-appointed studio for 2 at Urban Suites, Mahal Road, Jagatpura, Jaipur. Check-in from 1 PM. See photos, amenities and live rates.",
     bedrooms: 1,
@@ -68,6 +72,7 @@ export const properties: Property[] = [
   {
     name: "Studio 711",
     slug: "studio-711",
+    hostexListingId: "124482",
     seoTitle: "Studio 711, Studio for 2 in Jeerota, Jaipur",
     seoDescription: "A comfortable studio for 2 in Jeerota village, Jaipur, suited to short and extended stays. See photos, amenities and live rates.",
     bedrooms: 1,
@@ -94,6 +99,7 @@ export const properties: Property[] = [
   {
     name: "Studio 909",
     slug: "studio-909",
+    hostexListingId: "124488",
     seoTitle: "Studio 909, Studio for 2 in Jeerota, Jaipur",
     seoDescription: "A studio for 2 in Jeerota village, Jaipur, managed to The Ritumbhara Standard. Message us on WhatsApp for availability and rates.",
     bedrooms: 1,
@@ -109,6 +115,7 @@ export const properties: Property[] = [
   {
     name: "Studio 1210",
     slug: "studio-1210",
+    hostexListingId: "124490",
     seoTitle: "Studio 1210, Studio for 2 in Jeerota, Jaipur",
     seoDescription: "A studio for 2 in Jeerota village, Jaipur, managed to The Ritumbhara Standard. Check-in from 1 PM. See photos, amenities and live rates.",
     bedrooms: 1,
@@ -131,6 +138,7 @@ export const properties: Property[] = [
   {
     name: "Studio 1212",
     slug: "studio-1212",
+    hostexListingId: "124483",
     seoTitle: "Studio 1212, Studio for 2 in Jeerota, Jaipur",
     seoDescription: "A studio for 2 in Jeerota village, Jaipur, managed to The Ritumbhara Standard. Check-in from 1 PM. See amenities and live rates.",
     bedrooms: 1,
@@ -148,6 +156,7 @@ export const properties: Property[] = [
   {
     name: "Apartment 813",
     slug: "apartment-813",
+    hostexListingId: "124476",
     googleBusinessProfile: "https://share.google/wYfcGPeVmdeTrY6Ns",
     seoTitle: "Apartment 813, 3-Bedroom Apartment in Alwar",
     seoDescription: "A spacious three-bedroom serviced apartment at Wonder Megacity, Alwar, for up to 6 guests, suited to longer stays and small groups.",
@@ -181,6 +190,7 @@ export const properties: Property[] = [
   {
     name: "Studio 502 Alwar",
     slug: "studio-502-alwar",
+    hostexListingId: "124477",
     seoTitle: "Studio 502 Alwar, Compact Studio for 2",
     seoDescription: "A compact studio for up to 2 guests, managed to The Ritumbhara Standard. Check-in from 1 PM. Message us on WhatsApp for availability.",
     bedrooms: 1,
@@ -198,6 +208,7 @@ export const properties: Property[] = [
   {
     name: "Studio 807 Alwar",
     slug: "studio-807-alwar",
+    hostexListingId: "124478",
     googleBusinessProfile: "https://share.google/wYfcGPeVmdeTrY6Ns",
     seoTitle: "Studio 807, Studio for 2 in Wonder Megacity, Alwar",
     seoDescription: "A studio for 2 at Wonder Megacity, Alwar, managed to The Ritumbhara Standard. Message us on WhatsApp for availability and details.",
@@ -214,6 +225,7 @@ export const properties: Property[] = [
   {
     name: "Studio 808 Alwar",
     slug: "studio-808-alwar",
+    hostexListingId: "124481",
     seoTitle: "Studio 808 Alwar, Studio with Kitchenette",
     seoDescription: "A well-equipped studio with a kitchenette, for up to 2 guests. Check-in from 1 PM. See photos, amenities and live rates.",
     bedrooms: 1,
@@ -236,6 +248,7 @@ export const properties: Property[] = [
   {
     name: "Studio 603 Alwar",
     slug: "studio-603-alwar",
+    hostexListingId: "124475",
     seoTitle: "Studio 603 Alwar, Couple-Friendly Studio",
     seoDescription: "A couple-friendly studio with fast wifi and a Juliet balcony, for up to 2 guests. Check-in from 1 PM. See photos, amenities and live rates.",
     bedrooms: 1,
@@ -264,6 +277,7 @@ export const properties: Property[] = [
   {
     name: "Villa 65 Sariska",
     slug: "villa-65-sariska",
+    hostexListingId: "124480",
     googleBusinessProfile: "https://share.google/pN8yut0oQxkMQVqa6",
     seoTitle: "Villa 65, 6-Guest Villa near Sariska Tiger Reserve",
     seoDescription: "A six-guest villa in Alwar district near Sariska Tiger Reserve, managed to The Ritumbhara Standard. Message us on WhatsApp for availability.",
