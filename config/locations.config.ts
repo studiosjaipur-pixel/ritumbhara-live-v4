@@ -8,10 +8,16 @@
 // - Studio 925: owner confirmed (Oct 2026) it is at Urban Suites by BluSalzz Jaipur, Mahal Road, Jagatpura, Jaipur.
 //   Only those words are used: no street number, PIN code, landmark, distances or map pin.
 // - Villa 65 Sariska: the /stays-in-sariska guide (Sariska has a single property).
-// - Alwar-named rooms: placement not verified (see unverifiedPlacementDestinations below).
+// - Alwar-named rooms: placement not verified (see unverifiedPlacementDestinations below), except
+//   Apartment 813 and Studio 807 Alwar: owner confirmed (Nov 2026) both are at Wonder Megacity, Alwar.
+//   Only those words are used: no street number, PIN code, distances or map pin.
 
 export interface LocationDetails {
   area: string;
+  // Street-level part of the area, for schema.org streetAddress. Only owner-confirmed wording.
+  streetAddress?: string;
+  // City for schema.org addressLocality.
+  locality?: string;
   summary: string;
   gettingThere: string[];
   nearby: string[];
@@ -26,6 +32,8 @@ export interface LocationDetails {
 export const destinationLocations: Record<string, LocationDetails> = {
   jaipur: {
     area: "Karolan Ka Barh, Jeerota village, Jaipur",
+    streetAddress: "Karolan Ka Barh, Jeerota village",
+    locality: "Jaipur",
     summary: "About 19 km from central Jaipur",
     gettingThere: [
       "Jaipur International Airport (JAI, Sanganer): around 15 km, about a 26-minute drive",
@@ -49,7 +57,26 @@ export const propertyLocations: Record<string, LocationDetails> = {
   // Owner-confirmed (Oct 2026). Not in Karolan Ka Barh like the other Jaipur studios. No map or distances (unverified).
   "studio-925": {
     area: "Urban Suites by BluSalzz Jaipur, Mahal Road, Jagatpura, Jaipur",
+    streetAddress: "Urban Suites by BluSalzz Jaipur, Mahal Road, Jagatpura",
+    locality: "Jaipur",
     summary: "Jagatpura, Jaipur",
+    gettingThere: [],
+    nearby: [],
+  },
+  // Owner-confirmed (Nov 2026). No map or distances (unverified).
+  "apartment-813": {
+    area: "Wonder Megacity, Alwar",
+    streetAddress: "Wonder Megacity",
+    locality: "Alwar",
+    summary: "Message us on WhatsApp for directions",
+    gettingThere: [],
+    nearby: [],
+  },
+  "studio-807-alwar": {
+    area: "Wonder Megacity, Alwar",
+    streetAddress: "Wonder Megacity",
+    locality: "Alwar",
+    summary: "Message us on WhatsApp for directions",
     gettingThere: [],
     nearby: [],
   },
@@ -85,4 +112,11 @@ export const unverifiedPlacementDestinations: string[] = ["alwar"];
 
 export function isPlacementVerified(destinationSlug: string): boolean {
   return unverifiedPlacementDestinations.indexOf(destinationSlug) === -1;
+}
+
+// Individual properties whose placement the owner has confirmed even though their destination is unverified.
+export const verifiedPlacementProperties: string[] = ["apartment-813", "studio-807-alwar"];
+
+export function isPropertyPlacementVerified(propertySlug: string, destinationSlug: string): boolean {
+  return isPlacementVerified(destinationSlug) || verifiedPlacementProperties.indexOf(propertySlug) !== -1;
 }

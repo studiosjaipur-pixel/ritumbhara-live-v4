@@ -15,17 +15,13 @@ export default function robots() {
                                   "ClaudeBot",
                                   "Claude-User",
                                   "Claude-SearchBot",
-                                  "anthropic-ai",
                                   "Google-Extended",
                                   "Applebot-Extended",
-                                  "CCBot",
-                                  "Bytespider",
                                   "Amazonbot",
                                 ],
                       allow: "/",
             },
                 ],
           sitemap: "https://www.ritumbhara.com/sitemap.xml",
-          host: "https://www.ritumbhara.com",
     };
 }

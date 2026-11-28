@@ -5,7 +5,7 @@ import { socialMetadata } from "@/lib/seo";
 import JournalExplorer from "@/components/JournalExplorer";
 
 const journalTitle = "Journal: Jaipur, Alwar & Sariska Travel Guides";
-const journalDescription = "Travel guides for Jaipur, Alwar, and Sariska \u2014 from Ritumbhara.";
+const journalDescription = "Travel guides for Jaipur, Alwar and Sariska: when to go, where to stay, day trips and itineraries, from the Ritumbhara team.";
 
 export const metadata = {
   title: journalTitle,

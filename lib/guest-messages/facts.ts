@@ -1,6 +1,6 @@
 import { bookingEngine } from "../../config/booking.config";
 import { INTELLISTAY_ROOM_MAPPINGS, type IntellistayRoomMapping } from "../../config/guestMessages.config";
-import { getLocationDetails, isPlacementVerified, type LocationDetails } from "../../config/locations.config";
+import { getLocationDetails, isPropertyPlacementVerified, type LocationDetails } from "../../config/locations.config";
 import { properties, type Property } from "../../config/properties.config";
 import type { NormalizedBooking, NormalizedRoom } from "../intellistay/types";
 
@@ -56,7 +56,7 @@ export function stayFacts(booking: NormalizedBooking | null, mappings?: Intellis
   const property = propertyForBooking(booking, mappings);
   if (!property) return EMPTY;
   const engine = property.bookingEngineListed === true;
-  const location = isPlacementVerified(property.destinationSlug) ? getLocationDetails(property.slug, property.destinationSlug) || null : null;
+  const location = isPropertyPlacementVerified(property.slug, property.destinationSlug) ? getLocationDetails(property.slug, property.destinationSlug) || null : null;
   return {
     property: property,
     propertyName: property.name,

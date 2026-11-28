@@ -41,8 +41,8 @@ const sans = localFont({
 });
 
 const siteUrl = "https://www.ritumbhara.com";
-const siteTitle = "Ritumbhara | India, Thoughtfully Hosted";
-const siteDescription = "Hotels, villas, serviced apartments and boutique stays across India, each one managed to the same exacting standard.";
+const siteTitle = "Studios & Villas in Jaipur, Alwar & Sariska | Ritumbhara";
+const siteDescription = "Serviced studios, apartments and villas in Jaipur, Alwar and Sariska, each managed to The Ritumbhara Standard. See stays and live rates.";
 
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),
@@ -88,6 +88,8 @@ const organizationSchema = {
     "@type": "Organization",
     "@id": siteUrl + "/#organization",
     name: "Ritumbhara",
+    // Name used on travel-site listings, so search engines and assistants match them to this business.
+    alternateName: ["Studios by Ritumbhara"],
     slogan: "India, Thoughtfully Hosted",
     url: siteUrl,
     logo: siteUrl + "/brand/ritumbhara-logo-square.png",
@@ -98,6 +100,16 @@ const organizationSchema = {
     contactPoint: [
       { "@type": "ContactPoint", telephone: "+91-9503002629", email: "studios.jaipur@gmail.com", contactType: "customer service" },
         ],
+    telephone: "+91-9503002629",
+    // Owner-confirmed profiles only (Nov 2026): Instagram and the three Google Business Profiles
+    // (Ashadeep Rainbow Studios, Jagatpura, Jaipur; Wonder Megacity Studios & 3BHK Penthouse, Alwar; Villa 65 Sariska).
+    // Add LinkedIn and OTA listing URLs here once confirmed.
+    sameAs: [
+      "https://www.instagram.com/ritumbharahospitality/",
+      "https://share.google/iHc1TO4vVOuMxeVXZ",
+      "https://share.google/wYfcGPeVmdeTrY6Ns",
+      "https://share.google/pN8yut0oQxkMQVqa6",
+    ],
 };
 
 const websiteSchema = {

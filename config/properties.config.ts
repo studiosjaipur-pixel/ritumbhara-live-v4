@@ -15,6 +15,14 @@ export interface Property {
   // Maximum guests as shown on the booking engine.
   maxGuests?: number;
   description: string;
+  // Search title and meta description (the site adds " | Ritumbhara"). Facts only: from this config,
+  // locations.config.ts or the owner. Falls back to name/description when unset.
+  seoTitle?: string;
+  seoDescription?: string;
+  // Bedrooms, for schema numberOfRooms. Set only when known.
+  bedrooms?: number;
+  // Owner-confirmed Google Business Profile for this stay, used as schema sameAs.
+  googleBusinessProfile?: string;
   // Room-specific Hotel-Spider link. Omitted when the room is not listed on the engine (Oct 2026 check);
   // the page then offers a WhatsApp enquiry and the engine's general page instead of a broken room link.
   hotelSpiderBookingUrl?: string;
@@ -30,6 +38,9 @@ export const properties: Property[] = [
   {
     name: "Studio 925",
     slug: "studio-925",
+    seoTitle: "Studio 925, Serviced Studio in Jagatpura, Jaipur",
+    seoDescription: "A compact, well-appointed studio for 2 at Urban Suites, Mahal Road, Jagatpura, Jaipur. Check-in from 1 PM. See photos, amenities and live rates.",
+    bedrooms: 1,
     destinationSlug: "jaipur",
     propertyType: "Studio",
     heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u69e76a5fdc6b9/03u69e8535df276f.jpg",
@@ -57,6 +68,9 @@ export const properties: Property[] = [
   {
     name: "Studio 711",
     slug: "studio-711",
+    seoTitle: "Studio 711, Studio for 2 in Jeerota, Jaipur",
+    seoDescription: "A comfortable studio for 2 in Jeerota village, Jaipur, suited to short and extended stays. See photos, amenities and live rates.",
+    bedrooms: 1,
     destinationSlug: "jaipur",
     propertyType: "Studio",
     heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u69e76aad7f1e5/03u69e8594b05bd2.jpg",
@@ -80,6 +94,9 @@ export const properties: Property[] = [
   {
     name: "Studio 909",
     slug: "studio-909",
+    seoTitle: "Studio 909, Studio for 2 in Jeerota, Jaipur",
+    seoDescription: "A studio for 2 in Jeerota village, Jaipur, managed to The Ritumbhara Standard. Message us on WhatsApp for availability and rates.",
+    bedrooms: 1,
     destinationSlug: "jaipur",
     propertyType: "Studio",
     heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u69e76b0ca1fb0/03u69e855a8f3a9b.jpg",
@@ -92,6 +109,9 @@ export const properties: Property[] = [
   {
     name: "Studio 1210",
     slug: "studio-1210",
+    seoTitle: "Studio 1210, Studio for 2 in Jeerota, Jaipur",
+    seoDescription: "A studio for 2 in Jeerota village, Jaipur, managed to The Ritumbhara Standard. Check-in from 1 PM. See photos, amenities and live rates.",
+    bedrooms: 1,
     destinationSlug: "jaipur",
     propertyType: "Studio",
     heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u69eb353651b26/03u69f0546a11173.jpg",
@@ -111,6 +131,9 @@ export const properties: Property[] = [
   {
     name: "Studio 1212",
     slug: "studio-1212",
+    seoTitle: "Studio 1212, Studio for 2 in Jeerota, Jaipur",
+    seoDescription: "A studio for 2 in Jeerota village, Jaipur, managed to The Ritumbhara Standard. Check-in from 1 PM. See amenities and live rates.",
+    bedrooms: 1,
     destinationSlug: "jaipur",
     propertyType: "Studio",
     heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u69eb3760dfbec/03u69f0554772bec.jpg",
@@ -125,6 +148,10 @@ export const properties: Property[] = [
   {
     name: "Apartment 813",
     slug: "apartment-813",
+    googleBusinessProfile: "https://share.google/wYfcGPeVmdeTrY6Ns",
+    seoTitle: "Apartment 813, 3-Bedroom Apartment in Alwar",
+    seoDescription: "A spacious three-bedroom serviced apartment at Wonder Megacity, Alwar, for up to 6 guests, suited to longer stays and small groups.",
+    bedrooms: 3,
     destinationSlug: "alwar",
     propertyType: "Serviced Apartment",
     heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u6a51d29f9cdb9/03u6a521621d163f.JPG",
@@ -154,6 +181,9 @@ export const properties: Property[] = [
   {
     name: "Studio 502 Alwar",
     slug: "studio-502-alwar",
+    seoTitle: "Studio 502 Alwar, Compact Studio for 2",
+    seoDescription: "A compact studio for up to 2 guests, managed to The Ritumbhara Standard. Check-in from 1 PM. Message us on WhatsApp for availability.",
+    bedrooms: 1,
     destinationSlug: "alwar",
     propertyType: "Studio",
     heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u6a350e6c634a6/03u6a35158cdef6d.JPG",
@@ -168,6 +198,10 @@ export const properties: Property[] = [
   {
     name: "Studio 807 Alwar",
     slug: "studio-807-alwar",
+    googleBusinessProfile: "https://share.google/wYfcGPeVmdeTrY6Ns",
+    seoTitle: "Studio 807, Studio for 2 in Wonder Megacity, Alwar",
+    seoDescription: "A studio for 2 at Wonder Megacity, Alwar, managed to The Ritumbhara Standard. Message us on WhatsApp for availability and details.",
+    bedrooms: 1,
     destinationSlug: "alwar",
     propertyType: "Studio",
     heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u6a5dcaa9e1652/03u6a5dcc7b711cb.JPG",
@@ -180,6 +214,9 @@ export const properties: Property[] = [
   {
     name: "Studio 808 Alwar",
     slug: "studio-808-alwar",
+    seoTitle: "Studio 808 Alwar, Studio with Kitchenette",
+    seoDescription: "A well-equipped studio with a kitchenette, for up to 2 guests. Check-in from 1 PM. See photos, amenities and live rates.",
+    bedrooms: 1,
     destinationSlug: "alwar",
     propertyType: "Studio",
     heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u6a5dcad54c09f/03u6a5dcba05615b.JPG",
@@ -199,6 +236,9 @@ export const properties: Property[] = [
   {
     name: "Studio 603 Alwar",
     slug: "studio-603-alwar",
+    seoTitle: "Studio 603 Alwar, Couple-Friendly Studio",
+    seoDescription: "A couple-friendly studio with fast wifi and a Juliet balcony, for up to 2 guests. Check-in from 1 PM. See photos, amenities and live rates.",
+    bedrooms: 1,
     destinationSlug: "alwar",
     propertyType: "Studio",
     heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u69e76a80a033e/03u69ef5ca58b1e0.JPG",
@@ -224,10 +264,14 @@ export const properties: Property[] = [
   {
     name: "Villa 65 Sariska",
     slug: "villa-65-sariska",
+    googleBusinessProfile: "https://share.google/pN8yut0oQxkMQVqa6",
+    seoTitle: "Villa 65, 6-Guest Villa near Sariska Tiger Reserve",
+    seoDescription: "A six-guest villa in Alwar district near Sariska Tiger Reserve, managed to The Ritumbhara Standard. Message us on WhatsApp for availability.",
     destinationSlug: "sariska",
     propertyType: "Villa",
     heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u6a2269dc57865/03u6a226bf5c08ad.jpg",
     amenities: [], // previous list was not verified on the booking engine
+    maxGuests: 6, // owner-confirmed (Nov 2026)
     description: "A six-guest villa near Sariska Tiger Reserve.",
     // Room ID 03u6a2269dc57865 is not listed on the Hotel-Spider engine (verified Oct 2026), so no room link.
     contact: { phone: "+91 9503002629", email: "studios.jaipur@gmail.com" },
