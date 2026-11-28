@@ -12,9 +12,11 @@ function hasDarkHero(pathname: string) {
   return pathname === "/" || pathname.indexOf("/properties/") === 0 || pathname.indexOf("/destinations/") === 0;
 }
 
-const navLinks = [
+const navLinks: { href: string; label: string; wideOnly?: boolean }[] = [
   { href: "/#standard", label: "The Standard" },
   { href: "/destinations", label: "Stays" },
+  // wideOnly: hidden in the desktop bar below 1280px, where it would push the header buttons off-screen.
+  { href: "/book", label: "Book a Stay", wideOnly: true },
   { href: "/experiences", label: "Experiences" },
   { href: "/about", label: "Our Story" },
   { href: "/ai", label: "Ritumbhara AI" },
@@ -76,7 +78,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={linkBase + linkTone + (active ? "after:scale-x-100" : "after:scale-x-0 hover-fine:after:scale-x-100")}
+                className={(link.wideOnly ? "hidden xl:inline-flex " : "") + linkBase + linkTone + (active ? "after:scale-x-100" : "after:scale-x-0 hover-fine:after:scale-x-100")}
               >
                 {link.label}
               </Link>
