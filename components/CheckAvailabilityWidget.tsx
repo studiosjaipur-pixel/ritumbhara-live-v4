@@ -166,7 +166,7 @@ export default function CheckAvailabilityWidget({
         </a>
       )}
 
-      {fixedProperty ? (
+      {fixedProperty && fixedProperty.hostexListingId ? null : fixedProperty ? (
         <a
           href={fixedProperty.hotelSpiderBookingUrl || bookingEngine.generalUrl}
           target="_blank"
