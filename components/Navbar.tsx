@@ -15,6 +15,7 @@ function hasDarkHero(pathname: string) {
 const navLinks = [
   { href: "/#standard", label: "The Standard" },
   { href: "/destinations", label: "Stays" },
+  { href: "/book", label: "Book a Stay" },
   { href: "/experiences", label: "Experiences" },
   { href: "/about", label: "Our Story" },
   { href: "/ai", label: "Ritumbhara AI" },
