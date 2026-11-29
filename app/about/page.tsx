@@ -35,7 +35,7 @@ const faqs: Faq[] = [
   },
   {
     question: "Where does Ritumbhara operate?",
-    answer: "Jaipur and Alwar in Rajasthan, and near Sariska Tiger Reserve in Alwar district. Agra, Uttar Pradesh, is the next destination.",
+    answer: "Jaipur and Alwar in Rajasthan, and near Sariska Tiger Reserve in Alwar district.",
   },
   {
     question: "How do I become a Ritumbhara partner?",
@@ -71,7 +71,7 @@ export default function AboutPage() {
                                    React.createElement("div", { className: "grid sm:grid-cols-2 gap-x-10 lg:gap-x-16 gap-y-10 lg:gap-y-14 mt-10 lg:mt-14" },
                                                              React.createElement("section", null,
                                                                                  React.createElement("h2", { className: "text-[1.6rem] leading-tight text-charcoal mb-2" }, "Where we operate today"),
-                                                                                 React.createElement("p", { className: "text-[15px] text-charcoal-soft leading-relaxed mb-2" }, "Ritumbhara hosts guests in Jaipur and Alwar, Rajasthan, and near Sariska Tiger Reserve in Alwar district. Today the portfolio is studios, serviced apartments and a villa. Agra, Uttar Pradesh, is next."),
+                                                                                 React.createElement("p", { className: "text-[15px] text-charcoal-soft leading-relaxed mb-2" }, "Ritumbhara hosts guests in Jaipur and Alwar, Rajasthan, and near Sariska Tiger Reserve in Alwar district. Today the portfolio is studios, serviced apartments and a villa."),
                                                                                  React.createElement(Link, { href: "/destinations", className: linkClass + " inline-flex items-center min-h-[44px]" }, "Browse destinations")
                                                                                ),
                                                              React.createElement("section", null,

@@ -5,11 +5,11 @@ import Link from "next/link";
 import { destinations } from "@/config/destinations.config";
 
 // Marker positions are stylized, illustrative placements -- NOT a precise
-// lat/long projection. Jaipur, Alwar, Sariska and Agra sit close together in
+// lat/long projection. Jaipur, Alwar and Sariska sit close together in
 // real-world geography, so plotting their true coordinates on a small card
 // caused every marker (and label) to collapse into one unreadable cluster.
 // These positions preserve each destination's correct relative direction
-// (e.g. Agra stays easternmost, Alwar stays northernmost, Jaipur stays
+// (e.g. Alwar stays northernmost, Jaipur stays
 // southwest) while spreading them out enough to stay legible. Swap for a
 // library such as react-simple-maps with a proper GeoJSON/TopoJSON source
 // if pixel-accurate cartography is ever needed.
@@ -23,7 +23,6 @@ const markerPositions: MarkerPosition[] = [
   { slug: "jaipur", leftPercent: 20, topPercent: 75 },
   { slug: "alwar", leftPercent: 58, topPercent: 22 },
   { slug: "sariska", leftPercent: 40, topPercent: 48 },
-  { slug: "agra", leftPercent: 80, topPercent: 50 },
   ];
 
 export default function IndiaMap() {

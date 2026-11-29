@@ -13,7 +13,7 @@ import FaqSection from "@/components/FaqSection";
 import StayFinder from "@/components/StayFinder";
 
 const destinationsTitle = "Stays in Jaipur, Alwar & Sariska";
-const destinationsDescription = "Studios, serviced apartments and a villa managed by Ritumbhara in Jaipur, Alwar and Sariska, Rajasthan, with Agra coming soon.";
+const destinationsDescription = "Studios, serviced apartments and a villa managed by Ritumbhara in Jaipur, Alwar and Sariska, Rajasthan.";
 
 export const metadata = {
     title: destinationsTitle,
@@ -38,10 +38,6 @@ const faqs: Faq[] = [
   {
     question: "How far are the Jaipur studios from the airport and railway stations?",
     answer: "Most of our Jaipur studios are in Karolan Ka Barh, Jeerota village, about 19 km from central Jaipur. Jaipur International Airport is around 15 km away (about 26 minutes by car), Getor Jagatpura Railway Station about 7 to 8 km, and Gandhinagar Jaipur Station about 10 to 12 km. Studio 925 is at a different address, in Jagatpura, so these distances do not apply to it.",
-  },
-  {
-    question: "Is Ritumbhara open in Agra?",
-    answer: "Not yet. Agra, Uttar Pradesh, is our next destination. You can register your interest on the Agra page to hear when stays open.",
   },
   {
     question: "Can I book through this website?",
@@ -77,7 +73,7 @@ export default function DestinationsPage() {
                                    React.createElement(JsonLd, { data: itemListSchema("Ritumbhara stays", properties.map(function (p) { return { name: p.name, path: "/properties/" + p.slug }; })) }),
                                    React.createElement(JsonLd, { data: faqSchema(faqs) }),
                                    React.createElement("h1", { className: "text-[2.6rem] lg:text-[3.5rem] text-charcoal mb-4" }, "Destinations"),
-                                   React.createElement("p", { className: "text-charcoal-soft max-w-2xl mb-12 pb-6 border-b border-line leading-relaxed" }, "Studios, serviced apartments and a villa in Jaipur, Alwar and Sariska, Rajasthan, each managed to the Ritumbhara Standard. Agra, Uttar Pradesh, is coming soon."),
+                                   React.createElement("p", { className: "text-charcoal-soft max-w-2xl mb-12 pb-6 border-b border-line leading-relaxed" }, "Studios, serviced apartments and a villa in Jaipur, Alwar and Sariska, Rajasthan, each managed to the Ritumbhara Standard."),
                                    React.createElement("div", { className: "grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 sm:gap-y-10" },
                                                              destinations.map(function (d) {
                                                                        return React.createElement(Link, { key: d.slug, href: "/destinations/" + d.slug, className: "group grid grid-cols-[108px_1fr] gap-4 items-start sm:flex sm:flex-col sm:gap-0" },
@@ -111,9 +107,7 @@ export default function DestinationsPage() {
                                                                                  ], "/stays-in-sariska", "Sariska travel guide")
                                                                                ),
                                                              React.createElement("p", { className: "mt-8 text-[15px] text-charcoal-soft leading-relaxed" },
-                                                                                 "Agra, Uttar Pradesh, is next. ",
-                                                                                 React.createElement(Link, { href: "/destinations/agra", className: linkClass }, "Register your interest in Agra"),
-                                                                                 ". Not sure where to base yourself? Read ",
+                                                                                 "Not sure where to base yourself? Read ",
                                                                                  React.createElement(Link, { href: "/journal/jaipur-alwar-sariska-rajasthan-itinerary", className: linkClass }, "Jaipur, Alwar, or Sariska: Choosing Your Base for a Rajasthan Trip"),
                                                                                  "."
                                                                                )

@@ -18,7 +18,7 @@ const intro =
 const about = [
   "## About",
   "- Ritumbhara manages guest experience, cleanliness, hospitality, interior design, technology, housekeeping, service, local experiences, safety and communication identically across every property it operates, regardless of property type or size.",
-  "- Current operational destinations: Jaipur and Alwar (Rajasthan), and Sariska (Alwar district). Agra, Uttar Pradesh is an upcoming destination.",
+  "- Current operational destinations: Jaipur and Alwar (Rajasthan), and Sariska (Alwar district).",
   "- Property types managed include Studios, Serviced Apartments and Villas, with Hotels, Resorts and additional categories planned as the portfolio grows.",
   "- Ritumbhara does not take reservations or payments on this website. Every property links out to its own booking page on Hotel Spider, Ritumbhara's booking engine partner.",
 ];
