@@ -7,6 +7,7 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import WhatsAppClickTracker from "@/components/WhatsAppClickTracker";
 import AvailabilityDialog from "@/components/AvailabilityDialog";
 import PageEnhancer from "@/components/PageEnhancer";
+import Analytics from "@/components/Analytics";
 import SearchPalette, { SearchItem } from "@/components/SearchPalette";
 import ShortlistDrawer, { ShortlistStay } from "@/components/ShortlistDrawer";
 import { properties } from "@/config/properties.config";
@@ -157,7 +158,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                                                              React.createElement(AvailabilityDialog, null),
                                                              React.createElement(ShortlistDrawer, { stays: shortlistStays }),
                                                              React.createElement(SearchPalette, { items: searchItems }),
-                                                             React.createElement(PageEnhancer, null)
+                                                             React.createElement(PageEnhancer, null),
+                                                             React.createElement(Analytics, null)
                                                            )
                                  );
 }

@@ -4,6 +4,7 @@ import { sign } from "@/lib/payu";
 import { properties } from "@/config/properties.config";
 import { bookingEngine } from "@/config/booking.config";
 import { WHATSAPP_BASE_URL } from "@/lib/whatsapp";
+import PurchaseTracker from "@/components/PurchaseTracker";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Booking confirmed", robots: { index: false, follow: false } };
@@ -29,6 +30,7 @@ export default async function ConfirmedPage(props: { searchParams: Promise<Recor
   const wa = WHATSAPP_BASE_URL + "?text=" + encodeURIComponent("Hi, I just paid for " + name + " (" + v("in") + " to " + v("out") + "). Payment ref " + v("t") + (code ? ", booking " + code : "") + ".");
   return (
     <main className="min-h-[100svh] pt-32 lg:pt-36 pb-16 px-6 max-w-xl mx-auto w-full">
+      <PurchaseTracker txnId={v("t")} value={Math.round(Number(v("a")) || 0)} stay={v("stay")} />
       <p className="text-4xl mb-3" aria-hidden="true">✓</p>
       <h1 className="text-[2.2rem] leading-tight text-charcoal mb-2">{code ? "You’re booked!" : "Payment received"}</h1>
       <p className="text-charcoal-soft mb-6">
