@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 const faqs: Faq[] = [
   {
     question: "How do I make a reservation?",
-    answer: "Open any property page and use Book Now to reach that property's secure booking page on Hotel Spider. To check availability first, message us on WhatsApp using the link on this page.",
+    answer: "Open any property page, pick your dates to see the live price, then use Book Now to pay securely through PayU. To check availability first, message us on WhatsApp using the link on this page.",
   },
   {
     question: "What should I include when I message about availability?",

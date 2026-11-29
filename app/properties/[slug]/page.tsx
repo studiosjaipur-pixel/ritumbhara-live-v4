@@ -70,6 +70,8 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
   const matchingTestimonial = placeDestination ? testimonials.find(function (t) { return t.location.toLowerCase() === placeDestination.name.toLowerCase(); }) : undefined;
 
   const schemaLocation = placeDestination ? getLocationDetails(property.slug, placeDestination.slug) : undefined;
+  // Site-wide stay terms apply to every stay bookable on this website (via Hostex/PayU) or on the old engine.
+  const termsApply = !!(property.bookingEngineListed || property.hostexListingId);
   const engineCheckIn = bookingEngine.checkIn.split(/\s*\u2013\s*|\s*-\s*/)[0];
 
   const lodgingSchema = {
@@ -94,8 +96,8 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
       return { "@type": "LocationFeatureSpecification", name: a, value: true };
     }),
     // Booking-engine terms apply only to rooms listed there.
-    checkinTime: property.bookingEngineListed ? engineCheckIn : undefined,
-    checkoutTime: property.bookingEngineListed ? bookingEngine.checkOut : undefined,
+    checkinTime: termsApply ? engineCheckIn : undefined,
+    checkoutTime: termsApply ? bookingEngine.checkOut : undefined,
     occupancy: property.maxGuests ? { "@type": "QuantitativeValue", maxValue: property.maxGuests, unitText: "guests" } : undefined,
     numberOfRooms: property.bedrooms,
     sameAs: property.googleBusinessProfile ? [property.googleBusinessProfile] : undefined,
@@ -139,7 +141,7 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
   // Common guest questions (UX-007, UX-010). Answers use only verified site data; anything not yet
   // published (check-in/out times, cancellation terms, house rules) is a WhatsApp prompt, not an answer.
   // Stay terms verified on the Hotel-Spider booking engine; shown only for rooms listed there (UX-002/UX-007 data).
-  const stayTerms: { label: string; value: string; wide?: boolean }[] = property.bookingEngineListed
+  const stayTerms: { label: string; value: string; wide?: boolean }[] = termsApply
     ? [
         ...(property.maxGuests ? [{ label: "Guests", value: "Up to " + property.maxGuests + " guests" }] : []),
         { label: "Check-in", value: bookingEngine.checkIn },
@@ -170,7 +172,7 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
   });
   faqItems.push({
     q: "What are the check-in and check-out times, cancellation terms and house rules?",
-    a: property.bookingEngineListed
+    a: termsApply
       ? "Check-in is " + bookingEngine.checkIn + " and check-out is by " + bookingEngine.checkOut + ". " + bookingEngine.cancellation + " For house rules, message us on WhatsApp."
       : "Message us on WhatsApp and we'll confirm the check-in and check-out times, cancellation terms and house rules for your dates before you book.",
   });
