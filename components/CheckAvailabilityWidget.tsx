@@ -159,7 +159,7 @@ export default function CheckAvailabilityWidget({
         {dateError ? (
           <p role="alert" className="text-burgundy font-medium">{dateError}</p>
         ) : (
-          <p className="text-charcoal-soft">{hasRange || trip.checkIn ? tripSummary({ ...trip, guests: guests }) : "Add dates to get an exact answer, or send guests only and we’ll suggest dates."}</p>
+          <p className="text-charcoal-soft">{hasRange || trip.checkIn ? tripSummary({ ...trip, guests: guests }) : (hostexId ? "Tap your check-in and check-out dates to see the total." : "Add dates to get an exact answer, or send guests only and we’ll suggest dates.")}</p>
         )}
         {fitNote && !dateError ? <p className="text-charcoal-muted text-xs mt-1">{fitNote}</p> : null}
       </div>
