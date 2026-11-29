@@ -10,6 +10,8 @@ import { hostexCheckoutUrl } from "@/lib/hostex";
 import { useHostexQuote } from "@/lib/useHostexQuote";
 import { todayISO } from "@/lib/trip";
 
+const PAYU_ON = process.env.NEXT_PUBLIC_PAYU_ENABLED === "1" || process.env.NEXT_PUBLIC_PAYU_ENABLED === "true";
+
 // The booking side of a property page.
 // Desktop: a sticky card with dates, guests and the booking buttons.
 // Phones: the same card sits in the page, and a bottom bar (hidden while the card is on screen) shows the
@@ -40,12 +42,14 @@ export default function PropertyBooking({ slug, name }: { slug: string; name: st
   const ref = makeWhatsAppRef("PROP", slug);
   const hasRange = !!(trip.checkIn && trip.checkOut && trip.checkOut > trip.checkIn);
   const guests = property && property.maxGuests ? Math.min(trip.guests, property.maxGuests) : trip.guests;
-  // Phone bar: once dates are picked, show the live price and go straight to Hostex checkout.
+  // Phone bar: once dates are picked, show the live price and go straight to checkout (our own PayU page when it's on, else Hostex).
   const [today, setToday] = useState("");
   useEffect(function () { setToday(todayISO()); }, []);
   const quote = useHostexQuote(hostexId, trip.checkIn, trip.checkOut, guests, hasRange && !!today && trip.checkIn >= today);
   const bookUrl = hostexId && quote.status === "ready" && quote.data && quote.data.available && quote.data.ratePlanId
-    ? hostexCheckoutUrl(hostexId, quote.data.ratePlanId, trip.checkIn, trip.checkOut, guests)
+    ? PAYU_ON
+      ? "/checkout?" + new URLSearchParams({ stay: slug, in: trip.checkIn, out: trip.checkOut, g: String(guests) }).toString()
+      : hostexCheckoutUrl(hostexId, quote.data.ratePlanId, trip.checkIn, trip.checkOut, guests)
     : "";
   const barText = (hasRange ? formatDayMonth(trip.checkIn) + " \u2192 " + formatDayMonth(trip.checkOut) : trip.checkIn ? "From " + formatDayMonth(trip.checkIn) : "Add dates") + " \u00B7 " + plural(guests, "guest");
   let quick = "Hi, I'd like to check availability for " + name;
@@ -124,7 +128,7 @@ export default function PropertyBooking({ slug, name }: { slug: string; name: st
           <a
             href={bookUrl}
             tabIndex={cardVisible ? -1 : 0}
-            data-book-cta="hostex-checkout-bar"
+            data-book-cta={PAYU_ON ? "payu-checkout-bar" : "hostex-checkout-bar"}
             data-book-property={slug}
             className="shrink-0 min-h-[48px] px-5 flex items-center bg-burgundy text-ivory text-sm font-semibold rounded-sm active:scale-[0.97] transition-transform"
           >

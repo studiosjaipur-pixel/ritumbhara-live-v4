@@ -24,7 +24,8 @@ export default async function FeaturedStays({ stays }: { stays: Property[] }) {
         const guests = (h && h.guests) || p.maxGuests;
         const facts = [
           guests ? plural(guests, "guest") : "",
-          h && h.bedrooms !== undefined ? plural(h.bedrooms, "bedroom") : "",
+          // Our own bedroom count wins: Hostex reports 1 for some multi-bedroom stays.
+          p.bedrooms !== undefined ? plural(p.bedrooms, "bedroom") : h && h.bedrooms !== undefined ? plural(h.bedrooms, "bedroom") : "",
           h && h.beds ? plural(h.beds, "bed") : "",
           h && h.baths !== undefined ? plural(h.baths, "bath") : "",
         ].filter(Boolean);
