@@ -30,7 +30,7 @@ function Chip({ active, onClick, children, count }: { active: boolean; onClick: 
 // Filterable list of every stay: pick a destination, a type and the number of guests, and the cards update
 // straight away. Capacities are the ones listed on the booking engine; stays with no listed capacity stay in the
 // list rather than being hidden by a guess.
-export default function StayFinder() {
+export default function StayFinder({ photos }: { photos?: Record<string, string> }) {
   const [dest, setDest] = useState("");
   const [type, setType] = useState("");
   const [trip, update] = useTrip();
@@ -122,7 +122,7 @@ export default function StayFinder() {
       {results.length > 0 ? (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8 sm:gap-y-12">
           {results.map(function (p) {
-            return <PropertyCard key={p.slug} property={p} />;
+            return <PropertyCard key={p.slug} property={p} photo={photos ? photos[p.slug] : undefined} />;
           })}
         </div>
       ) : (

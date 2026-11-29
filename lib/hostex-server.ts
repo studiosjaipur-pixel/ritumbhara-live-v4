@@ -38,3 +38,14 @@ export async function getHostexCardData(listingId: string): Promise<HostexCardDa
     return null;
   }
 }
+
+// Hostex cover photo for each stay, keyed by our property slug (stays without one are left out).
+export async function getHostexPhotos(list: { slug: string; hostexListingId?: string }[]): Promise<Record<string, string>> {
+  const out: Record<string, string> = {};
+  await Promise.all(list.map(async function (p) {
+    if (!p.hostexListingId) return;
+    const d = await getHostexCardData(p.hostexListingId);
+    if (d && d.photo) out[p.slug] = d.photo;
+  }));
+  return out;
+}
