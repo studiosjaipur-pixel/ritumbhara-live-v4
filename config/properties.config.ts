@@ -302,9 +302,9 @@ export const properties: Property[] = [
     destinationSlug: "jaipur",
     propertyType: "Studio",
     heroImage: "https://bs-image.myhostex.com/listing_images/d1cd1d3a-ea70-48be-8270-f0717518643f.png/w1440",
-    amenities: [],
+    amenities: ["City skyline view", "Kitchen", "Wifi – 43 Mbps", "Dedicated workspace", "Free parking on premises", "Private patio or balcony", "AC – split-type ductless system", "Ceiling fan", "Heating", "HDTV with Netflix", "Books and reading material", "Hairdryer", "Shampoo", "Body soap", "Shower gel", "Hot water", "Bidet", "Cleaning products", "Free washer – In building", "Free dryer – In building", "Iron", "Clothes drying rack", "Hangers", "Clothes storage: wardrobe", "Bed linen", "Extra pillows and blankets", "Fridge", "Mini fridge", "Freezer", "Microwave", "Oven", "Cooking basics", "Crockery and cutlery", "Dining table", "Private entrance", "Shared back garden – Fully fenced", "Outdoor dining area", "Outdoor playground", "Free on-street parking", "Lift", "Shared gym in building", "Window guards", "Paid cot – available upon request", "Smoke alarm", "Carbon monoxide alarm", "Fire extinguisher", "First aid kit", "Exterior security cameras on property", "Self check-in", "Building staff", "Daily housekeeping", "Breakfast", "Luggage drop-off allowed", "Long-term stays allowed", "Pets allowed", "Launderette nearby"], // from the Airbnb listing (Nov 2026)
     maxGuests: 2, // per the Hostex listing (Nov 2026)
-    description: "A romantic studio with a Juliet balcony, near Bombay Hospital, for up to 2 guests in Jaipur.",
+    description: "A romantic retreat for two. Sip morning chai on your Juliet balcony, unwind on the rooftop and settle into a well-appointed studio in Ashadeep Rainbow, near Bombay Hospital and JECRC, Jaipur. Queen bed with fresh linens, fast wifi, a smart TV with streaming, a kitchenette, AC and daily housekeeping. Gated, with free parking and 24/7 security.",
     contact: { phone: "+91 9503002629", email: "studios.jaipur@gmail.com" },
     featured: false,
   },
@@ -318,9 +318,9 @@ export const properties: Property[] = [
     destinationSlug: "jaipur",
     propertyType: "Studio",
     heroImage: "https://bs-image.myhostex.com/listing_images/4f6ab406-8f20-54c7-c5c4-86b11c873d97.jpeg/w1440",
-    amenities: [],
+    amenities: ["City skyline view", "Kitchen", "Fast wifi – 106 Mbps", "Dedicated workspace", "Free parking on premises", "Patio or balcony", "AC – split-type ductless system", "Ceiling fan", "Heating", "HDTV with Netflix", "Books and reading material", "Hairdryer", "Shampoo", "Conditioner", "Body soap", "Shower gel", "Hot water", "Bidet", "Cleaning products", "Washing machine", "Tumble dryer", "Iron", "Clothes drying rack", "Hangers", "Clothes storage", "Bed linen", "Extra pillows and blankets", "Room-darkening blinds", "Fridge", "Freezer", "Microwave", "Cooker", "Oven", "Cooking basics", "Crockery and cutlery", "Dining table", "Private entrance", "Outdoor furniture", "Outdoor dining area", "Free on-street parking", "Lift", "Window guards", "Paid cot – available upon request", "Smoke alarm", "Fire extinguisher", "First aid kit", "Exterior security cameras on property", "Self check-in", "Building staff", "Daily housekeeping", "Breakfast", "Luggage drop-off allowed", "Long-term stays allowed", "Pets allowed", "Launderette nearby"], // from the Airbnb listing (Nov 2026)
     maxGuests: 2, // per the Hostex listing (Nov 2026)
-    description: "A boho studio with a Juliet balcony and 100 Mbps wifi, for up to 2 guests in Jaipur.",
+    description: "Chic, quiet and boho. A professionally designed studio where high ceilings, warm textures and natural light make it feel like home, 5 minutes from Bombay Hospital and Mahal Road, Jagatpura. Private Juliet balcony, 100 Mbps wifi with a dedicated workspace, a queen bed with premium linens, a smart TV and a kitchenette. Self check-in in a gated society, with daily housekeeping and free parking.",
     contact: { phone: "+91 9503002629", email: "studios.jaipur@gmail.com" },
     featured: false,
   },
@@ -334,9 +334,9 @@ export const properties: Property[] = [
     destinationSlug: "jaipur",
     propertyType: "Studio",
     heroImage: "https://bs-image.myhostex.com/listing_images/212af4f4-d09b-0ffd-2a7f-f19df38f9977.jpeg/w1440",
-    amenities: [],
+    amenities: ["City skyline view", "Kitchen", "Wifi", "Dedicated workspace", "Free parking on premises", "Patio or balcony", "AC – split-type ductless system", "Ceiling fan", "HDTV with Netflix", "Exercise equipment: free weights", "Books and reading material", "Bath", "Hairdryer", "Shampoo", "Conditioner", "Body soap", "Shower gel", "Hot water", "Bidet", "Essentials", "Cleaning products", "Washing machine", "Tumble dryer", "Iron", "Clothes drying rack", "Hangers", "Clothes storage", "Bed linen", "Extra pillows and blankets", "Room-darkening blinds", "Fridge", "Mini fridge", "Freezer", "Microwave", "Cooker", "Oven", "Cooking basics", "Crockery and cutlery", "Dining table", "Private entrance", "Back garden", "Outdoor furniture", "Outdoor dining area", "Free on-street parking", "Lift", "Window guards", "Cot", "Smoke alarm", "Fire extinguisher", "First aid kit", "Exterior security cameras on property", "Self check-in", "Building staff", "Daily housekeeping", "Breakfast", "Luggage drop-off allowed", "Long-term stays allowed", "Pets allowed", "Launderette nearby"], // from the Airbnb listing (Nov 2026)
     maxGuests: 2, // per the Hostex listing (Nov 2026)
-    description: "A couple studio with a Juliet balcony, near Bombay Hospital, for up to 2 guests in Jaipur.",
+    description: "A cosy, couple-friendly studio in Ashadeep Rainbow, near Bombay Hospital, JECRC and Jaipur Airport. Suits couples, professionals, medical visitors and digital nomads. Private Juliet balcony, fast wifi, a smart TV with streaming, a queen bed, AC and a fully equipped kitchen. Gated complex with free parking, self check-in and daily housekeeping. Pet friendly.",
     contact: { phone: "+91 9503002629", email: "studios.jaipur@gmail.com" },
     featured: false,
   },
@@ -350,9 +350,9 @@ export const properties: Property[] = [
     destinationSlug: "jaipur",
     propertyType: "Studio",
     heroImage: "https://bs-image.myhostex.com/listing_images/15100da5-f3cc-be03-3e02-704bb0e9d6f8.png/w1440",
-    amenities: [],
+    amenities: ["City skyline view", "Kitchen", "Wifi – 31 Mbps", "Dedicated workspace", "Free parking on premises", "Patio or balcony", "AC – split-type ductless system", "Ceiling fan", "HDTV with Netflix", "Exercise equipment", "Books and reading material", "Hairdryer", "Shampoo", "Conditioner", "Body soap", "Shower gel", "Hot water", "Bidet", "Essentials", "Cleaning products", "Washing machine", "Tumble dryer", "Iron", "Clothes drying rack", "Hangers", "Clothes storage", "Bed linen", "Extra pillows and blankets", "Room-darkening blinds", "Fridge", "Mini fridge", "Freezer", "Microwave", "Oven", "Cooking basics", "Crockery and cutlery", "Dining table", "Private entrance", "Back garden", "Outdoor furniture", "Outdoor dining area", "Free on-street parking", "Lift", "Window guards", "Paid cot – available upon request", "Fire extinguisher", "First aid kit", "Exterior security cameras on property", "Self check-in", "Building staff", "Daily housekeeping", "Breakfast", "Luggage drop-off allowed", "Long-term stays allowed", "Pets allowed", "Launderette nearby"], // from the Airbnb listing (Nov 2026)
     maxGuests: 2, // per the Hostex listing (Nov 2026)
-    description: "A modern work studio with fast wifi and a Juliet balcony, for up to 2 guests in Jaipur.",
+    description: "A calm, well-connected work-from-Jaipur base for remote workers, business travellers and couples, 20 minutes from Jaipur Airport and JECRC University. Private Juliet balcony, fast wifi with a dedicated work desk, a queen bed with fresh linens, a smart TV and a kitchenette. Self check-in in a gated society, with daily housekeeping and free parking. Pet friendly.",
     contact: { phone: "+91 9503002629", email: "studios.jaipur@gmail.com" },
     featured: false,
   },
@@ -366,9 +366,9 @@ export const properties: Property[] = [
     destinationSlug: "jaipur",
     propertyType: "Studio",
     heroImage: "https://bs-image.myhostex.com/listing_images/e064bf2a-18a6-7bd8-7503-2847cf7ab6ef.jpeg/w1440",
-    amenities: [],
+    amenities: ["City skyline view", "Kitchen", "Wifi", "Dedicated workspace", "Free parking on premises", "Private patio or balcony", "Air conditioning", "Ceiling fan", "TV", "Exercise equipment", "Hairdryer", "Shampoo", "Conditioner", "Body soap", "Shower gel", "Hot water", "Bidet", "Essentials", "Cleaning products", "Washing machine", "Free dryer – In building", "Iron", "Hangers", "Clothes storage: wardrobe", "Bed linen", "Extra pillows and blankets", "Fridge", "Microwave", "Oven", "Cooking basics", "Crockery and cutlery", "Dining table", "Outdoor furniture", "Outdoor dining area", "Outdoor playground", "Free on-street parking", "Lift", "Shared gym in building", "Window guards", "Smoke alarm", "Fire extinguisher", "First aid kit", "Exterior security cameras on property", "Self check-in", "Building staff", "Daily housekeeping", "Paid laundry service", "Luggage drop-off allowed", "Long-term stays allowed", "Pets allowed", "Launderette nearby"], // from the Airbnb listing (Nov 2026)
     maxGuests: 2, // per the Hostex listing (Nov 2026)
-    description: "A romantic studio with a balcony and rooftop access, for up to 2 guests in Jaipur.",
+    description: "A romantic retreat for two inside a staffed, gated residence in Ashadeep Rainbow, near Bombay Hospital and JECRC, Jaipur. Sip morning chai on your Juliet balcony and unwind on the rooftop. Queen bed with fresh linens, fast wifi, a smart TV with streaming, a kitchenette, AC and daily housekeeping. Staffed reception, outdoor gym, gated free parking and 24/7 security.",
     contact: { phone: "+91 9503002629", email: "studios.jaipur@gmail.com" },
     featured: false,
   },
@@ -382,9 +382,9 @@ export const properties: Property[] = [
     destinationSlug: "jaipur",
     propertyType: "Serviced Apartment",
     heroImage: "https://bs-image.myhostex.com/listing_images/aa781e18-7def-cd7e-7a49-86b312b1fac9.jpeg/w1440",
-    amenities: [],
+    amenities: ["City skyline view", "Garden view", "Kitchen", "Wifi", "Dedicated workspace", "Free parking on premises", "Patio or balcony", "Air conditioning", "Ceiling fan", "Heating", "TV", "Sound system", "Books and reading material", "Hairdryer", "Shampoo", "Body soap", "Shower gel", "Hot water", "Bidet", "Essentials", "Cleaning products", "Washing machine", "Iron", "Clothes drying rack", "Hangers", "Clothes storage", "Bed linen", "Extra pillows and blankets", "Fridge", "Microwave", "Cooker", "Cooking basics", "Crockery and cutlery", "Private entrance", "Outdoor furniture", "Outdoor dining area", "Free on-street parking", "Lift", "Single-level home", "Window guards", "Fire extinguisher", "First aid kit", "Exterior security cameras on property", "Self check-in", "Smart lock", "Caretaker", "Daily housekeeping", "Paid laundry service", "Long-term stays allowed", "Pets allowed", "Launderette nearby"], // from the Airbnb listing (Nov 2026)
     maxGuests: 5, // per the Hostex listing (Nov 2026)
-    description: "A designer 2-bedroom flat with a study room, for up to 5 guests.",
+    description: "A stylish 2-bedroom flat in central Jaipur, calm and easy to settle into. Suits travellers, digital nomads and families. A bright, cosy living area to rest after a day in the Pink City, and a quiet study room with fast wifi for remote work.",
     contact: { phone: "+91 9503002629", email: "studios.jaipur@gmail.com" },
     featured: false,
   },
@@ -398,9 +398,9 @@ export const properties: Property[] = [
     destinationSlug: "jaipur",
     propertyType: "Farmstay",
     heroImage: "https://bs-image.myhostex.com/listing_images/91228a0d-96a1-3379-6cc5-8484dc192d2d.jpeg/w1440",
-    amenities: [],
+    amenities: ["Pool", "Mountain view", "Kitchen", "Wifi", "Dedicated workspace", "Free parking on premises", "Air conditioning", "Heating", "TV", "Hairdryer", "Shampoo", "Hot water", "Essentials", "Iron", "Hangers", "Fridge", "Cooking basics", "Private entrance", "Outdoor furniture", "Exterior security cameras on property", "Self check-in", "Building staff", "Pets allowed", "Smoking allowed"], // from the Airbnb listing (Nov 2026)
     maxGuests: 10, // per the Hostex listing (Nov 2026)
-    description: "A 2-bedroom private pool farmstay with a fruit garden near Jaipur, for up to 10 guests.",
+    description: "A private 1-acre farmstay near Jaipur with a 5,000 sq ft farmhouse, your own pool and Aravalli hill views. Walk through the fruit garden among gooseberry and peach trees. Two bedrooms with king beds plus floor mattresses, two bathrooms and two balconies. Fully private, with free parking, wifi and TV. Pets allowed.",
     contact: { phone: "+91 9503002629", email: "studios.jaipur@gmail.com" },
     featured: false,
   },
