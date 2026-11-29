@@ -11,6 +11,7 @@ import type { Faq } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import FaqSection from "@/components/FaqSection";
 import StayFinder from "@/components/StayFinder";
+import { getHostexPhotos } from "@/lib/hostex-server";
 
 const destinationsTitle = "Stays in Jaipur, Alwar & Sariska";
 const destinationsDescription = "Studios, serviced apartments and a villa managed by Ritumbhara in Jaipur, Alwar and Sariska, Rajasthan.";
@@ -66,7 +67,13 @@ function destinationBlock(key: string, name: string, href: string, paragraphs: s
     );
 }
 
-export default function DestinationsPage() {
+export default async function DestinationsPage() {
+    // Same Hostex photos as the /book page; each destination tile shows its first stay's photo.
+    const photos = await getHostexPhotos(properties);
+    const tilePhoto = function (slug: string, fallback: string) {
+        const p = properties.find(function (x) { return x.destinationSlug === slug && photos[x.slug]; });
+        return p ? photos[p.slug] : fallback;
+    };
     return React.createElement("main", { className: "max-w-7xl mx-auto px-6 lg:px-10 pt-32 lg:pt-36 pb-24" },
                                    React.createElement(JsonLd, { data: pageSchema("CollectionPage", destinationsTitle, "/destinations", destinationsDescription) }),
                                    React.createElement(JsonLd, { data: breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Destinations", path: "/destinations" }]) }),
@@ -77,8 +84,8 @@ export default function DestinationsPage() {
                                    React.createElement("div", { className: "grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 sm:gap-y-10" },
                                                              destinations.map(function (d) {
                                                                        return React.createElement(Link, { key: d.slug, href: "/destinations/" + d.slug, className: "group grid grid-cols-[108px_1fr] gap-4 items-start sm:flex sm:flex-col sm:gap-0" },
-                                                                                                            React.createElement("div", { className: "relative aspect-square sm:aspect-[4/5] w-full overflow-hidden rounded-sm " + (d.heroImage ? "bg-sand" : "rb-jaali-light") },
-                                                                                                                                d.heroImage && React.createElement(Image, { src: d.heroImage, alt: "Ritumbhara stay in " + d.name + ", " + d.state, fill: true, quality: 65, sizes: "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw", className: "object-cover transition-transform duration-500 ease-snap group-hover-fine:scale-[1.04]" })
+                                                                                                            React.createElement("div", { className: "relative aspect-square sm:aspect-[4/5] w-full overflow-hidden rounded-sm " + (tilePhoto(d.slug, d.heroImage) ? "bg-sand" : "rb-jaali-light") },
+                                                                                                                                tilePhoto(d.slug, d.heroImage) && React.createElement(Image, { src: tilePhoto(d.slug, d.heroImage), alt: "Ritumbhara stay in " + d.name + ", " + d.state, fill: true, quality: 65, sizes: "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw", className: "object-cover transition-transform duration-500 ease-snap group-hover-fine:scale-[1.04]" })
                                                                                                                                 ),
                                                                                                             React.createElement("div", { className: "min-w-0 sm:pt-4 flex flex-col flex-1" },
                                                                                                                                 React.createElement("h2", { className: "text-[1.75rem] leading-tight text-charcoal group-hover-fine:text-burgundy transition-colors" }, d.name + (d.status === "coming-soon" ? " (Coming Soon)" : "")),
@@ -88,7 +95,7 @@ export default function DestinationsPage() {
                                                                                                           );
                                                              })
                                                            ),
-                                   React.createElement(StayFinder, null),
+                                   React.createElement(StayFinder, { photos: photos }),
                                    React.createElement("section", { className: "mt-14 lg:mt-20 pt-10 border-t border-line" },
                                                              React.createElement("h2", { className: "text-[1.75rem] leading-tight text-charcoal mb-2" }, "Choosing where to stay"),
                                                              React.createElement("p", { className: "text-charcoal-soft max-w-2xl mb-8 leading-relaxed" }, "Each destination suits a different kind of trip. Distances are approximate and match what is published on our destination and property pages."),

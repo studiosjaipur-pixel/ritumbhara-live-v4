@@ -9,7 +9,7 @@ import FallbackImage from "@/components/immersive/FallbackImage";
 import type { SceneSlug } from "@/components/immersive/DestinationScene";
 
 // Editorial card: photograph first, then place, name and a single quiet call to action.
-export default function PropertyCard({ property }: { property: Property }) {
+export default function PropertyCard({ property, photo }: { property: Property; photo?: string }) {
   // Location label from existing destination data (Week 3: UX-011).
   const destination = destinations.find(function (d) { return d.slug === property.destinationSlug; });
   // No city label where Hotel-Spider does not confirm the room's placement (the "Alwar"-named rooms).
@@ -27,7 +27,7 @@ export default function PropertyCard({ property }: { property: Property }) {
   },
     React.createElement("div", { className: "relative aspect-[4/3] sm:aspect-[4/5] w-full overflow-hidden rounded-sm bg-sand" },
       React.createElement(FallbackImage, {
-        src: property.heroImage,
+        src: photo || property.heroImage,
         alt: property.name,
         sizes: "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw",
         scene: destination && isPropertyPlacementVerified(property.slug, destination.slug) ? (destination.slug as SceneSlug) : undefined,
