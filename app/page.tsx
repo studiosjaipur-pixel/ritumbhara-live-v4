@@ -76,7 +76,7 @@ return React.createElement("main", null,
                                                                    React.createElement("div", { className: "sm:px-8 sm:first:pl-0" },
                                                                                        React.createElement("p", { className: "text-burgundy text-lg mb-1", "aria-hidden": true }, "★"),
                                                                                        React.createElement("h3", { className: "text-charcoal font-semibold mb-1.5" }, "Airbnb Superhost"),
-                                                                                       React.createElement("p", { className: "text-charcoal-soft text-sm leading-relaxed" }, "Consistently rated for cleanliness, communication and hospitality across our portfolio.")
+                                                                                       React.createElement("p", { className: "text-charcoal-soft text-sm leading-relaxed" }, "420+ Airbnb guest reviews since 2020, for cleanliness, communication and hospitality across our stays.")
                                                                                        ),
                                                                    React.createElement("div", { className: "sm:px-8" },
                                                                                        React.createElement("p", { className: "text-burgundy text-lg mb-1", "aria-hidden": true }, "₹"),

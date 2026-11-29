@@ -280,7 +280,7 @@ export default function CheckAvailabilityWidget({
       {hostexId || anyHostexHere ? (
         <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-charcoal-muted" aria-label="Why book direct">
           <li><span className="text-sage" aria-hidden>{"\u2713 "}</span>No OTA fees</li>
-          <li><span className="text-sage" aria-hidden>{"\u2713 "}</span>Airbnb Superhost team</li>
+          <li><span className="text-sage" aria-hidden>{"\u2713 "}</span>420+ Airbnb reviews</li>
           <li><span className="text-sage" aria-hidden>{"\u2713 "}</span>Real people on WhatsApp</li>
         </ul>
       ) : (
