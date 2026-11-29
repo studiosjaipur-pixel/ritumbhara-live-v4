@@ -9,6 +9,10 @@ remotePatterns: [
 protocol: "https",
   hostname: "multimedia.hotel-spider.com",
   },
+{
+protocol: "https",
+  hostname: "bs-image.myhostex.com",
+  },
   ],
   },
   };

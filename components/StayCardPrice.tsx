@@ -7,10 +7,21 @@ import { todayISO } from "@/lib/trip";
 
 // Price and availability line on a stay card. With the visitor's dates: "Available · ₹3,050 total" or
 // "Booked for your dates". Without dates: the base "From ₹1,525 / night". Hostex stays only.
-export default function StayCardPrice({ listingId, maxGuests }: { listingId: string; maxGuests?: number }) {
+// variant "line": a sentence under the card facts. "compact": a right-aligned price like "₹1,525 /night".
+export default function StayCardPrice({
+  listingId,
+  maxGuests,
+  variant,
+  initialBase,
+}: {
+  listingId: string;
+  maxGuests?: number;
+  variant?: "line" | "compact";
+  initialBase?: number;
+}) {
   const [trip] = useTrip();
   const [today, setToday] = useState("");
-  const [base, setBase] = useState<number | null>(null);
+  const [base, setBase] = useState<number | null>(initialBase || null);
   useEffect(function () { setToday(todayISO()); }, []);
 
   const guests = maxGuests ? Math.min(trip.guests, maxGuests) : trip.guests;
@@ -18,11 +29,25 @@ export default function StayCardPrice({ listingId, maxGuests }: { listingId: str
   const quote = useHostexQuote(listingId, trip.checkIn, trip.checkOut, guests, hasRange);
 
   useEffect(function () {
-    if (hasRange) return;
+    if (hasRange || initialBase) return;
     let live = true;
     fetchHostexBasePrice(listingId).then(function (b) { if (live) setBase(b); });
     return function () { live = false; };
-  }, [listingId, hasRange]);
+  }, [listingId, hasRange, initialBase]);
+
+  if (variant === "compact") {
+    let compact: React.ReactNode = null;
+    if (hasRange && quote.status === "ready" && quote.data && quote.data.available) {
+      compact = <><span className="font-semibold text-charcoal">{"₹" + quote.data.totalStr}</span><span className="text-charcoal-soft text-xs"> total</span></>;
+    } else if (hasRange && quote.status === "ready") {
+      compact = <span className="text-charcoal-muted text-xs">Booked for your dates</span>;
+    } else if (hasRange) {
+      compact = <span className="text-charcoal-muted text-xs">Checking…</span>;
+    } else if (base) {
+      compact = <><span className="font-semibold text-charcoal">{"₹" + formatINR(base)}</span><span className="text-charcoal-soft text-xs"> /night</span></>;
+    }
+    return <p className="text-base text-right whitespace-nowrap" aria-live="polite">{compact}</p>;
+  }
 
   let content: React.ReactNode = null;
   if (hasRange) {
