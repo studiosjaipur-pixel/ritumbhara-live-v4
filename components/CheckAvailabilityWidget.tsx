@@ -11,6 +11,7 @@ import { buildWhatsAppUrl, makeWhatsAppRef, pageRefFromPath } from "@/lib/whatsa
 import { useTrip } from "@/lib/useTrip";
 import { formatLong, nightsBetween, plural, todayISO, tripSummary, validateDates } from "@/lib/trip";
 import DateGuestFields, { fieldClass, labelClass } from "@/components/DateGuestFields";
+import AvailabilityCalendar from "@/components/AvailabilityCalendar";
 
 // The site's main booking control. Visitors pick a stay, dates and guests; the dates are remembered across pages.
 // When the stay is on Hostex, the form checks live price and availability and the button goes straight to Hostex
@@ -33,6 +34,7 @@ export default function CheckAvailabilityWidget({
 
   const [trip, update] = useTrip();
   const [today, setToday] = useState("");
+  const [calendarFailed, setCalendarFailed] = useState(false);
   const [destOverride, setDestOverride] = useState<string | null>(null);
   const [propOverride, setPropOverride] = useState<string | null>(null);
   const uid = useId();
@@ -142,13 +144,22 @@ export default function CheckAvailabilityWidget({
         </div>
       )}
 
-      <DateGuestFields trip={trip} update={update} today={today} maxGuests={fixedProperty ? fixedProperty.maxGuests : undefined} />
+      {fixedProperty && fixedProperty.hostexListingId && !calendarFailed ? (
+        <AvailabilityCalendar listingId={fixedProperty.hostexListingId} trip={trip} update={update} today={today} onFail={function () { setCalendarFailed(true); }} />
+      ) : null}
+      <DateGuestFields
+        trip={trip}
+        update={update}
+        today={today}
+        maxGuests={fixedProperty ? fixedProperty.maxGuests : undefined}
+        hideDates={!!(fixedProperty && fixedProperty.hostexListingId && !calendarFailed)}
+      />
 
       <div className="min-h-[1.25rem] mt-3 mb-3 text-sm" aria-live="polite">
         {dateError ? (
           <p role="alert" className="text-burgundy font-medium">{dateError}</p>
         ) : (
-          <p className="text-charcoal-soft">{hasRange || trip.checkIn ? tripSummary({ ...trip, guests: guests }) : "Add dates to get an exact answer, or send guests only and we’ll suggest dates."}</p>
+          <p className="text-charcoal-soft">{hasRange || trip.checkIn ? tripSummary({ ...trip, guests: guests }) : (hostexId ? "Tap your check-in and check-out dates to see the total." : "Add dates to get an exact answer, or send guests only and we’ll suggest dates.")}</p>
         )}
         {fitNote && !dateError ? <p className="text-charcoal-muted text-xs mt-1">{fitNote}</p> : null}
       </div>
@@ -184,7 +195,7 @@ export default function CheckAvailabilityWidget({
           if (!hasRange) {
             return (
               <>
-                <button type="button" aria-disabled="true" className={ctaClass + " opacity-60 cursor-not-allowed"}>Choose dates to book</button>
+                <button type="button" aria-disabled="true" className={ctaClass + " opacity-60 cursor-not-allowed"}>{trip.checkIn ? "Choose your check-out date" : "Choose dates to book"}</button>
                 {waLink("Or ask us on WhatsApp", false)}
               </>
             );

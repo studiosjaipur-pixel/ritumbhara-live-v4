@@ -80,3 +80,30 @@ export function hostexSearchPath(checkIn: string, checkOut: string, adults: numb
   const params = new URLSearchParams({ check_in: checkIn, check_out: checkOut, adults: String(adults) });
   return "/book?" + params.toString();
 }
+
+// Formats a whole-rupee amount the Indian way, e.g. 1525 -> "1,525".
+export function formatINR(rupees: number): string {
+  return Math.round(rupees).toLocaleString("en-IN");
+}
+
+// The listing's base nightly price in rupees (Hostex stores paise). Cached per page load.
+const baseCache: Record<string, Promise<number | null>> = {};
+export function fetchHostexBasePrice(listingId: string): Promise<number | null> {
+  if (!baseCache[listingId]) {
+    baseCache[listingId] = fetch(HOSTEX_WIDGET_HOST + "/api/guest/listing/" + encodeURIComponent(listingId) + "?host_id=" + HOSTEX_HOST_ID + "&language=en")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { return j && j.error_code === 0 && j.data && j.data.base_price ? j.data.base_price / 100 : null; })
+      .catch(function () { delete baseCache[listingId]; return null; });
+  }
+  return baseCache[listingId];
+}
+
+// Nights that are already taken (a booked date means the night starting that date is not free).
+export async function fetchHostexBookedDates(listingId: string, start: string, end: string, signal?: AbortSignal): Promise<string[]> {
+  const params = new URLSearchParams({ host_id: HOSTEX_HOST_ID, listing_id: listingId, start_date: start, end_date: end });
+  const res = await fetch(HOSTEX_WIDGET_HOST + "/api/guest/listing/calendar?" + params.toString(), { signal });
+  if (!res.ok) throw new Error("Hostex " + res.status);
+  const json = await res.json();
+  if (!json || json.error_code !== 0 || !Array.isArray(json.data)) throw new Error("Hostex error");
+  return json.data.filter(function (d: { status: number }) { return d.status === 0; }).map(function (d: { date: string }) { return d.date; });
+}

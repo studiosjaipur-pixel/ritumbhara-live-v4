@@ -71,7 +71,7 @@ export default function StayFinder() {
 
       {hasDates && (
         <p className="mb-5 text-sm text-charcoal-soft border-l-2 border-burgundy pl-3">
-          Your trip: <span className="font-semibold text-charcoal">{tripSummary(trip)}</span>. Open a stay to check it for these dates.
+          Your trip: <span className="font-semibold text-charcoal">{tripSummary(trip)}</span>. Prices and availability below are for these dates.
         </p>
       )}
 

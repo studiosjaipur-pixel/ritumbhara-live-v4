@@ -13,15 +13,18 @@ export default function DateGuestFields({
   update,
   today,
   maxGuests,
+  hideDates,
 }: {
   trip: Trip;
   update: (patch: Partial<Trip>) => void;
   today: string;
   maxGuests?: number;
+  // True when a calendar above already picks the dates; only the guest count is shown.
+  hideDates?: boolean;
 }) {
   const uid = useId();
   const cap = maxGuests && maxGuests > 0 ? maxGuests : 12;
-  const presets = today ? weekendPresets(today) : [];
+  const presets = today && !hideDates ? weekendPresets(today) : [];
   const hasDates = !!(trip.checkIn || trip.checkOut);
 
   function onCheckIn(value: string) {
@@ -73,7 +76,7 @@ export default function DateGuestFields({
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-3 mb-3">
+      <div className={hideDates ? "hidden" : "grid grid-cols-2 gap-3 mb-3"}>
         <div className="flex flex-col min-w-0">
           <label htmlFor={uid + "-in"} className={labelClass}>Check-in</label>
           <input

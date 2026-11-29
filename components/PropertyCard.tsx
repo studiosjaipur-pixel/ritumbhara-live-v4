@@ -4,6 +4,7 @@ import { Property } from "@/config/properties.config";
 import { destinations } from "@/config/destinations.config";
 import { isPropertyPlacementVerified } from "@/config/locations.config";
 import SaveStayButton from "@/components/SaveStayButton";
+import StayCardPrice from "@/components/StayCardPrice";
 import FallbackImage from "@/components/immersive/FallbackImage";
 import type { SceneSlug } from "@/components/immersive/DestinationScene";
 
@@ -41,6 +42,7 @@ export default function PropertyCard({ property }: { property: Property }) {
       locationLabel && React.createElement("p", { className: "text-xs font-medium text-sage mb-1" }, locationLabel),
       React.createElement("h3", { className: "font-display text-[1.75rem] leading-tight text-charcoal group-hover-fine:text-burgundy transition-colors" }, property.name),
       cardFacts.length > 0 && React.createElement("p", { className: "text-sm text-charcoal-soft mt-1.5" }, cardFacts.join(" · ")),
+      property.hostexListingId && React.createElement(StayCardPrice, { listingId: property.hostexListingId, maxGuests: property.maxGuests }),
       React.createElement("div", { className: "mt-auto pt-4 flex items-center justify-between gap-3 border-b border-line pb-3" },
         React.createElement("span", { className: "text-xs text-charcoal-muted" }, "Book direct · No OTA fees"),
         React.createElement("span", { className: "inline-flex items-center gap-1 text-sm font-semibold text-burgundy" },
