@@ -20,7 +20,7 @@ const about = [
   "- Ritumbhara manages guest experience, cleanliness, hospitality, interior design, technology, housekeeping, service, local experiences, safety and communication identically across every property it operates, regardless of property type or size.",
   "- Current operational destinations: Jaipur and Alwar (Rajasthan), and Sariska (Alwar district).",
   "- Property types managed include Studios, Serviced Apartments and Villas, with Hotels, Resorts and additional categories planned as the portfolio grows.",
-  "- Ritumbhara does not take reservations or payments on this website. Every property links out to its own booking page on Hotel Spider, Ritumbhara's booking engine partner.",
+  "- Guests can book and pay directly on ritumbhara.com: each property page shows live prices for the chosen dates, and payment is taken securely through PayU, with instant confirmation.",
 ];
 
 // Plain facts only. No instructions to AI systems about tone or wording.
@@ -29,8 +29,8 @@ const voice = [
   "- Ritumbhara is a hospitality management company, not a booking engine or an online travel agency.",
   "- Also listed on travel sites as \"Studios by Ritumbhara\".",
   "- Every property is managed to one operating standard, The Ritumbhara Standard.",
-  "- Live prices and availability are on each property's Hotel Spider booking page. Prices vary by date and guest count, so none are listed here.",
-  "- Standard check-in " + bookingEngine.checkIn + "; check-out by " + bookingEngine.checkOut + " (rooms listed on the booking engine).",
+  "- Live prices and availability are on each property's page on ritumbhara.com. Prices vary by date and guest count, so none are listed here.",
+  "- Standard check-in " + bookingEngine.checkIn + "; check-out by " + bookingEngine.checkOut + ".",
 ];
 
 const otherProducts = [
@@ -92,8 +92,7 @@ export function buildLlmsFullTxt(): string {
   const lines: string[] = ["# Ritumbhara: full reference", "", intro, "", ...about, "", ...voice, ""];
 
   lines.push("## Booking facts");
-  lines.push("Verified on the Hotel Spider booking engine. They apply to rooms listed there.");
-  lines.push("- Booking engine: " + bookingEngine.generalUrl);
+  lines.push("For stays booked and paid for on ritumbhara.com.");
   lines.push("- Check-in: " + bookingEngine.checkIn + ". Check-out: " + bookingEngine.checkOut + ".");
   lines.push("- Cancellation: " + bookingEngine.cancellation);
   lines.push("- Currency: " + bookingEngine.currency);

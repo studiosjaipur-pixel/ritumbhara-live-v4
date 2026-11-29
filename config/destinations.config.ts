@@ -32,7 +32,7 @@ export const destinations: Destination[] = [
     state: "Rajasthan",
     status: "operational",
     heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u6a51d29f9cdb9/03u6a521621d163f.JPG",
-    shortStory: "A historic district of forts and forest, home to four Ritumbhara serviced stays.",
+    shortStory: "A historic district of forts and forest, home to five Ritumbhara serviced stays.",
     propertyCount: 4,
     thingsToDo: [
       { title: "Bala Qila & City Palace", description: "The fort and palace complex that defines Alwar's skyline." },

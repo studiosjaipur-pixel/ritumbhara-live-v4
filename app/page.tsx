@@ -150,7 +150,7 @@ return React.createElement("main", null,
                                      );
                                    })
                                  ),
-                                 React.createElement("p", { className: "text-sm text-charcoal-soft leading-relaxed" }, "These are the terms on our online booking engine for rooms booked there. If you arrange a stay with us on WhatsApp, please confirm the terms with us before you book.")
+                                 React.createElement("p", { className: "text-sm text-charcoal-soft leading-relaxed" }, "These are the terms for stays booked and paid for on this website. If you arrange a stay with us on WhatsApp, please confirm the terms with us before you book.")
                                )
                              )
                            ),

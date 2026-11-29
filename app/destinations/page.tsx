@@ -42,7 +42,7 @@ const faqs: Faq[] = [
   },
   {
     question: "Can I book through this website?",
-    answer: "This website does not process reservations or payments. Each property page links to that property's secure booking page on Hotel Spider, our booking engine partner. You can also message us on WhatsApp to check availability first.",
+    answer: "Yes. Pick your dates on any property page to see the live price, then book and pay securely through PayU (UPI, cards, net banking, wallets) for instant confirmation. You can also message us on WhatsApp to check availability first.",
   },
 ];
 
@@ -128,7 +128,7 @@ export default async function DestinationsPage() {
                                                                                          React.createElement("dd", { className: "text-[15px] text-charcoal leading-relaxed" }, t.value));
                                                                                  })
                                                                                ),
-                                                             React.createElement("p", { className: "mt-4 text-sm text-charcoal-muted max-w-3xl leading-relaxed" }, "These are the terms on our online booking engine for rooms booked there. If you arrange a stay with us on WhatsApp, please confirm the terms with us before you book.")
+                                                             React.createElement("p", { className: "mt-4 text-sm text-charcoal-muted max-w-3xl leading-relaxed" }, "These are the terms for stays booked and paid for on this website. If you arrange a stay with us on WhatsApp, please confirm the terms with us before you book.")
                                                            ),
                                    React.createElement(FaqSection, { heading: "Questions about our destinations", faqs: faqs })
                                  );
