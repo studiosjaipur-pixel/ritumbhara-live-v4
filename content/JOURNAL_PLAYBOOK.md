@@ -37,7 +37,7 @@ Rotate destinations so the same city isn't covered twice in a row within a pilla
 - `excerpt`: 1–2 sentences.
 - `publishedAt`: the run's date in IST, `YYYY-MM-DD`.
 - `heroImage`: reuse a URL that already appears in `config/properties.config.ts` or `lib/journal-posts.ts` and fits the topic (e.g. a property photo for a stay guide). Never use images from the web.
-- `relatedDestinationSlugs`: only `jaipur`, `alwar`, `sariska`, `agra`.
+- `relatedDestinationSlugs`: only `jaipur`, `alwar`, `sariska`.
 - Add the new post at the **top** of the `journalPosts` array.
 
 ## Publish

@@ -56,15 +56,4 @@ export const destinations: Destination[] = [
       ],
       transportation: "Best reached by road via Alwar.",
   },
-  {
-    slug: "agra",
-    name: "Agra",
-    state: "Uttar Pradesh",
-    status: "coming-soon",
-    heroImage: "",
-    shortStory: "Home of the Taj Mahal, the next Ritumbhara destination, opening soon.",
-    propertyCount: 0,
-    thingsToDo: [],
-      transportation: "",
-  },
   ];

@@ -1,7 +1,7 @@
 export interface Property {
   name: string;
   slug: string;
-  destinationSlug: "jaipur" | "alwar" | "sariska" | "agra";
+  destinationSlug: "jaipur" | "alwar" | "sariska";
   propertyType: "Studio" | "Serviced Apartment" | "Villa";
   heroImage: string;
   // Additional verified photos of this property (e.g. from its Hotel Spider listing), shown in a

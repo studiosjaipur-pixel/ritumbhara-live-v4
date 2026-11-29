@@ -15,5 +15,9 @@ protocol: "https",
   },
   ],
   },
+  // No stays in Agra; send old links to the destinations list.
+  async redirects() {
+    return [{ source: "/destinations/agra", destination: "/destinations", permanent: true }];
+  },
   };
 module.exports = nextConfig;
