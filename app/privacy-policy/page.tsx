@@ -161,7 +161,7 @@ const sections: Section[] = [
     blocks: [
       {
         type: "p",
-        text: "We do not use advertising cookies or tracking pixels on this site. We keep campaign tags from a link in your browser's session storage until you close the tab, so we can tell which campaign led to an enquiry. Our booking engine and other sites we link to may use their own cookies under their own policies.",
+        text: "We do not use advertising cookies or tracking pixels on this site. We keep campaign tags from a link in your browser's session storage until you close the tab, so we can tell which campaign led to an enquiry. PayU's payment page and other sites we link to may use their own cookies under their own policies.",
       },
     ],
   },
