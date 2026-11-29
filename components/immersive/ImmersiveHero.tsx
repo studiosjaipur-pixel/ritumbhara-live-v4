@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useScroll } from "framer-motion";
 import DestinationScene from "./DestinationScene";
 
 const HEADLINE = "A Home-Away-From-Home, Managed So You Don't Have To Worry.";
@@ -18,8 +18,6 @@ export default function ImmersiveHero({
 }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, -90]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
   const words = HEADLINE.split(" ");
 
   return (
@@ -29,7 +27,7 @@ export default function ImmersiveHero({
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#240713]/70 to-transparent" />
       <div aria-hidden className="absolute inset-0 rb-jaali opacity-[0.07] mix-blend-soft-light" />
 
-      <motion.div style={{ y: contentY, opacity: contentOpacity }} className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 pt-32 pb-24 min-h-[100svh] grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-14 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 pt-32 pb-24 min-h-[100svh] grid lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-14 items-center">
         <div className="min-w-0">
           <p className="rb-rise flex items-center gap-3 text-sm font-medium text-gold mb-6">
             <span aria-hidden className="h-px w-10 bg-gold" />
@@ -63,7 +61,7 @@ export default function ImmersiveHero({
         <div className="rb-rise rb-rise-3 w-full lg:justify-self-end lg:max-w-xl [&>*]:!bg-ivory [&>*]:rounded-sm [&>*]:shadow-[0_30px_80px_-20px_rgba(20,4,12,0.7)] [&>*]:ring-1 [&>*]:ring-ivory/30">
           {children}
         </div>
-      </motion.div>
+      </div>
 
       <a href="#journey" className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 hidden sm:flex flex-col items-center gap-2 text-xs font-medium text-ivory/80 hover-fine:text-ivory min-h-[44px]">
         Scroll
