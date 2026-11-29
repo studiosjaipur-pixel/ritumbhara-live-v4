@@ -1,6 +1,9 @@
 "use client";
 import { useEffect, useId, useState } from "react";
 import { hostexCheckoutUrl, hostexSearchPath } from "@/lib/hostex";
+
+// Set NEXT_PUBLIC_PAYU_ENABLED=1 in Vercel to send guests to our own PayU checkout instead of Hostex checkout.
+const PAYU_ON = process.env.NEXT_PUBLIC_PAYU_ENABLED === "1" || process.env.NEXT_PUBLIC_PAYU_ENABLED === "true";
 import { useHostexQuote } from "@/lib/useHostexQuote";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -210,14 +213,25 @@ export default function CheckAvailabilityWidget({
                   <span className="font-display text-[1.35rem]">{"₹" + q.data.totalStr}</span>
                   <span className="text-charcoal-soft">{" total · ₹" + q.data.averageStr + " / night"}</span>
                 </p>
-                <a
-                  href={hostexCheckoutUrl(hostexId, q.data.ratePlanId, trip.checkIn, trip.checkOut, guests)}
-                  data-book-cta="hostex-checkout"
-                  data-book-property={selectedStay ? selectedStay.slug : ""}
-                  className={ctaClass}
-                >
-                  Book now
-                </a>
+                {PAYU_ON && selectedStay ? (
+                  <a
+                    href={"/checkout?" + new URLSearchParams({ stay: selectedStay.slug, in: trip.checkIn, out: trip.checkOut, g: String(guests) }).toString()}
+                    data-book-cta="payu-checkout"
+                    data-book-property={selectedStay.slug}
+                    className={ctaClass}
+                  >
+                    {"Book now · Pay ₹" + q.data.totalStr}
+                  </a>
+                ) : (
+                  <a
+                    href={hostexCheckoutUrl(hostexId, q.data.ratePlanId, trip.checkIn, trip.checkOut, guests)}
+                    data-book-cta="hostex-checkout"
+                    data-book-property={selectedStay ? selectedStay.slug : ""}
+                    className={ctaClass}
+                  >
+                    Book now
+                  </a>
+                )}
                 {waLink("Questions first? Ask us on WhatsApp", false)}
               </>
             );
