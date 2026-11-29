@@ -9,7 +9,9 @@
 //   (Ashadeep Rainbow Studios, Karolan Ka Barh, Jeerota, Rajasthan 302022); the map pin uses that listing.
 // - Studio 925: owner confirmed (Oct 2026) it is at Urban Suites by BluSalzz Jaipur, Mahal Road, Jagatpura, Jaipur.
 //   Only those words are used: no street number, PIN code, landmark, distances or map pin.
-// - Villa 65 Sariska: the /stays-in-sariska guide (Sariska has a single property).
+// - Villa 65 Sariska: the /stays-in-sariska guide (Sariska has a single property). Owner confirmed (Nov 2026) the
+//   Google Business Profile "Villas By Ritumbhara Sariska" (Villa No. 65, MS Valley, behind jüSTa Alwar Bagh Resort,
+//   Sariska, Dhanwala, Rajasthan 301001); the address and map pin use that listing.
 // - Alwar: owner confirmed (Nov 2026) that ALL Alwar stays are at Wonder Megacity, 200 Ft Road, Alwar, and gave
 //   the Google Business Profile "Studios by Ritumbhara Alwar" (200 Ft Rd, near Wonder Residency, Ranjeet Nagar,
 //   Daudpur, Tulera, Rajasthan 301001) as their location. The map pin uses that listing.
@@ -91,7 +93,9 @@ export const propertyLocations: Record<string, LocationDetails> = {
     nearby: [],
   },
   "villa-65-sariska": {
-    area: "Alwar district, near Sariska Tiger Reserve",
+    area: "MS Valley, Dhanwala, near Sariska Tiger Reserve",
+    streetAddress: "Villa No. 65, MS Valley, behind jüSTa Alwar Bagh Resort, Dhanwala",
+    locality: "Sariska",
     summary: "12 km (about 30 minutes) by road from Alwar city",
     gettingThere: [
       "Alwar Railway Station: 15 km",
@@ -104,10 +108,8 @@ export const propertyLocations: Record<string, LocationDetails> = {
       "Grocery & local market: about 10 km",
       "ATM & pharmacy: about 10–12 km (in Alwar city)",
     ],
-    // No address or coordinates are published for the villa, so the map shows the reserve it is near.
-    mapsQuery: "Sariska Tiger Reserve, Rajasthan",
-    mapsLabel: "Sariska Tiger Reserve",
-    mapsNote: "The map shows Sariska Tiger Reserve. The villa is in Alwar district near the reserve, 12 km (about 30 minutes) by road from Alwar city.",
+    mapsQuery: "Villas By Ritumbhara Sariska, Villa No. 65, MS Valley, Dhanwala, Rajasthan 301001",
+    mapsLabel: "Villas By Ritumbhara Sariska",
   },
 };
 
