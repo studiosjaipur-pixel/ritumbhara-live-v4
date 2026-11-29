@@ -6,6 +6,9 @@ import { useTrip } from "@/lib/useTrip";
 import { formatDayMonth, formatLong, nightsBetween, plural } from "@/lib/trip";
 import { useModal } from "@/lib/useModal";
 import CheckAvailabilityWidget from "@/components/CheckAvailabilityWidget";
+import { hostexCheckoutUrl } from "@/lib/hostex";
+import { useHostexQuote } from "@/lib/useHostexQuote";
+import { todayISO } from "@/lib/trip";
 
 // The booking side of a property page.
 // Desktop: a sticky card with dates, guests and the booking buttons.
@@ -37,6 +40,13 @@ export default function PropertyBooking({ slug, name }: { slug: string; name: st
   const ref = makeWhatsAppRef("PROP", slug);
   const hasRange = !!(trip.checkIn && trip.checkOut && trip.checkOut > trip.checkIn);
   const guests = property && property.maxGuests ? Math.min(trip.guests, property.maxGuests) : trip.guests;
+  // Phone bar: once dates are picked, show the live price and go straight to Hostex checkout.
+  const [today, setToday] = useState("");
+  useEffect(function () { setToday(todayISO()); }, []);
+  const quote = useHostexQuote(hostexId, trip.checkIn, trip.checkOut, guests, hasRange && !!today && trip.checkIn >= today);
+  const bookUrl = hostexId && quote.status === "ready" && quote.data && quote.data.available && quote.data.ratePlanId
+    ? hostexCheckoutUrl(hostexId, quote.data.ratePlanId, trip.checkIn, trip.checkOut, guests)
+    : "";
   const barText = (hasRange ? formatDayMonth(trip.checkIn) + " \u2192 " + formatDayMonth(trip.checkOut) : trip.checkIn ? "From " + formatDayMonth(trip.checkIn) : "Add dates") + " \u00B7 " + plural(guests, "guest");
   let quick = "Hi, I'd like to check availability for " + name;
   if (hasRange) quick += " from " + formatLong(trip.checkIn) + " to " + formatLong(trip.checkOut) + " (" + plural(nightsBetween(trip.checkIn, trip.checkOut), "night") + ")";
@@ -85,6 +95,11 @@ export default function PropertyBooking({ slug, name }: { slug: string; name: st
         >
           <span className="block text-[11px] font-semibold text-sage">{name}</span>
           <span className="block text-sm font-semibold text-charcoal truncate">{barText}</span>
+          {bookUrl && quote.data ? (
+            <span className="block text-xs text-charcoal-soft truncate">{"₹" + quote.data.totalStr + " total"}</span>
+          ) : quote.status === "ready" ? (
+            <span className="block text-xs text-burgundy truncate">Not available {"—"} change dates</span>
+          ) : null}
         </button>
         <a
           href={buildWhatsAppUrl(quick, ref)}
@@ -105,14 +120,26 @@ export default function PropertyBooking({ slug, name }: { slug: string; name: st
             <path d="M9 9.5c0 2.8 2.7 5.5 5.5 5.5l1.2-1.3-1.9-1-1 .8c-.9-.4-1.9-1.4-2.3-2.3l.8-1-1-1.9z" fill="currentColor" stroke="none" />
           </svg>
         </a>
-        <button
-          type="button"
-          tabIndex={cardVisible ? -1 : 0}
-          onClick={function () { setSheetOpen(true); }}
-          className="shrink-0 min-h-[48px] px-5 bg-burgundy text-ivory text-sm font-semibold rounded-sm active:scale-[0.97] transition-transform"
-        >
-          Check dates
-        </button>
+        {bookUrl ? (
+          <a
+            href={bookUrl}
+            tabIndex={cardVisible ? -1 : 0}
+            data-book-cta="hostex-checkout-bar"
+            data-book-property={slug}
+            className="shrink-0 min-h-[48px] px-5 flex items-center bg-burgundy text-ivory text-sm font-semibold rounded-sm active:scale-[0.97] transition-transform"
+          >
+            Book now
+          </a>
+        ) : (
+          <button
+            type="button"
+            tabIndex={cardVisible ? -1 : 0}
+            onClick={function () { setSheetOpen(true); }}
+            className="shrink-0 min-h-[48px] px-5 bg-burgundy text-ivory text-sm font-semibold rounded-sm active:scale-[0.97] transition-transform"
+          >
+            {hasRange ? "Change dates" : "Check dates"}
+          </button>
+        )}
       </div>
 
       {/* Phone sheet */}
