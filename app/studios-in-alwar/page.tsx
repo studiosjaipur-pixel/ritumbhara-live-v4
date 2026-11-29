@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  { q: "Where exactly is the studio located?", a: "The studio is in Wonder Megacity on 200 ft Road, Alwar — a well-known and easily accessible residential area. The exact Google Maps location is shared after booking confirmation for smooth navigation." },
+  { q: "Where exactly is the studio located?", a: "The studio is in Wonder Megacity on 200 ft Road, Alwar — a well-known and easily accessible residential area. Search \u201cStudios by Ritumbhara Alwar\u201d on Google Maps for the exact location." },
   { q: "How do I get there from Delhi or Jaipur?", a: "Both Delhi NCR and Jaipur are approximately 3 hours by road — use the Delhi–Mumbai Expressway to reach the studio." },
   { q: "Can I reach the studio by train?", a: "Yes — the nearest station is Alwar Junction Railway Station, about 15–20 minutes from the property, with autos and taxis easily available outside." },
   { q: "What's the nearest airport?", a: "Jaipur International Airport is about 2.5–3 hours away, and Delhi IGI Airport is about 3.5–4 hours. Cab pickup can be arranged on request." },
@@ -55,7 +55,7 @@ export default function AlwarStudiosPage() {
                   "section",
             { className: "py-10 md:py-12 max-w-3xl" },
                   React.createElement("h2", { className: "text-3xl md:text-[2.5rem] text-charcoal mb-5" }, "About the Location"),
-                  React.createElement("p", { className: "text-charcoal-soft leading-relaxed mb-4" }, "The studio is located in Wonder Megacity on 200 ft Road, Alwar — a well-known and easily accessible residential area. The exact Google Maps location is shared after booking confirmation for smooth navigation."),
+                  React.createElement("p", { className: "text-charcoal-soft leading-relaxed mb-4" }, "The studio is located in Wonder Megacity on 200 ft Road, Alwar — a well-known and easily accessible residential area. Search \u201cStudios by Ritumbhara Alwar\u201d on Google Maps for the exact location."),
                   React.createElement("p", { className: "text-charcoal-soft leading-relaxed" }, "Alwar city's own landmarks — Bala Quila Fort and the City Palace (Vinay Vilas Mahal) — are nearby, with Siliserh Lake a short drive outside the city and Sariska Tiger Reserve roughly 36 km away for a half-day safari trip.")
                 ),
           React.createElement(

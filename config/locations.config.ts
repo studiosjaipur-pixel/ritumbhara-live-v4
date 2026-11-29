@@ -8,9 +8,9 @@
 // - Studio 925: owner confirmed (Oct 2026) it is at Urban Suites by BluSalzz Jaipur, Mahal Road, Jagatpura, Jaipur.
 //   Only those words are used: no street number, PIN code, landmark, distances or map pin.
 // - Villa 65 Sariska: the /stays-in-sariska guide (Sariska has a single property).
-// - Alwar-named rooms: placement not verified (see unverifiedPlacementDestinations below), except
-//   Apartment 813 and Studio 807 Alwar: owner confirmed (Nov 2026) both are at Wonder Megacity, Alwar.
-//   Only those words are used: no street number, PIN code, distances or map pin.
+// - Alwar: owner confirmed (Nov 2026) that ALL Alwar stays are at Wonder Megacity, 200 Ft Road, Alwar, and gave
+//   the Google Business Profile "Studios by Ritumbhara Alwar" (200 Ft Rd, near Wonder Residency, Ranjeet Nagar,
+//   Daudpur, Tulera, Rajasthan 301001) as their location. The map pin uses that listing.
 
 export interface LocationDetails {
   area: string;
@@ -50,6 +50,17 @@ export const destinationLocations: Record<string, LocationDetails> = {
     mapsLabel: "the Karolan Ka Barh area",
     mapsNote: "The map shows the Karolan Ka Barh area, not the exact building.",
   },
+  // Owner-confirmed (Nov 2026): every Alwar stay is here. Address as on the Google Business Profile.
+  alwar: {
+    area: "Wonder Megacity, 200 Ft Road, Alwar",
+    streetAddress: "Wonder Megacity, 200 Ft Rd, near Wonder Residency, Ranjeet Nagar, Daudpur, Tulera",
+    locality: "Alwar",
+    summary: "Near Wonder Residency, Ranjeet Nagar, Tulera (PIN 301001)",
+    gettingThere: [],
+    nearby: [],
+    mapsQuery: "Studios by Ritumbhara Alwar, 200 Ft Rd, Tulera, Rajasthan 301001",
+    mapsLabel: "Studios by Ritumbhara Alwar",
+  },
 };
 
 // Applies to a single property, and takes priority over destinationLocations.
@@ -78,23 +89,6 @@ export const propertyLocations: Record<string, LocationDetails> = {
     gettingThere: [],
     nearby: [],
   },
-  // Owner-confirmed (Nov 2026). No map or distances (unverified).
-  "apartment-813": {
-    area: "Wonder Megacity, Alwar",
-    streetAddress: "Wonder Megacity",
-    locality: "Alwar",
-    summary: "Message us on WhatsApp for directions",
-    gettingThere: [],
-    nearby: [],
-  },
-  "studio-807-alwar": {
-    area: "Wonder Megacity, Alwar",
-    streetAddress: "Wonder Megacity",
-    locality: "Alwar",
-    summary: "Message us on WhatsApp for directions",
-    gettingThere: [],
-    nearby: [],
-  },
   "villa-65-sariska": {
     area: "Alwar district, near Sariska Tiger Reserve",
     summary: "12 km (about 30 minutes) by road from Alwar city",
@@ -120,10 +114,9 @@ export function getLocationDetails(propertySlug: string, destinationSlug: string
   return propertyLocations[propertySlug] || destinationLocations[destinationSlug];
 }
 
-// Destinations whose property placement is NOT verified (Oct 2026). Hotel-Spider, the source of truth,
-// lists the "Alwar"-named rooms at 302022 Jaipur, Rajasthan, and does not confirm they are in Alwar.
-// Property pages and cards for these destinations therefore make no city/area claim.
-export const unverifiedPlacementDestinations: string[] = ["alwar"];
+// Destinations whose property placement is NOT verified. Property pages and cards for these make no city/area claim.
+// Alwar was here until the owner confirmed its location (Nov 2026).
+export const unverifiedPlacementDestinations: string[] = [];
 
 export function isPlacementVerified(destinationSlug: string): boolean {
   return unverifiedPlacementDestinations.indexOf(destinationSlug) === -1;
