@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useId, useState } from "react";
-import { HostexQuote, fetchHostexQuote, hostexCheckoutUrl, hostexSearchPath } from "@/lib/hostex";
+import { hostexCheckoutUrl, hostexSearchPath } from "@/lib/hostex";
+import { useHostexQuote } from "@/lib/useHostexQuote";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { destinations } from "@/config/destinations.config";
@@ -61,20 +62,7 @@ export default function CheckAvailabilityWidget({
   const hostexId = selectedStay ? selectedStay.hostexListingId : undefined;
   const anyHostexHere = destinationStays.some(function (p) { return !!p.hostexListingId; });
   const canQuote = !!hostexId && hasRange && !dateError;
-  const [quote, setQuote] = useState<{ key: string; status: "loading" | "ready" | "error"; data?: HostexQuote }>({ key: "", status: "loading" });
-  const quoteKey = canQuote ? [hostexId, trip.checkIn, trip.checkOut, guests].join("|") : "";
-  useEffect(function () {
-    if (!quoteKey || !hostexId) return;
-    const ctrl = new AbortController();
-    setQuote({ key: quoteKey, status: "loading" });
-    const t = setTimeout(function () {
-      fetchHostexQuote(hostexId, trip.checkIn, trip.checkOut, guests, ctrl.signal)
-        .then(function (data) { setQuote({ key: quoteKey, status: "ready", data: data }); })
-        .catch(function () { if (!ctrl.signal.aborted) setQuote({ key: quoteKey, status: "error" }); });
-    }, 250);
-    return function () { clearTimeout(t); ctrl.abort(); };
-  }, [quoteKey]); // eslint-disable-line react-hooks/exhaustive-deps
-  const q = quote.key === quoteKey ? quote : { key: quoteKey, status: "loading" as const, data: undefined };
+  const q = useHostexQuote(hostexId, trip.checkIn, trip.checkOut, guests, canQuote);
 
   // Does the group fit? Uses capacities listed on the booking engine only; unknown capacities are never assumed.
   const pool = selectedStay ? [selectedStay] : destinationStays;
@@ -201,7 +189,7 @@ export default function CheckAvailabilityWidget({
               </>
             );
           }
-          if (q.status === "loading") {
+          if (q.status === "loading" || q.status === "idle") {
             return <button type="button" aria-disabled="true" aria-busy="true" className={ctaClass + " opacity-80 cursor-wait"}>Checking live price…</button>;
           }
           if (q.status === "ready" && q.data && q.data.available && q.data.ratePlanId) {
