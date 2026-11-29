@@ -13,6 +13,7 @@ import FallbackImage from "@/components/immersive/FallbackImage";
 import type { SceneSlug } from "@/components/immersive/DestinationScene";
 import HeroPhotosButton from "@/components/HeroPhotosButton";
 import SaveStayButton from "@/components/SaveStayButton";
+import { getHostexCardData } from "@/lib/hostex-server";
 
 // Existing standalone landing pages with directions and FAQs for each destination (Week 3: UX-005, UX-012).
 const travelGuides: Record<string, string> = {
@@ -115,7 +116,13 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
   const guideHref = placeDestination ? travelGuides[placeDestination.slug] : undefined;
   const location = placeDestination ? getLocationDetails(property.slug, placeDestination.slug) : undefined;
   const heroAlt = property.name + " \u2014 " + property.propertyType.toLowerCase() + (placeDestination ? " in " + placeDestination.name + ", " + placeDestination.state : "");
-  const gallery = property.gallery || [];
+  // Photos: the same Hostex set guests see on the /book page, falling back to our own config if Hostex can't be reached.
+  const hostex = property.hostexListingId ? await getHostexCardData(property.hostexListingId) : null;
+  const hostexPhotos = hostex && hostex.photos && hostex.photos.length ? hostex.photos.slice(0, 40) : null;
+  const heroSrc = hostexPhotos ? hostexPhotos[0] : property.heroImage;
+  const gallery = hostexPhotos
+    ? hostexPhotos.slice(1).map(function (src, i) { return { src: src, alt: property.name + " \u2014 photo " + (i + 2) }; })
+    : property.gallery || [];
   const nearby: string[] = location ? location.nearby : placeDestination ? placeDestination.thingsToDo.map(function (t) { return t.title; }) : [];
   const gettingThereList: string[] = location ? location.gettingThere : placeDestination && placeDestination.transportation ? [placeDestination.transportation] : [];
   // Where the place line and Location section point: verified area, verified city, the booking engine's
@@ -176,7 +183,7 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
     React.createElement("script", { type: "application/ld+json", dangerouslySetInnerHTML: { __html: JSON.stringify(lodgingSchema) } }),
     React.createElement("script", { type: "application/ld+json", dangerouslySetInnerHTML: { __html: JSON.stringify(breadcrumbSchema) } }),
     React.createElement("div", { className: "relative h-[62vh] min-h-[420px] max-h-[680px] w-full overflow-hidden bg-charcoal" },
-      React.createElement(FallbackImage, { src: property.heroImage, alt: heroAlt, sizes: "100vw", priority: true, note: false, scene: placeDestination ? (placeDestination.slug as SceneSlug) : undefined, className: "object-cover" }),
+      React.createElement(FallbackImage, { src: heroSrc, alt: heroAlt, sizes: "100vw", priority: true, note: false, scene: placeDestination ? (placeDestination.slug as SceneSlug) : undefined, className: "object-cover" }),
       React.createElement("div", { className: "absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/45" }),
       gallery.length > 0 && React.createElement(HeroPhotosButton, { count: gallery.length + 1 }),
       React.createElement("div", { className: "absolute top-[6.5rem] right-4 lg:right-10 z-10" }, React.createElement(SaveStayButton, { slug: property.slug, name: property.name })),
@@ -210,7 +217,7 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
       React.createElement("div", { className: "min-w-0" },
         React.createElement("p", { className: "text-lg lg:text-xl text-charcoal leading-relaxed mb-10 max-w-2xl" }, property.description),
         // Photos with a full-screen viewer (tap any photo, arrows, swipe, keyboard). The hero is photo 1.
-        gallery.length > 0 && React.createElement(PropertyGallery, { name: property.name, photos: [{ src: property.heroImage, alt: heroAlt }].concat(gallery) }),
+        gallery.length > 0 && React.createElement(PropertyGallery, { name: property.name, photos: [{ src: heroSrc, alt: heroAlt }].concat(gallery) }),
         React.createElement("section", { className: "mb-10" },
           React.createElement("h2", { className: "text-3xl mb-5" }, "Amenities"),
           property.amenities.length > 0

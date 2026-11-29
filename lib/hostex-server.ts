@@ -11,6 +11,7 @@ export interface HostexCardData {
   baths?: number;
   placeType?: string;
   basePrice?: number; // rupees
+  photos?: string[]; // full photo set, large size, in Hostex order
 }
 
 export async function getHostexCardData(listingId: string): Promise<HostexCardData | null> {
@@ -33,6 +34,9 @@ export async function getHostexCardData(listingId: string): Promise<HostexCardDa
       baths: typeof d.bathroom === "number" ? d.bathroom : undefined,
       placeType: d.type_str || undefined,
       basePrice: d.base_price ? d.base_price / 100 : undefined,
+      photos: Array.isArray(d.photos)
+        ? d.photos.map(function (ph: { urls?: { w1440?: string; public?: string } }) { return ph.urls ? ph.urls.w1440 || ph.urls.public : undefined; }).filter(Boolean)
+        : undefined,
     };
   } catch {
     return null;
