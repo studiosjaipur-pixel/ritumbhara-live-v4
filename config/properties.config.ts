@@ -377,13 +377,14 @@ export const properties: Property[] = [
     slug: "apartment-103",
     hostexListingId: "124489",
     seoTitle: "Apartment 103, Designer Flat in Jaipur",
-    seoDescription: "A designer flat with a cozy private work space, for up to 5 guests in Jaipur. See photos, amenities and live rates.",
+    seoDescription: "A designer 2-bedroom flat with a study room, for up to 5 guests in Jaipur. See photos, amenities and live rates.",
+    bedrooms: 2, // owner-confirmed (Nov 2026), plus a study room
     destinationSlug: "jaipur",
     propertyType: "Serviced Apartment",
     heroImage: "https://bs-image.myhostex.com/listing_images/aa781e18-7def-cd7e-7a49-86b312b1fac9.jpeg/w1440",
     amenities: [],
     maxGuests: 5, // per the Hostex listing (Nov 2026)
-    description: "A designer flat with a cozy private work space, for up to 5 guests.",
+    description: "A designer 2-bedroom flat with a study room, for up to 5 guests.",
     contact: { phone: "+91 9503002629", email: "studios.jaipur@gmail.com" },
     featured: false,
   },
@@ -392,13 +393,14 @@ export const properties: Property[] = [
     slug: "amarbagh-farmstay",
     hostexListingId: "124484",
     seoTitle: "AmarBagh, Private Pool Farmstay near Jaipur",
-    seoDescription: "A private pool farmstay with a fruit garden near Jaipur, for up to 10 guests. See photos, amenities and live rates.",
+    seoDescription: "A 2-bedroom private pool farmstay with a fruit garden near Jaipur, for up to 10 guests. See photos, amenities and live rates.",
+    bedrooms: 2, // owner-confirmed (Nov 2026)
     destinationSlug: "jaipur",
     propertyType: "Farmstay",
     heroImage: "https://bs-image.myhostex.com/listing_images/91228a0d-96a1-3379-6cc5-8484dc192d2d.jpeg/w1440",
     amenities: [],
     maxGuests: 10, // per the Hostex listing (Nov 2026)
-    description: "A private pool farmstay with a fruit garden near Jaipur, for up to 10 guests.",
+    description: "A 2-bedroom private pool farmstay with a fruit garden near Jaipur, for up to 10 guests.",
     contact: { phone: "+91 9503002629", email: "studios.jaipur@gmail.com" },
     featured: false,
   },
