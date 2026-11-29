@@ -20,7 +20,7 @@ export const destinations: Destination[] = [
     state: "Rajasthan",
     status: "operational",
     heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u69e76a5fdc6b9/03u69e8535df276f.jpg",
-    shortStory: "The Pink City, and Ritumbhara's founding destination, with five managed studios.",
+    shortStory: "The Pink City, and Ritumbhara's founding destination, with ten studios, a designer flat and a private pool farmstay.",
     propertyCount: 5,
     proximity: "Karolan Ka Barh, Jeerota village \u2014 about 19 km from central Jaipur",
     thingsToDo: [],

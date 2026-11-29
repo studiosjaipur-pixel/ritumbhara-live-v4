@@ -45,7 +45,7 @@ const steps = [
     body: "Guests on WhatsApp and the booking apps get quick, accurate replies about check-in, Wi-Fi, directions and house rules. Anything the AI cannot settle goes to your team with the full chat attached.",
     chat: [
       ["guest", "What time is check-in? Can we come early?"],
-      ["ai", "Check-in is from 2 pm. I'll ask the team about an early arrival and confirm shortly."],
+      ["ai", "Check-in is from 1 pm. I'll ask the team about an early arrival and confirm shortly."],
     ],
   },
   {

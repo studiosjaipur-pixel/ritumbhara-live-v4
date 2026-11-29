@@ -33,11 +33,11 @@ const faqs: Faq[] = [
   },
   {
     question: "Is the phone number the same as the WhatsApp number?",
-    answer: "No. Calls go to +91 95030 02629. WhatsApp messages go to a separate number, shown on this page.",
+    answer: "Yes. Calls and WhatsApp messages both go to +91 95030 02629.",
   },
   {
     question: "Where is Ritumbhara located?",
-    answer: "Our business address, as listed on our online booking engine, is 302022 Jaipur, Rajasthan, India. Our stays are in Jaipur, Alwar and near Sariska, and each property page shows that stay's own location details.",
+    answer: "Our corporate address is Ashadeep Studios, Jagatpura, Jaipur, Rajasthan, India. Our stays are in Jaipur, Alwar and near Sariska, and each property page shows that stay's own location details.",
   },
   {
     question: "I own a property. How do I work with Ritumbhara?",

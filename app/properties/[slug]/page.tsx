@@ -89,9 +89,7 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
           addressRegion: placeDestination.state,
           addressCountry: "IN",
         }
-      : property.bookingEngineListed
-        ? { "@type": "PostalAddress", postalCode: "302022", addressLocality: "Jaipur", addressRegion: "Rajasthan", addressCountry: "IN" }
-        : undefined,
+      : undefined,
     amenityFeature: property.amenities.map(function (a) {
       return { "@type": "LocationFeatureSpecification", name: a, value: true };
     }),
@@ -135,7 +133,7 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
     ? location.area + ", " + (placeDestination ? placeDestination.state : "")
     : placeDestination
       ? placeDestination.name + ", " + placeDestination.state
-      : property.bookingEngineListed ? bookingEngine.address : "Rajasthan, India";
+      : "Rajasthan, India";
   const hasRoomLink = !!property.hotelSpiderBookingUrl;
 
   // Common guest questions (UX-007, UX-010). Answers use only verified site data; anything not yet
@@ -159,9 +157,7 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
         ? location.area + ". " + location.summary + "."
         : placeDestination
           ? "In " + placeDestination.name + ", " + placeDestination.state + ". Message us on WhatsApp for directions."
-          : property.bookingEngineListed
-            ? "Our booking engine lists the address as " + bookingEngine.address + ". Message us on WhatsApp for the exact location and directions."
-            : "Message us on WhatsApp for the exact location and directions.",
+          : "Message us on WhatsApp for the exact location and directions.",
     });
     const gettingThere = gettingThereList.join(". ");
     if (gettingThere) faqItems.push({ q: "How do I get there?", a: gettingThere + (/[.]$/.test(gettingThere) ? "" : ".") });
@@ -244,9 +240,7 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
             ? location.summary
             : placeDestination
               ? "Exact location details on request \u2014 message us on WhatsApp for directions."
-              : property.bookingEngineListed
-                ? "The address our booking engine lists for this room. Message us on WhatsApp for the exact location and directions."
-                : "Message us on WhatsApp for the exact location and directions."),
+              : "Message us on WhatsApp for the exact location and directions."),
           React.createElement("div", { className: "grid sm:grid-cols-2 gap-x-8 gap-y-5 mb-4" },
             gettingThereList.length > 0 && React.createElement("div", null,
               React.createElement("h3", { className: "text-sm font-semibold text-sage mb-2" }, "Getting there"),
