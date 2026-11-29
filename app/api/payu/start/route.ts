@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { quoteForCheckout, payuEnabled } from "@/lib/checkout";
 import { payuConfig, requestHash, newTxnId, sign, PayuRequest } from "@/lib/payu";
+import { cleanGuests, isCheckoutId, uploadGuestFile } from "@/lib/guest-ids";
 
 export const dynamic = "force-dynamic";
 
@@ -18,11 +19,16 @@ export async function POST(req: Request) {
   if (name.length < 2) return NextResponse.json({ error: "Please enter your full name." }, { status: 400 });
   if (!EMAIL.test(email) || /[|<>"]/.test(email)) return NextResponse.json({ error: "Please enter a valid email." }, { status: 400 });
   if (phone.length !== 10) return NextResponse.json({ error: "Please enter a 10-digit mobile number." }, { status: 400 });
-  if (b.agree !== true) return NextResponse.json({ error: "Please accept the booking and cancellation policy." }, { status: 400 });
+  if (b.agree !== true) return NextResponse.json({ error: "Please accept the Terms of Stay and cancellation policy." }, { status: 400 });
+  if (b.idConsent !== true) return NextResponse.json({ error: "Please confirm the ID details and consent to ID verification." }, { status: 400 });
+  if (!isCheckoutId(b.checkoutId)) return NextResponse.json({ error: "Please reload the page and try again." }, { status: 400 });
+  const checkoutId = b.checkoutId;
 
   const r = await quoteForCheckout(String(b.stay || ""), String(b.checkIn || ""), String(b.checkOut || ""), Number(b.adults));
   if (!r.ok) return NextResponse.json({ error: r.reason }, { status: 409 });
   const q = r.quote;
+  const g = cleanGuests(b.guests, checkoutId, q.adults);
+  if (!g.ok) return NextResponse.json({ error: g.error }, { status: 400 });
 
   const origin = (process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin).replace(/\/$/, "");
   const txnid = newTxnId();
@@ -30,7 +36,8 @@ export async function POST(req: Request) {
   const pr: PayuRequest = {
     txnid: txnid,
     amount: amount,
-    productinfo: q.property.slug,
+    // "<slug>:<checkoutId>" so the return step can link the booking to its guest IDs.
+    productinfo: q.property.slug + ":" + checkoutId,
     firstname: name,
     email: email,
     phone: phone,
@@ -57,6 +64,28 @@ export async function POST(req: Request) {
     furl: origin + "/api/payu/return",
     hash: requestHash(pr, cfg.key, cfg.salt),
   };
+  // Booking record next to the ID files (write-once; staff read it in Supabase).
+  try {
+    const record = {
+      txnid: txnid,
+      createdAt: new Date().toISOString(),
+      status: "payment started",
+      stay: q.property.slug,
+      listingId: q.listingId,
+      checkIn: q.checkIn,
+      checkOut: q.checkOut,
+      guestsCount: q.adults,
+      amount: amount,
+      bookedBy: { name: name, email: email, phone: phone },
+      acceptedTermsOfStay: true,
+      idConsent: true,
+      guests: g.guests,
+    };
+    await uploadGuestFile("web/" + checkoutId + "/booking-" + txnid + ".json", JSON.stringify(record, null, 2), "application/json");
+  } catch (e) {
+    console.error("[payu] guest record not saved", txnid, checkoutId, e);
+    return NextResponse.json({ error: "We couldn't save the guest IDs. Please try again." }, { status: 502 });
+  }
   console.log("[payu] start", txnid, q.property.slug, q.checkIn, q.checkOut, amount);
   return NextResponse.json({ action: cfg.paymentUrl, fields: fields });
 }
