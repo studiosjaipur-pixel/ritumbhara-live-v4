@@ -55,7 +55,7 @@ export default function ImmersiveHero({
             })}
           </nav>
           <p className="rb-rise rb-rise-3 text-sm text-ivory/75 mt-6">
-            <span className="text-gold">★ </span>Airbnb Superhost · Book direct, no OTA fees
+            <span className="text-gold">★ </span>Airbnb Superhost · 420+ Airbnb reviews since 2020 · Book direct, no OTA fees
           </p>
         </div>
         <div className="rb-rise rb-rise-3 w-full lg:justify-self-end lg:max-w-xl [&>*]:!bg-ivory [&>*]:rounded-sm [&>*]:shadow-[0_30px_80px_-20px_rgba(20,4,12,0.7)] [&>*]:ring-1 [&>*]:ring-ivory/30">
