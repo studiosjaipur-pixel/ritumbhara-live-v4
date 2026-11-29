@@ -13,6 +13,7 @@ import FallbackImage from "@/components/immersive/FallbackImage";
 import type { SceneSlug } from "@/components/immersive/DestinationScene";
 import HeroPhotosButton from "@/components/HeroPhotosButton";
 import SaveStayButton from "@/components/SaveStayButton";
+import ShareStayButton from "@/components/ShareStayButton";
 import { getHostexCardData } from "@/lib/hostex-server";
 
 // Existing standalone landing pages with directions and FAQs for each destination (Week 3: UX-005, UX-012).
@@ -32,6 +33,9 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   if (!property) return {};
   const title = property.seoTitle || property.name;
   const description = property.seoDescription || property.description;
+  // Link previews (WhatsApp, social) use the same Hostex cover photo as the page.
+  const hx = property.hostexListingId ? await getHostexCardData(property.hostexListingId) : null;
+  const shareImage = (hx && hx.photo) || property.heroImage;
   return {
     title: title,
     description: description,
@@ -43,13 +47,13 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
       title: title,
       description: description,
       url: "/properties/" + property.slug,
-      images: [{ url: property.heroImage }],
+      images: [{ url: shareImage }],
     },
     twitter: {
       card: "summary_large_image",
       title: title,
       description: description,
-      images: [property.heroImage],
+      images: [shareImage],
     },
   };
 }
@@ -186,7 +190,7 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
       React.createElement(FallbackImage, { src: heroSrc, alt: heroAlt, sizes: "100vw", priority: true, note: false, scene: placeDestination ? (placeDestination.slug as SceneSlug) : undefined, className: "object-cover" }),
       React.createElement("div", { className: "absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/45" }),
       gallery.length > 0 && React.createElement(HeroPhotosButton, { count: gallery.length + 1 }),
-      React.createElement("div", { className: "absolute top-[6.5rem] right-4 lg:right-10 z-10" }, React.createElement(SaveStayButton, { slug: property.slug, name: property.name })),
+      React.createElement("div", { className: "absolute top-[6.5rem] right-4 lg:right-10 z-10 flex gap-2" }, React.createElement(ShareStayButton, { name: property.name, path: "/properties/" + property.slug }), React.createElement(SaveStayButton, { slug: property.slug, name: property.name })),
       React.createElement("div", { className: "absolute top-24 left-0 right-0 px-6 lg:px-10" },
         React.createElement("nav", { "aria-label": "Breadcrumb", className: "max-w-7xl mx-auto text-xs text-ivory/80 flex flex-wrap items-center gap-x-2" },
           React.createElement("a", { href: "/", className: "inline-flex items-center min-h-[44px] hover:text-ivory" }, "Home"),

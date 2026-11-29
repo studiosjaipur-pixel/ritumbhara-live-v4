@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useScroll } from "framer-motion";
 import DestinationScene from "./DestinationScene";
 
-const HEADLINE = "A Home-Away-From-Home, Managed So You Don't Have To Worry.";
+const HEADLINE = "Spotless Stays in Jaipur, Alwar & Sariska. Book Direct.";
 
 // Full-screen opening: a dusk-lit Jaipur skyline that parallaxes as you scroll, a headline that lifts in word by
 // word, and the availability form as the single action. The words are real text in the page, drawn with CSS, so
@@ -31,7 +31,7 @@ export default function ImmersiveHero({
         <div className="min-w-0">
           <p className="rb-rise flex items-center gap-3 text-sm font-medium text-gold mb-6">
             <span aria-hidden className="h-px w-10 bg-gold" />
-            India, Thoughtfully Hosted
+            Rajasthan, Thoughtfully Hosted
           </p>
           <h1 className="text-[1.95rem] sm:text-[3.2rem] xl:text-[3.4rem] leading-[1.06] text-ivory mb-6 max-w-2xl">
             {words.map(function (w, i) {
@@ -43,7 +43,7 @@ export default function ImmersiveHero({
             })}
           </h1>
           <p className="rb-rise rb-rise-3 text-lg text-ivory/85 leading-relaxed max-w-md mb-6">
-            Hotels, villas, serviced apartments and boutique stays across India, each one managed to the same exacting standard.
+            Studios, a penthouse and a private pool villa in Rajasthan, run by an Airbnb Superhost team. See live prices, book in minutes, pay no OTA fees.
           </p>
           <nav aria-label="Our destinations" className="rb-rise rb-rise-3 flex flex-wrap items-center gap-2">
             {stops.map(function (s) {

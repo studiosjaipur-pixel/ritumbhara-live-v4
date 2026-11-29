@@ -249,6 +249,16 @@ export default function CheckAvailabilityWidget({
           );
         }
 
+        // No dates yet, but this place has bookable stays: lead with live prices, WhatsApp as the backup.
+        if (!selectedStay && anyHostexHere) {
+          return (
+            <>
+              <Link href="/book" data-book-cta="hostex-browse" className={ctaClass}>See stays &amp; live prices</Link>
+              {waLink("Or ask us on WhatsApp", false)}
+            </>
+          );
+        }
+
         return waLink("Check Availability via WhatsApp", true);
       })()}
 
@@ -267,9 +277,15 @@ export default function CheckAvailabilityWidget({
         </Link>
       ) : null}
 
-      <p className="text-xs text-center text-charcoal-muted mt-3">
-        {hostexId || anyHostexHere ? "Book direct with Ritumbhara \u2014 no OTA fees" : "We reply directly \u2014 no OTA fees, real-time human answers"}
-      </p>
+      {hostexId || anyHostexHere ? (
+        <ul className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-charcoal-muted" aria-label="Why book direct">
+          <li><span className="text-sage" aria-hidden>{"\u2713 "}</span>No OTA fees</li>
+          <li><span className="text-sage" aria-hidden>{"\u2713 "}</span>Airbnb Superhost team</li>
+          <li><span className="text-sage" aria-hidden>{"\u2713 "}</span>Real people on WhatsApp</li>
+        </ul>
+      ) : (
+        <p className="text-xs text-center text-charcoal-muted mt-3">We reply directly {"\u2014"} no OTA fees, real-time human answers</p>
+      )}
     </div>
   );
 }

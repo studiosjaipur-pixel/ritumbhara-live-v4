@@ -46,10 +46,6 @@ return React.createElement(
                         React.createElement("span", { className: "w-2.5 h-2.5 rounded-full bg-burgundy" }),
                         "Open"
                         ),
-    React.createElement("span", { className: "flex items-center gap-1.5" },
-                        React.createElement("span", { className: "w-2.5 h-2.5 rounded-full bg-charcoal-muted" }),
-                        "Coming soon"
-                        )
     ),
   markerPositions.map(function (marker) {
     const destination = destinations.find(function (d) { return d.slug === marker.slug; });
