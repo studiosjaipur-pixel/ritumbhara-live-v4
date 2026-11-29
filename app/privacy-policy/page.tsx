@@ -9,7 +9,7 @@ import { WHATSAPP_DISPLAY_NUMBER } from "@/lib/whatsapp";
 // Content reflects what the site and the WhatsApp assistant actually do today. If a provider or a
 // retention period changes, update this file and LAST_UPDATED.
 
-const LAST_UPDATED = "31 October 2026";
+const LAST_UPDATED = "29 November 2026";
 const EMAIL_PRIMARY = "reservations@ritumbhara.com";
 const EMAIL_SECONDARY = "studios.jaipur@gmail.com";
 const PHONE_DISPLAY = "+91 95030 02629";
@@ -47,7 +47,8 @@ const sections: Section[] = [
         items: [
           "Details you give us: your name, email address, phone or WhatsApp number, the destination or property you are interested in, travel dates, number of guests, special requirements, and anything you write in a message.",
           "WhatsApp messages: the messages you send to our WhatsApp number, your WhatsApp number and profile name, and when messages were sent and delivered.",
-          "Booking details: if you stay with us, our property management system gives us your name, contact details, booking dates, room and booking status. This website does not take payments or store card details.",
+          "Booking details: if you stay with us, our property management system gives us your name, contact details, booking dates, room and booking status. Online payments are handled by PayU; we never see or store card details.",
+          "Guest IDs: when you book on this website we ask for a government photo ID for every guest (name, ID type, ID number, and a photo of the ID). For Aadhaar we ask only for the last 4 digits and you may upload a masked Aadhaar. IDs are stored in a private, access-controlled store, are seen only by our team, are used to verify guests, keep the property safe and meet legal reporting duties (for example Form C for foreign nationals), and are deleted once they are no longer needed for those purposes or by law.",
           "Website activity: when you tap a WhatsApp button on our site, we record the page, the button, any campaign tags in the link (such as utm_source) and the page you came from. A tap does not tell us your name or number.",
           "Partner enquiries: property owners who contact us about working with Ritumbhara share business and contact details and information about their property.",
         ],

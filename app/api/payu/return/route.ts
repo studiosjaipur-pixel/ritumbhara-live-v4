@@ -19,7 +19,9 @@ export async function POST(req: Request) {
   const p: Record<string, string> = {};
   form.forEach(function (v, k) { p[k] = String(v); });
   const txnid = p.txnid || "";
-  const slug = p.productinfo || "";
+  // productinfo is "<slug>:<checkoutId>" (older payments: just the slug).
+  const slug = (p.productinfo || "").split(":")[0];
+  const checkoutId = (p.productinfo || "").split(":")[1] || "";
   const back = { stay: slug, in: p.udf2 || "", out: p.udf3 || "", g: p.udf4 || "" };
 
   if (!cfg.ready || !responseHashOk(p, cfg.key, cfg.salt)) {
@@ -52,13 +54,13 @@ export async function POST(req: Request) {
       email: p.email,
       phone: p.phone,
       amount: amount,
-      remarks: "Website booking (" + (property ? property.name : slug) + "). Paid in full online via PayU. txnid " + txnid + ", PayU id " + (v.mihpayid || p.mihpayid || ""),
+      remarks: "Website booking (" + (property ? property.name : slug) + "). Paid in full online via PayU. txnid " + txnid + ", PayU id " + (v.mihpayid || p.mihpayid || "") + (checkoutId ? ". Guest IDs + accepted Terms of Stay: Supabase guest-ids/web/" + checkoutId : ""),
     });
     done.c = r.code;
     console.log("[payu] booked", txnid, r.code, r.status);
   } catch (e) {
     // Money is in, but the booking needs a human. The guest still sees a clear "paid" page.
-    console.error("[payu] PAID BUT HOSTEX BOOKING FAILED", txnid, slug, p.udf2, p.udf3, p.amount, p.firstname, p.phone, e);
+    console.error("[payu] PAID BUT HOSTEX BOOKING FAILED", txnid, slug, checkoutId, p.udf2, p.udf3, p.amount, p.firstname, p.phone, e);
     done.c = "";
   }
   done.s = sign(["ok", done.stay, done.in, done.out, done.g, done.a, done.t, done.c].join("|"));

@@ -14,6 +14,7 @@ export default function sitemap() {
     { url: base + "/contact", lastModified: now, changeFrequency: "yearly", priority: 0.5 },
     { url: base + "/book", lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: base + "/privacy-policy", lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: base + "/terms-of-stay", lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: base + "/experiences", lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: base + "/destinations", lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: base + "/journal", lastModified: now, changeFrequency: "weekly", priority: 0.7 },
