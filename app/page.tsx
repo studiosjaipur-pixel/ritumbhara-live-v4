@@ -129,7 +129,7 @@ return React.createElement("main", null,
                                React.createElement("div", { id: "find-us", className: "scroll-mt-28 min-w-0" },
                                  React.createElement("h2", { className: "text-4xl lg:text-5xl text-charcoal mb-5" }, "Find Us"),
                                  React.createElement("address", { className: "not-italic text-lg text-charcoal mb-1" }, "Ritumbhara, " + bookingEngine.address),
-                                 React.createElement("p", { className: "text-sm text-charcoal-soft mb-5" }, "Our business address, as listed on our online booking engine. Each property page has that stay\u2019s own location details."),
+                                 React.createElement("p", { className: "text-sm text-charcoal-soft mb-5" }, "Our corporate address. Each property page has that stay\u2019s own location details."),
                                  React.createElement("div", { className: "relative aspect-[4/3] sm:aspect-[16/9] w-full overflow-hidden rounded-sm bg-sand mb-3" },
                                    React.createElement("iframe", { src: "https://www.google.com/maps?q=" + encodeURIComponent(bookingEngine.address) + "&output=embed", title: "Map of " + bookingEngine.address, loading: "lazy", referrerPolicy: "no-referrer-when-downgrade", className: "absolute inset-0 w-full h-full border-0" })
                                  ),

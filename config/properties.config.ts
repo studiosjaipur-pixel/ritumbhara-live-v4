@@ -2,7 +2,7 @@ export interface Property {
   name: string;
   slug: string;
   destinationSlug: "jaipur" | "alwar" | "sariska";
-  propertyType: "Studio" | "Serviced Apartment" | "Villa";
+  propertyType: "Studio" | "Serviced Apartment" | "Villa" | "Farmstay";
   heroImage: string;
   // Additional verified photos of this property (e.g. from its Hotel Spider listing), shown in a
   // gallery on the property page. Leave unset until real photos are available — never reuse another
@@ -292,4 +292,114 @@ export const properties: Property[] = [
     contact: { phone: "+91 9503002629", email: "studios.jaipur@gmail.com" },
     featured: true,
   },
-  ];
+    {
+    name: "Studio 212",
+    slug: "studio-212",
+    hostexListingId: "124474",
+    seoTitle: "Studio 212, Serviced Studio in Jaipur",
+    seoDescription: "A romantic studio with a Juliet balcony, near Bombay Hospital, for up to 2 guests in Jaipur. Check-in from 1 PM. See photos, amenities and live rates.",
+    bedrooms: 1,
+    destinationSlug: "jaipur",
+    propertyType: "Studio",
+    heroImage: "https://bs-image.myhostex.com/listing_images/d1cd1d3a-ea70-48be-8270-f0717518643f.png/w1440",
+    amenities: [],
+    maxGuests: 2, // per the Hostex listing (Nov 2026)
+    description: "A romantic studio with a Juliet balcony, near Bombay Hospital, for up to 2 guests in Jaipur.",
+    contact: { phone: "+91 9503002629", email: "studios.jaipur@gmail.com" },
+    featured: false,
+  },
+  {
+    name: "Studio 1211",
+    slug: "studio-1211",
+    hostexListingId: "124479",
+    seoTitle: "Studio 1211, Serviced Studio in Jaipur",
+    seoDescription: "A boho studio with a Juliet balcony and 100 Mbps wifi, for up to 2 guests in Jaipur. Check-in from 1 PM. See photos, amenities and live rates.",
+    bedrooms: 1,
+    destinationSlug: "jaipur",
+    propertyType: "Studio",
+    heroImage: "https://bs-image.myhostex.com/listing_images/4f6ab406-8f20-54c7-c5c4-86b11c873d97.jpeg/w1440",
+    amenities: [],
+    maxGuests: 2, // per the Hostex listing (Nov 2026)
+    description: "A boho studio with a Juliet balcony and 100 Mbps wifi, for up to 2 guests in Jaipur.",
+    contact: { phone: "+91 9503002629", email: "studios.jaipur@gmail.com" },
+    featured: false,
+  },
+  {
+    name: "Studio 1213",
+    slug: "studio-1213",
+    hostexListingId: "124486",
+    seoTitle: "Studio 1213, Serviced Studio in Jaipur",
+    seoDescription: "A couple studio with a Juliet balcony, near Bombay Hospital, for up to 2 guests in Jaipur. Check-in from 1 PM. See photos, amenities and live rates.",
+    bedrooms: 1,
+    destinationSlug: "jaipur",
+    propertyType: "Studio",
+    heroImage: "https://bs-image.myhostex.com/listing_images/212af4f4-d09b-0ffd-2a7f-f19df38f9977.jpeg/w1440",
+    amenities: [],
+    maxGuests: 2, // per the Hostex listing (Nov 2026)
+    description: "A couple studio with a Juliet balcony, near Bombay Hospital, for up to 2 guests in Jaipur.",
+    contact: { phone: "+91 9503002629", email: "studios.jaipur@gmail.com" },
+    featured: false,
+  },
+  {
+    name: "Studio 615",
+    slug: "studio-615",
+    hostexListingId: "124491",
+    seoTitle: "Studio 615, Serviced Studio in Jaipur",
+    seoDescription: "A modern work studio with fast wifi and a Juliet balcony, for up to 2 guests in Jaipur. Check-in from 1 PM. See photos, amenities and live rates.",
+    bedrooms: 1,
+    destinationSlug: "jaipur",
+    propertyType: "Studio",
+    heroImage: "https://bs-image.myhostex.com/listing_images/15100da5-f3cc-be03-3e02-704bb0e9d6f8.png/w1440",
+    amenities: [],
+    maxGuests: 2, // per the Hostex listing (Nov 2026)
+    description: "A modern work studio with fast wifi and a Juliet balcony, for up to 2 guests in Jaipur.",
+    contact: { phone: "+91 9503002629", email: "studios.jaipur@gmail.com" },
+    featured: false,
+  },
+  {
+    name: "Studio 616",
+    slug: "studio-616",
+    hostexListingId: "124485",
+    seoTitle: "Studio 616, Serviced Studio in Jaipur",
+    seoDescription: "A romantic studio with a balcony and rooftop access, for up to 2 guests in Jaipur. Check-in from 1 PM. See photos, amenities and live rates.",
+    bedrooms: 1,
+    destinationSlug: "jaipur",
+    propertyType: "Studio",
+    heroImage: "https://bs-image.myhostex.com/listing_images/e064bf2a-18a6-7bd8-7503-2847cf7ab6ef.jpeg/w1440",
+    amenities: [],
+    maxGuests: 2, // per the Hostex listing (Nov 2026)
+    description: "A romantic studio with a balcony and rooftop access, for up to 2 guests in Jaipur.",
+    contact: { phone: "+91 9503002629", email: "studios.jaipur@gmail.com" },
+    featured: false,
+  },
+  {
+    name: "Apartment 103",
+    slug: "apartment-103",
+    hostexListingId: "124489",
+    seoTitle: "Apartment 103, Designer Flat in Jaipur",
+    seoDescription: "A designer flat with a cozy private work space, for up to 5 guests in Jaipur. See photos, amenities and live rates.",
+    destinationSlug: "jaipur",
+    propertyType: "Serviced Apartment",
+    heroImage: "https://bs-image.myhostex.com/listing_images/aa781e18-7def-cd7e-7a49-86b312b1fac9.jpeg/w1440",
+    amenities: [],
+    maxGuests: 5, // per the Hostex listing (Nov 2026)
+    description: "A designer flat with a cozy private work space, for up to 5 guests.",
+    contact: { phone: "+91 9503002629", email: "studios.jaipur@gmail.com" },
+    featured: false,
+  },
+  {
+    name: "AmarBagh Farmstay",
+    slug: "amarbagh-farmstay",
+    hostexListingId: "124484",
+    seoTitle: "AmarBagh, Private Pool Farmstay near Jaipur",
+    seoDescription: "A private pool farmstay with a fruit garden near Jaipur, for up to 10 guests. See photos, amenities and live rates.",
+    destinationSlug: "jaipur",
+    propertyType: "Farmstay",
+    heroImage: "https://bs-image.myhostex.com/listing_images/91228a0d-96a1-3379-6cc5-8484dc192d2d.jpeg/w1440",
+    amenities: [],
+    maxGuests: 10, // per the Hostex listing (Nov 2026)
+    description: "A private pool farmstay with a fruit garden near Jaipur, for up to 10 guests.",
+    contact: { phone: "+91 9503002629", email: "studios.jaipur@gmail.com" },
+    featured: false,
+  },
+];

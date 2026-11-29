@@ -54,6 +54,21 @@ export const destinationLocations: Record<string, LocationDetails> = {
 
 // Applies to a single property, and takes priority over destinationLocations.
 export const propertyLocations: Record<string, LocationDetails> = {
+  // Not in Karolan Ka Barh. Area from the Hostex listing (Nov 2026); no street, map or distances.
+  "apartment-103": {
+    area: "Jaipur",
+    locality: "Jaipur",
+    summary: "Message us on WhatsApp for directions",
+    gettingThere: [],
+    nearby: [],
+  },
+  "amarbagh-farmstay": {
+    area: "Raniyawas, near Jaipur",
+    locality: "Jaipur",
+    summary: "Message us on WhatsApp for directions",
+    gettingThere: [],
+    nearby: [],
+  },
   // Owner-confirmed (Oct 2026). Not in Karolan Ka Barh like the other Jaipur studios. No map or distances (unverified).
   "studio-925": {
     area: "Urban Suites by BluSalzz Jaipur, Mahal Road, Jagatpura, Jaipur",

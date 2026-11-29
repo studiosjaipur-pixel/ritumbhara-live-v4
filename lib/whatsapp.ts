@@ -1,16 +1,16 @@
 // Website WhatsApp CTAs (Week 5: Website -> WhatsApp leads).
 //
 // Every WhatsApp link on the site is built here, so the number and the reference-code format live in one
-// place. The number is the Twilio-connected WhatsApp sender (founder instruction); Preview deployments can point it at
+// place. The number is the main business number, +91 95030 02629 (founder instruction, Nov 2026); Preview deployments can point it at
 // a test number with NEXT_PUBLIC_WHATSAPP_CTA_NUMBER (see resolveWhatsAppNumber). The general phone number
-// (+91 95030 02629, used for calls, the footer and structured data) is separate and unchanged.
+// (+91 95030 02629) is now the same number.
 //
 // Each link carries a deterministic reference code (e.g. "W-PROP-studio-925") on the last line of the
 // pre-filled message, so the team can see which page/button a WhatsApp conversation came from. A click is
 // only "lead intent": the website never learns the visitor's WhatsApp number.
 
-export const PRODUCTION_WHATSAPP_NUMBER = "918306312778";
-export const PRODUCTION_WHATSAPP_DISPLAY_NUMBER = "+91 83063 12778";
+export const PRODUCTION_WHATSAPP_NUMBER = "919503002629";
+export const PRODUCTION_WHATSAPP_DISPLAY_NUMBER = "+91 95030 02629";
 
 // Preview-only override, for testing against the Meta TEST number without sending visitors to the production
 // number. NEXT_PUBLIC_WHATSAPP_CTA_NUMBER is set ONLY for the Vercel Preview environment (never Production).

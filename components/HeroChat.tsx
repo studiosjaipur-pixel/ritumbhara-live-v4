@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 type Msg = { from: "guest" | "ai"; text: string };
 const qa = [
-  { q: "What time is check-in?", a: "Check-in is from 2 pm. If you arrive earlier, share your time and I will ask the team." },
+  { q: "What time is check-in?", a: "Check-in is from 1 pm. If you arrive earlier, share your time and I will ask the team." },
   { q: "Is there parking?", a: "Yes, one covered spot per unit. Send your arrival time and we will keep it ready." },
   { q: "What is the Wi-Fi password?", a: "It is on the welcome card inside the door. I can also send it here once you check in." },
   { q: "Can we get a late check-out?", a: "I have passed your request to the team. You will get a confirmation here shortly." },

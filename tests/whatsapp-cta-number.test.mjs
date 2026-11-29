@@ -5,11 +5,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { resolveWhatsAppNumber, PRODUCTION_WHATSAPP_NUMBER, PRODUCTION_WHATSAPP_DISPLAY_NUMBER } from "../lib/whatsapp.ts";
 
-const PROD = { number: "918306312778", display: "+91 83063 12778" };
+const PROD = { number: "919503002629", display: "+91 95030 02629" };
 
 test("production number constants are unchanged", () => {
-  assert.equal(PRODUCTION_WHATSAPP_NUMBER, "918306312778");
-  assert.equal(PRODUCTION_WHATSAPP_DISPLAY_NUMBER, "+91 83063 12778");
+  assert.equal(PRODUCTION_WHATSAPP_NUMBER, "919503002629");
+  assert.equal(PRODUCTION_WHATSAPP_DISPLAY_NUMBER, "+91 95030 02629");
 });
 
 test("no override: the production number, in every environment", () => {
@@ -40,10 +40,10 @@ test("invalid overrides fall back to the production number", () => {
 test("module constants: production number when the override is not set (as in Production)", async () => {
   delete process.env.NEXT_PUBLIC_WHATSAPP_CTA_NUMBER;
   const m = await import("../lib/whatsapp.ts?prod=" + Date.now());
-  assert.equal(m.WHATSAPP_NUMBER, "918306312778");
-  assert.equal(m.WHATSAPP_DISPLAY_NUMBER, "+91 83063 12778");
-  assert.equal(m.WHATSAPP_BASE_URL, "https://wa.me/918306312778");
-  assert.match(m.buildWhatsAppUrl("Hi", "W-FLOATING"), /^https:\/\/wa\.me\/918306312778\?text=/);
+  assert.equal(m.WHATSAPP_NUMBER, "919503002629");
+  assert.equal(m.WHATSAPP_DISPLAY_NUMBER, "+91 95030 02629");
+  assert.equal(m.WHATSAPP_BASE_URL, "https://wa.me/919503002629");
+  assert.match(m.buildWhatsAppUrl("Hi", "W-FLOATING"), /^https:\/\/wa\.me\/919503002629\?text=/);
 });
 
 test("module constants: Meta test number on a Preview build with the override", async () => {

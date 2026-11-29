@@ -17,7 +17,8 @@ export const bookingEngine = {
   payment: PAYU_ON ? onlinePaymentPolicy.payment : "Pay today (flexible cancellation rate)",
   currency: "INR",
   // The only address the engine shows for the listing. It has no street line, map or coordinates.
-  address: "302022 Jaipur, Rajasthan, India",
+  // Corporate address shown in the footer, homepage and Contact page (owner-confirmed, Nov 2026).
+  address: "Ashadeep Studios, Jagatpura, Jaipur, Rajasthan, India",
 };
 
 // Amenities the engine lists for every studio except Studio 502 Alwar (which shows none).

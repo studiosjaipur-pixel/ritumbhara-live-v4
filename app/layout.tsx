@@ -95,8 +95,8 @@ const organizationSchema = {
     logo: siteUrl + "/brand/ritumbhara-logo-square.png",
     description: "Ritumbhara is a hospitality management company operating hotels, studios, villas and serviced apartments across India under one consistent standard of guest experience.",
     areaServed: { "@type": "Country", name: "India" },
-    // Business address exactly as listed on the Hotel-Spider booking engine and shown on the Contact page (no street line published).
-    address: { "@type": "PostalAddress", postalCode: "302022", addressLocality: "Jaipur", addressRegion: "Rajasthan", addressCountry: "IN" },
+    // Corporate address, owner-confirmed (Nov 2026), as shown on the Contact page.
+    address: { "@type": "PostalAddress", streetAddress: "Ashadeep Studios, Jagatpura", addressLocality: "Jaipur", addressRegion: "Rajasthan", addressCountry: "IN" },
     contactPoint: [
       { "@type": "ContactPoint", telephone: "+91-9503002629", email: "studios.jaipur@gmail.com", contactType: "customer service" },
         ],

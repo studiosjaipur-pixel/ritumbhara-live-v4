@@ -8,7 +8,7 @@ import { openAvailability } from "@/lib/availability-events";
 import PropertyCard from "@/components/PropertyCard";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
-const TYPES: Property["propertyType"][] = ["Studio", "Serviced Apartment", "Villa"];
+const TYPES: Property["propertyType"][] = ["Studio", "Serviced Apartment", "Villa", "Farmstay"];
 
 function Chip({ active, onClick, children, count }: { active: boolean; onClick: () => void; children: React.ReactNode; count?: number }) {
   return (
