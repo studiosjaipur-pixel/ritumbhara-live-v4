@@ -239,8 +239,9 @@ export default function CheckAvailabilityWidget({
           if (q.status === "ready") {
             return (
               <>
-                <p role="status" className="text-sm text-burgundy font-medium mb-2">Not available for these dates. Try other dates, or ask us for options.</p>
-                {waLink("Ask on WhatsApp", true)}
+                <p role="status" className="text-sm text-burgundy font-medium mb-2">Not available for these dates. Pick other dates above, or book another stay.</p>
+                <Link href={hostexSearchPath(trip.checkIn, trip.checkOut, guests)} data-book-cta="hostex-search-unavailable" className={ctaClass}>Book now</Link>
+                {waLink("Or ask us on WhatsApp", false)}
               </>
             );
           }
