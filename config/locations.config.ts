@@ -5,6 +5,8 @@
 // Sources:
 // - Jaipur: the /serviced-apartments-jaipur guide. Owner confirmed (Oct 2026) that the
 //   Karolan Ka Barh location applies to all Jaipur studios, except Studio 925 (below).
+//   Owner confirmed (Nov 2026) these stays are at the Google Business Profile "Studios By Ritumbhara Jaipur"
+//   (Ashadeep Rainbow Studios, Karolan Ka Barh, Jeerota, Rajasthan 302022); the map pin uses that listing.
 // - Studio 925: owner confirmed (Oct 2026) it is at Urban Suites by BluSalzz Jaipur, Mahal Road, Jagatpura, Jaipur.
 //   Only those words are used: no street number, PIN code, landmark, distances or map pin.
 // - Villa 65 Sariska: the /stays-in-sariska guide (Sariska has a single property).
@@ -32,7 +34,7 @@ export interface LocationDetails {
 export const destinationLocations: Record<string, LocationDetails> = {
   jaipur: {
     area: "Karolan Ka Barh, Jeerota village, Jaipur",
-    streetAddress: "Karolan Ka Barh, Jeerota village",
+    streetAddress: "Ashadeep Rainbow Studios, Karolan Ka Barh, Jeerota village",
     locality: "Jaipur",
     summary: "About 19 km from central Jaipur",
     gettingThere: [
@@ -46,9 +48,8 @@ export const destinationLocations: Record<string, LocationDetails> = {
       "World Trade Park: about 12 minutes",
       "Hawa Mahal and City Palace: about 20 minutes each by car",
     ],
-    mapsQuery: "Karolan Ka Barh, Jeerota, Jaipur, Rajasthan",
-    mapsLabel: "the Karolan Ka Barh area",
-    mapsNote: "The map shows the Karolan Ka Barh area, not the exact building.",
+    mapsQuery: "Studios By Ritumbhara Jaipur, Ashadeep Rainbow Studios, Karolan Ka Barh, Jeerota, Rajasthan 302022",
+    mapsLabel: "Studios By Ritumbhara Jaipur",
   },
   // Owner-confirmed (Nov 2026): every Alwar stay is here. Address as on the Google Business Profile.
   alwar: {
