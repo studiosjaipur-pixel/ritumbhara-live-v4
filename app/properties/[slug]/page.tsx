@@ -309,6 +309,10 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
             })
           )
         ),
+        property.googleBusinessProfile && React.createElement("a", {
+          href: property.googleBusinessProfile,
+          className: "inline-flex items-center min-h-[44px] mb-6 text-sm font-semibold text-burgundy underline underline-offset-4",
+        }, "Read guest reviews on Google"),
         matchingTestimonial && React.createElement("figure", { className: "border-t border-charcoal/20 pt-6" },
           React.createElement("blockquote", { className: "font-display text-[1.6rem] leading-snug text-charcoal mb-3" }, "\u201C" + matchingTestimonial.quote + "\u201D"),
           React.createElement("figcaption", { className: "text-sm text-charcoal-soft font-medium" }, matchingTestimonial.guestLabel + " \u2014 a guest in " + matchingTestimonial.location)

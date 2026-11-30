@@ -216,7 +216,7 @@ export const properties: Property[] = [
     destinationSlug: "alwar",
     propertyType: "Studio",
     heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u6a5dcaa9e1652/03u6a5dcc7b711cb.JPG",
-    amenities: [], // previous list was not verified on the booking engine
+    amenities: ["Private pool", "Garden"], // shown in the public listing
     description: "A Ritumbhara studio. Message us on WhatsApp for availability and details.",
     // Room ID 03u6a5dcaa9e1652 is not listed on the Hotel-Spider engine (verified Oct 2026), so no room link.
     contact: { phone: "+91 9503002629", email: "studios.jaipur@gmail.com" },
@@ -279,15 +279,15 @@ export const properties: Property[] = [
     slug: "villa-65-sariska",
     hostexListingId: "124480",
     googleBusinessProfile: "https://share.google/pN8yut0oQxkMQVqa6",
-    seoTitle: "Villa 65, 6-Guest Villa near Sariska Tiger Reserve",
-    seoDescription: "A six-guest villa in Alwar district near Sariska Tiger Reserve, managed to The Ritumbhara Standard. Message us on WhatsApp for availability.",
+    seoTitle: "Private Pool Villa near Sariska Tiger Reserve | Villa 65",
+    seoDescription: "Book Villa 65 near Sariska Tiger Reserve. A 3-bedroom villa in Dhanwala with a private pool and garden for up to six guests. Check availability and rates.",
     destinationSlug: "sariska",
     propertyType: "Villa",
     heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u6a2269dc57865/03u6a226bf5c08ad.jpg",
-    amenities: [], // previous list was not verified on the booking engine
+    amenities: ["Private pool", "Garden"], // shown in the public listing
     maxGuests: 6, // owner-confirmed (Nov 2026)
     bedrooms: 3, // 3BHK, per the listing title
-    description: "A six-guest villa near Sariska Tiger Reserve.",
+    description: "Villa 65 is an entire three-bedroom villa with a private pool and garden for up to six guests. It is in MS Valley, Dhanwala, near Sariska Tiger Reserve in Alwar district. Choose your dates to check availability and see the price.",
     // Room ID 03u6a2269dc57865 is not listed on the Hotel-Spider engine (verified Oct 2026), so no room link.
     contact: { phone: "+91 9503002629", email: "studios.jaipur@gmail.com" },
     featured: true,
