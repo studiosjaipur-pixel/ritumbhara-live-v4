@@ -17,6 +17,7 @@ const navLinks: { href: string; label: string; wideOnly?: boolean }[] = [
   { href: "/destinations", label: "Stays" },
   // wideOnly: hidden in the desktop bar below 1280px, where it would push the header buttons off-screen.
   { href: "/book", label: "Book a Stay", wideOnly: true },
+  { href: "/packages", label: "Packages" },
   { href: "/experiences", label: "Experiences" },
   { href: "/about", label: "Our Story" },
   { href: "/ai", label: "Ritumbhara AI" },
