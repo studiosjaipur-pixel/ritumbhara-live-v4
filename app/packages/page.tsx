@@ -39,7 +39,7 @@ const villaPackages: Pkg[] = [
     stay: "Villa 65 · Sariska",
     dates: "31 Dec – 2 Jan (2 nights)",
     guests: "Up to 6 guests",
-    price: "₹54,999",
+    price: "₹1,00,000",
     priceNote: "for the whole villa, 2 nights",
     includes: [
       "Private pool villa, 3 bedrooms, 3 baths",
@@ -57,7 +57,7 @@ const villaPackages: Pkg[] = [
     stay: "Villa 65 · Sariska",
     dates: "31 Dec – 1 Jan (1 night)",
     guests: "Up to 6 guests",
-    price: "₹34,999",
+    price: "₹74,999",
     priceNote: "for the whole villa, 1 night",
     includes: [
       "Private pool villa, 3 bedrooms, 3 baths",
