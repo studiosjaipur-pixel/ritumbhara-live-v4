@@ -19,6 +19,89 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    slug: "jaipur-winter-food-guide",
+    title: "What to Eat in Jaipur in Winter: A Food Guide",
+    metaDescription:
+      "A winter food guide to Jaipur: hot kachoris for breakfast, gajak and halwa in the old city, dal baati churma for lunch, and how to plan a day of eating.",
+    excerpt:
+      "Winter is when Jaipur eats best. Here is what to order between December and February, where locals go for it, and how to fit it around a day of sightseeing.",
+    destinationTag: "Jaipur",
+    publishedAt: "2026-12-01",
+    readingMinutes: 4,
+    heroImage:
+      "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u69e76a5fdc6b9/03u69e8535df276f.jpg",
+    body: [
+      {
+        type: "paragraph",
+        text: "If you are in Jaipur between December and February, eat the things the city saves for the cold months. Mornings are cool, so fried breakfasts and hot milk make sense. Afternoons are mild, which is perfect for walking the old city bazaars. And the sweet shops bring out seasonal food that you will not find in the same form in May: jaggery gajak, carrot and moong dal halwa, and dense gond ladoo. This guide covers what to order, where locals tend to go for it, and how to fit it around a day of sightseeing.",
+      },
+      { type: "heading", text: "Breakfast: kachori, mirchi vada and chai" },
+      {
+        type: "paragraph",
+        text: "Jaipur's signature breakfast is pyaaz kachori, a flaky fried pastry filled with spiced onion. Rawat Mishthan Bhandar on Station Road in Sindhi Camp is the name most people will give you, and it also makes mirchi vada, a large green chilli coated in gram flour batter and fried, and mawa kachori for anyone who wants something sweet. On a cold morning, both taste better than they do in summer.",
+      },
+      {
+        type: "paragraph",
+        text: "For something lighter, the chai stalls along MI Road are a good place to start. Gulab Ji Chai, opposite Ganpati Plaza, is known for masala chai with bun maska. The Indian Coffee House on MI Road serves dosas and filter coffee if you would rather sit down.",
+      },
+      { type: "heading", text: "The winter sweets" },
+      {
+        type: "paragraph",
+        text: "Winter is when Jaipur's sweet shops change their counters. These are the ones worth looking for:",
+      },
+      {
+        type: "list",
+        items: [
+          "Gud gajak: a brittle, layered sweet made from sesame and jaggery, popular with locals through the winter. Narayanji Gajak Wale on Johari Bazar Road is one well-known stop.",
+          "Moong dal halwa: slow-cooked lentil halwa rich with ghee, treated as a traditional winter dessert. Laxmi Mishthan Bhandar (LMB) on Johari Bazar Road is a classic place to try it.",
+          "Gajar ka halwa: carrot halwa, a favourite winter sweet across the city.",
+          "Gond ladoo: dense ladoos made with edible gum, dry fruit and ghee, made for cold weather.",
+          "Doodh jalebi: hot jalebi dropped into warm milk, a simple winter evening habit in many sweet shops.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Because Johari Bazar sits right at the heart of the walled city, it is easy to fit a sweet stop between Hawa Mahal and the City Palace. LMB is also known for ghee jalebi, if you only have room for one thing.",
+      },
+      { type: "heading", text: "Lunch: dal baati churma and Rajasthani thalis" },
+      {
+        type: "paragraph",
+        text: "Dal baati churma is the dish most visitors want to try at least once. Baati are hard wheat rolls baked and soaked in ghee, eaten with spiced lentils and churma, a sweet crumble of crushed baati, jaggery or sugar and ghee. It is heavy food, and winter is the season when it feels right. Santosh Bhojnalaya, inside Surajpole Gate in the old city, is a long-standing local choice. A thali is a good way to try it alongside other Rajasthani dishes in one sitting.",
+      },
+      {
+        type: "paragraph",
+        text: "Bajra, or pearl millet, is the other winter staple. Bajra khichdi and bajra roti with ghee and jaggery are warming home-style dishes that some Jaipur restaurants serve in the colder months. Ask for them if you see them on a menu.",
+      },
+      { type: "heading", text: "Afternoon and evening: lassi, samosa and street snacks" },
+      {
+        type: "paragraph",
+        text: "Lassi is not only a summer drink in Jaipur. Lassiwala on MI Road, opposite Raj Mandir Cinema, serves thick makhaniya lassi, and it makes a good mid-afternoon stop if you are seeing a film or walking between the old city and MI Road. As the evening gets cooler, samosa with chai and hot street snacks take over. Mirchi vada and laccha aloo tikki show up at sweet shops and snack counters across the city.",
+      },
+      { type: "heading", text: "A few practical tips" },
+      {
+        type: "list",
+        items: [
+          "Go early for kachori. The popular breakfast counters are busiest mid-morning, and the food is freshest from the first batches.",
+          "Pace yourself. Much of Jaipur's winter food is fried or made with ghee, so one rich meal a day is plenty for most people.",
+          "Carry small change. Many stalls and sweet shops are quick, standing-only counters.",
+          "Shops and timings change. Check current opening hours before making a special trip to any one place.",
+          "Gajak and sealed sweet boxes travel well if you want to take some home.",
+        ],
+      },
+      { type: "heading", text: "Where to stay for a food-focused trip" },
+      {
+        type: "paragraph",
+        text: "A food trip in Jaipur works best with a kitchen and a fridge nearby, so you can bring back sweets, keep leftovers, and have a slow breakfast in between big meals out. Many of our Jaipur studios come with a kitchenette, which makes that easy, and they suit a few nights or a longer stay. If you plan to add Alwar or Sariska to the trip, we have stays there too.",
+      },
+    ],
+    relatedDestinationSlugs: ["jaipur"],
+    relatedLinks: [
+      { href: "/serviced-apartments-jaipur", label: "See our serviced apartments in Jaipur" },
+      { href: "/destinations/jaipur", label: "More on visiting Jaipur" },
+      { href: "/studios-in-alwar", label: "Adding Alwar to the trip? See our studios" },
+    ],
+  },
+  {
     slug: "best-time-to-visit-jaipur",
     title: "Best Time to Visit Jaipur: A Season-by-Season Guide",
     metaDescription:
