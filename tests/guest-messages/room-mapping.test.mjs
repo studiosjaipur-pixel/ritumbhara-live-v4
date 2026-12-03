@@ -120,32 +120,27 @@ test("Studio 925 location: exactly the owner-confirmed words; no street number, 
   assert.equal(INTELLISTAY_ROOM_MAPPINGS.find((m) => m.propertySlug === "studio-925").roomId, 5);
 });
 
-test("all other properties keep exactly their previous location", async () => {
-  const { getLocationDetails, destinationLocations, propertyLocations, isPlacementVerified, isPropertyPlacementVerified } = await import("../../config/locations.config.ts");
-  assert.deepEqual(Object.keys(propertyLocations).sort(), ["apartment-813", "studio-807-alwar", "studio-925", "villa-65-sariska"]);
-  assert.equal(destinationLocations.jaipur.area, "Karolan Ka Barh, Jeerota village, Jaipur");
-  assert.equal(destinationLocations.jaipur.mapsQuery, "Karolan Ka Barh, Jeerota, Jaipur, Rajasthan");
+test("property-specific directions take priority over verified destination locations", async () => {
+  const { getLocationDetails, destinationLocations, propertyLocations, isPropertyPlacementVerified } = await import("../../config/locations.config.ts");
+  const overrides = {
+    "apartment-103": "Jaipur",
+    "amarbagh-farmstay": "Raniyawas, near Jaipur",
+    "studio-925": "Urban Suites by BluSalzz Jaipur, Mahal Road, Jagatpura, Jaipur",
+    "villa-65-sariska": "MS Valley, Dhanwala, near Sariska Tiger Reserve",
+  };
+  assert.deepEqual(Object.keys(propertyLocations).sort(), Object.keys(overrides).sort());
+  assert.equal(destinationLocations.jaipur.mapsLabel, "Studios By Ritumbhara Jaipur");
+  assert.equal(destinationLocations.alwar.area, "Wonder Megacity, 200 Ft Road, Alwar");
   for (const p of properties) {
-    if (p.slug === "studio-925") continue;
-    // Owner-confirmed (Nov 2026): Wonder Megacity, Alwar. Words only, no numbers or map.
-    if (p.slug === "apartment-813" || p.slug === "studio-807-alwar") {
-      const w = getLocationDetails(p.slug, p.destinationSlug);
-      assert.equal(w.area, "Wonder Megacity, Alwar", p.slug);
-      assert.equal(w.mapsQuery, undefined, p.slug);
-      assert.ok(!/\d/.test(JSON.stringify(w)), p.slug + ": no numbers added");
-      assert.equal(isPropertyPlacementVerified(p.slug, p.destinationSlug), true, p.slug);
-      continue;
+    const location = getLocationDetails(p.slug, p.destinationSlug);
+    if (p.slug in overrides) {
+      assert.equal(location.area, overrides[p.slug], p.slug);
+    } else {
+      assert.ok(destinationLocations[p.destinationSlug], p.slug);
+      assert.equal(location, destinationLocations[p.destinationSlug], p.slug);
     }
-    const loc = getLocationDetails(p.slug, p.destinationSlug);
-    if (p.slug === "villa-65-sariska") assert.equal(loc.area, "Alwar district, near Sariska Tiger Reserve", p.slug);
-    else if (p.destinationSlug === "jaipur") assert.equal(loc, destinationLocations.jaipur, p.slug + " still uses the Jaipur (Karolan Ka Barh) details");
-    else assert.equal(loc, undefined, p.slug + " has no location details");
+    assert.equal(isPropertyPlacementVerified(p.slug, p.destinationSlug), true, p.slug);
   }
-  assert.equal(isPlacementVerified("alwar"), false, "Alwar placement still unverified");
-  for (const slug of ["studio-502-alwar", "studio-808-alwar", "studio-603-alwar"]) {
-    assert.equal(isPropertyPlacementVerified(slug, "alwar"), false, slug + " placement still unverified");
-  }
-  // Guest-facing facts for the other two mapped rooms are unchanged.
-  assert.equal(stayFacts(withRooms([ROOM_909])).location.area, "Karolan Ka Barh, Jeerota village, Jaipur");
-  assert.equal(stayFacts(withRooms([ROOM_VILLA_65])).location.area, "Alwar district, near Sariska Tiger Reserve");
+  assert.equal(stayFacts(withRooms([ROOM_909])).location, destinationLocations.jaipur);
+  assert.equal(stayFacts(withRooms([ROOM_VILLA_65])).location, propertyLocations["villa-65-sariska"]);
 });

@@ -21,11 +21,12 @@ test("known questions are answered from configured facts", () => {
   const loc = ask("How do I get there from the airport?");
   assert.equal(loc.kind, "answer");
   assert.equal(loc.text, "Studio 925 is in Urban Suites by BluSalzz Jaipur, Mahal Road, Jagatpura, Jaipur.", "owner-confirmed location, nothing added");
-  // Studio 909 keeps the Karolan Ka Barh answer, with its getting-there lines and map note.
+  // Studio 909 keeps the Karolan Ka Barh answer, with its configured arrival directions.
   const b909loc = normalized({ branchId: 1, rooms: [ROOM_909] });
   const loc909 = ask("How do I get there from the airport?", { facts: stayFacts(b909loc), booking: b909loc });
   assert.match(loc909.text, /^Studio 909 is in Karolan Ka Barh, Jeerota village, Jaipur \(About 19 km from central Jaipur\)\. Getting there: /);
-  assert.match(loc909.text, /not the exact building/);
+  assert.match(loc909.text, /Getor Jagatpura Railway Station/);
+  assert.doesNotMatch(loc909.text, /not the exact building/);
   assert.deepEqual(ask("Is there a microwave?"), { kind: "answer", intent: "amenity", text: "Yes, Studio 925 lists microwave among its amenities." });
   assert.equal(ask("do you have a TV").text, "Yes, Studio 925 lists TV among its amenities.");
   assert.equal(ask("Is there wifi?").text, "Yes, Studio 925 lists internet access among its amenities.");

@@ -19,6 +19,40 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    slug: "alwar-family-stays-studio-or-apartment",
+    title: "Alwar Family Stays: A Studio or a Three-Bedroom Apartment?",
+    metaDescription: "Compare two family stays at Wonder Megacity in Alwar. Choose a layout for your group, plan simple meals and check arrival details before you book.",
+    excerpt: "Who needs an early night, and who wants to stay up over dinner? A practical guide to choosing between Studio 807 and Apartment 813 in Alwar.",
+    destinationTag: "Alwar",
+    publishedAt: "2026-12-03",
+    readingMinutes: 4,
+    heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u6a51d29f9cdb9/03u6a521621d163f.JPG",
+    body: [
+      { type: "paragraph", text: "For a family visit to Alwar, choose your stay by working out who needs a bedroom door they can close. Apartment 813 at Wonder Megacity has three bedrooms and a sitting area for a group of up to six. Studio 807, also at Wonder Megacity, is an option for one or two guests. The choice is easiest to make if you picture an ordinary evening together, after the outing or family function is over." },
+      { type: "heading", text: "Start with the first evening" },
+      { type: "paragraph", text: "Say you are travelling with your parents and a young child. Your parents would like to talk over dinner, your child needs an early night, and someone still has a call to finish. In Apartment 813, the sitting area gives the people staying up somewhere to go once the bedroom doors are closed. Decide who will share each room before booking. Three bedrooms tell you how many separate sleeping spaces you have. They tell you much less about whether a particular bed arrangement works for your family." },
+      { type: "paragraph", text: "For a couple spending most of the day with relatives, the same calculation can point towards Studio 807. Think about what you will actually bring back each night. If it is just two overnight bags and tomorrow's clothes, a studio may be all you need. If both of you will be working, and one has evening calls while the other sleeps, ask to see the layout before deciding." },
+      { type: "heading", text: "Plan the meals you will eat at home" },
+      { type: "paragraph", text: "Apartment 813 lists a kitchenette, microwave, plates and bowls. A family bringing dinner back can warm it and eat together. That can be especially welcome when one person wants to eat early and the others are still out. For the first night, choose something you can serve with the equipment listed. If your morning starts with tea made a particular way, check what is available for making it." },
+      { type: "paragraph", text: "For a longer visit, send the host a question about an actual meal. Asking whether you can cook your child's usual dal and rice will get you a more useful answer than asking whether there is a kitchen. Ask about a hob, the pots you need and food storage. If you choose Studio 807, check its equipment separately before planning meals around it." },
+      { type: "heading", text: "Make a plan everyone can use" },
+      { type: "paragraph", text: "An outing can help you decide what matters back at the apartment. The Alwar Museum has manuscripts and historical arms in its collection. Some people in your group may want time to look closely, while others are ready to head back after lunch. Agree on the return plan before you leave, especially if you have one car between you." },
+      { type: "list", items: [
+          "Send the property address and arrival contact to each adult. If your group splits up, everyone should know how to get back and who can let them in.",
+          "Ask about the route from the car to the room. If stairs are difficult for someone, ask specifically about steps at the entrance, lift access and the bathroom threshold.",
+          "Give the host your full guest count, including children, and your expected arrival times. Mention separately arriving relatives so you can agree how each person will get in.",
+          "For a stay of several nights, ask when cleaning can take place and how to arrange fresh linen. Choose a time that leaves a child's nap or an afternoon work call undisturbed.",
+        ] },
+      { type: "heading", text: "Where to stay in Alwar" },
+      { type: "paragraph", text: "Start with the Apartment 813 page if having separate bedrooms and a place to sit together would make the visit easier. Look through the photographs with the people sharing the apartment and settle the sleeping arrangements together. If you are travelling alone or as a pair, open the Studio 807 page and message the team about your dates. Both property pages are linked below." },
+    ],
+    relatedDestinationSlugs: ["alwar"],
+    relatedLinks: [
+      { href: "/properties/apartment-813", label: "See the three bedrooms at Apartment 813" },
+      { href: "/properties/studio-807-alwar", label: "View Studio 807 and enquire about your dates" },
+    ],
+  },
+  {
     slug: "jaipur-winter-food-guide",
     title: "What to Eat in Jaipur in Winter: A Food Guide",
     metaDescription:

@@ -55,7 +55,7 @@ export function propertyForBooking(booking: NormalizedBooking | null, mappings: 
 export function stayFacts(booking: NormalizedBooking | null, mappings?: IntellistayRoomMapping[]): StayFacts {
   const property = propertyForBooking(booking, mappings);
   if (!property) return EMPTY;
-  const engine = property.bookingEngineListed === true || !!property.hostexListingId;
+  const engine = property.bookingEngineListed === true;
   const location = isPropertyPlacementVerified(property.slug, property.destinationSlug) ? getLocationDetails(property.slug, property.destinationSlug) || null : null;
   return {
     property: property,

@@ -167,9 +167,9 @@ test("mapped property: uses its published name and configured facts only", () =>
   assert.equal(notEngine.propertyName, "Studio 909");
   assert.equal(notEngine.checkInTime, null);
   assert.ok(!renderGuestMessage({ type: "PRE_ARRIVAL", booking: b909, facts: notEngine }).includes("Check-in is"));
-  // A property whose placement is unverified (Alwar) gets no area; an unknown slug maps to nothing (test-only entries).
+  // Alwar uses the owner-confirmed location; an unknown slug maps to nothing (test-only entries).
   const testMap = (slug) => [{ propertySlug: slug, intellistayName: "test", branchId: 1, roomTypeId: 2, roomId: 5, roomNo: "Studio 925" }];
-  assert.equal(stayFacts(b, testMap("studio-603-alwar")).location, null);
+  assert.equal(stayFacts(b, testMap("studio-603-alwar")).location.area, "Wonder Megacity, 200 Ft Road, Alwar");
   assert.equal(stayFacts(b, testMap("no-such-slug")).property, null);
 });
 

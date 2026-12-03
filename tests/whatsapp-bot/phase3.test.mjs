@@ -552,12 +552,13 @@ test("31. unknown property asks for clarification and invents nothing", async ()
   const c = await h.conv();
   assert.equal(c.fields.property, null);
   assert.equal(c.fields.destination, null);
-  // Agra is accepted but flagged as coming soon (website status).
+  // Agra is absent from the destination catalogue. Ask for a supported destination.
   const h2 = setup();
   await h2.send("Hi");
   await h2.send("Asha"); // name (asked first)
   await h2.send("12 Nov to 15 Nov, 2 guests, Agra");
-  assert.match(await h2.send("no"), /Agra is listed as coming soon on our website/);
+  assert.match(await h2.send("no"), /Which destination would you like: Jaipur, Alwar or Sariska/);
+  assert.equal((await h2.conv()).fields.destination, null);
 });
 
 test("32. missing ref -> DIRECT", async () => {
