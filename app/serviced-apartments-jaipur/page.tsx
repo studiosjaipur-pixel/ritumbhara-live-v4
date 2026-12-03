@@ -6,7 +6,7 @@ import CheckAvailabilityWidget from "@/components/CheckAvailabilityWidget";
 import { socialMetadata } from "@/lib/seo";
 
 const pageTitle = "Serviced Apartments in Jaipur | Ritumbhara";
-const pageDescription = "Fully serviced apartments in Jaipur, close to the city's forts and old-city landmarks. Airbnb Superhost, book direct with Ritumbhara.";
+const pageDescription = "Explore serviced studios and apartments in Jaipur for business trips, couple stays and longer visits. Compare amenities and check live rates with Ritumbhara.";
 
 export const metadata: Metadata = {
     title: { absolute: pageTitle },
@@ -44,13 +44,23 @@ export default function JaipurServicedApartmentsPage() {
             { className: "pt-6 pb-10 md:pb-12 border-b border-line" },
                   React.createElement("p", { className: "flex items-center gap-3 text-sm font-medium text-sage mb-3" }, React.createElement("span", { "aria-hidden": true, className: "h-px w-8 bg-burgundy" }), "Jaipur"),
                   React.createElement("h1", { className: "text-[2.6rem] md:text-[3.25rem] lg:text-[3.75rem] text-charcoal leading-[1.04] mb-6" }, "Serviced Apartments in Jaipur"),
-                  React.createElement("p", { className: "text-lg text-charcoal-soft max-w-2xl mb-8" }, "Comfortable, fully serviced apartments in Jaipur — a practical base for exploring the Pink City's forts, palaces, and bazaars."),
+                  React.createElement("p", { className: "text-lg text-charcoal-soft max-w-2xl mb-8" }, "Explore serviced studios and apartments in Jaipur for business trips, couple getaways and longer visits. Compare individual stays, amenities and live rates before booking."),
                   React.createElement(
                             "div",
                     { className: "flex" },
                             React.createElement(CheckAvailabilityWidget, { variant: "inline", defaultDestination: "jaipur" })
                           )
                 ),
+          React.createElement("section", { className: "py-10 md:py-12 border-b border-line max-w-3xl" },
+            React.createElement("h2", { className: "text-3xl md:text-[2.5rem] text-charcoal mb-5" }, "Find a Jaipur stay that fits your trip"),
+            React.createElement("h3", { className: "text-lg font-semibold mb-2" }, "Business trips and exhibition visits"),
+            React.createElement("p", { className: "text-charcoal-soft leading-relaxed mb-5" }, "Travelling for meetings or an event at Jaipur Exhibition & Convention Centre? Compare the exact property location, workspace, Wi-Fi and transport options before choosing your stay."),
+            React.createElement("h3", { className: "text-lg font-semibold mb-2" }, "Couple stays and longer visits"),
+            React.createElement("p", { className: "text-charcoal-soft leading-relaxed mb-5" }, "For a weekend or a longer visit, Studio 212 is an option for two guests with a Juliet balcony, kitchenette and dedicated workspace. Check the individual listing for amenities and availability."),
+            React.createElement(Link, { href: "/properties/studio-212", className: "inline-flex items-center min-h-[48px] px-6 bg-burgundy text-ivory font-semibold rounded-sm" }, "Explore Studio 212"),
+            React.createElement("p", { className: "mt-4" }, React.createElement(Link, { href: "/destinations/jaipur", className: "text-burgundy underline underline-offset-4" }, "Compare all Jaipur stays")),
+            React.createElement("p", { className: "mt-3" }, React.createElement(Link, { href: "/journal/best-time-to-visit-jaipur", className: "text-burgundy underline underline-offset-4" }, "Plan your visit: best time to visit Jaipur"))
+          ),
           React.createElement(
                   "section",
             { className: "py-10 md:py-12 max-w-3xl" },
@@ -73,7 +83,7 @@ export default function JaipurServicedApartmentsPage() {
                             React.createElement("li", null, "Durgapura Railway Station: 15–20 minute drive"),
                             React.createElement("li", null, "Main Jaipur Railway Station: 18–20.7 km")
                           ),
-                  React.createElement("h3", { className: "text-sm font-semibold text-sage mt-2 mb-2" }, "Popular Local Spots Nearby (~5 km radius)"),
+                  React.createElement("h3", { className: "text-sm font-semibold text-sage mt-2 mb-2" }, "Popular Places to Visit"),
                   React.createElement(
                             "ul",
                     { className: "space-y-2 text-charcoal-soft mb-6" },
