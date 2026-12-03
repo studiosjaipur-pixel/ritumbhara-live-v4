@@ -86,7 +86,7 @@ return React.createElement("main", null,
                                                                    React.createElement("div", { className: "sm:px-8" },
                                                                                        React.createElement("p", { className: "text-burgundy text-lg mb-1", "aria-hidden": true }, "☎"),
                                                                                        React.createElement("h3", { className: "text-charcoal font-semibold mb-1.5" }, "Real Human Support"),
-                                                                                       React.createElement("p", { className: "text-charcoal-soft text-sm leading-relaxed" }, "Reach us directly by phone or WhatsApp — no call centers, no chatbots.")
+                                                                                       React.createElement("p", { className: "text-charcoal-soft text-sm leading-relaxed" }, "Reach our team directly by phone or WhatsApp for personal support before, during and after your stay.")
                                                                                        )
                                                                    )
                                                ),
