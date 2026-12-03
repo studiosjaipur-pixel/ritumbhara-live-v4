@@ -5,8 +5,8 @@ import FaqAccordion from "@/components/FaqAccordion";
 import CheckAvailabilityWidget from "@/components/CheckAvailabilityWidget";
 import { socialMetadata } from "@/lib/seo";
 
-const pageTitle = "Boutique Stays Near Sariska | Ritumbhara";
-const pageDescription = "Villas and farm stays near Sariska Tiger Reserve, Alwar district, Rajasthan. Close to Neelkanth Mahadev Temple, Pandupol, and Kankwari Fort. Airbnb Superhost.";
+const pageTitle = "Private Pool Villa Near Sariska | Ritumbhara";
+const pageDescription = "Book Villa 65 near Sariska Tiger Reserve, Alwar: three bedrooms, a private pool and garden for up to six guests. Plan a weekend from Delhi NCR or Jaipur.";
 
 export const metadata: Metadata = {
     title: { absolute: pageTitle },
@@ -64,14 +64,20 @@ export default function SariskaStaysPage() {
                   "section",
             { className: "pt-6 pb-10 md:pb-12 border-b border-line" },
                   React.createElement("p", { className: "flex items-center gap-3 text-sm font-medium text-sage mb-3" }, React.createElement("span", { "aria-hidden": true, className: "h-px w-8 bg-burgundy" }), "Sariska"),
-                  React.createElement("h1", { className: "text-[2.6rem] md:text-[3.25rem] lg:text-[3.75rem] text-charcoal leading-[1.04] mb-6" }, "Boutique Stays Near Sariska"),
-                  React.createElement("p", { className: "text-lg text-charcoal-soft max-w-2xl mb-8" }, "Villas and farm stays close to Sariska Tiger Reserve, set in the Aravalli hills of Alwar district. A quieter alternative to Jaipur's city hotels."),
+                  React.createElement("h1", { className: "text-[2.6rem] md:text-[3.25rem] lg:text-[3.75rem] text-charcoal leading-[1.04] mb-6" }, "Private Pool Villa Near Sariska"),
+                  React.createElement("p", { className: "text-lg text-charcoal-soft max-w-2xl mb-8" }, "Villa 65 is a three-bedroom private pool villa with a garden for up to six guests in Dhanwala, Alwar district. Plan a weekend escape from Delhi NCR or Jaipur."),
                   React.createElement(
                             "div",
                     { className: "flex" },
                             React.createElement(CheckAvailabilityWidget, { variant: "inline", defaultDestination: "sariska" })
                           )
                 ),
+          React.createElement("section", { className: "py-10 md:py-12 border-b border-line max-w-3xl" },
+            React.createElement("h2", { className: "text-3xl md:text-[2.5rem] text-charcoal mb-5" }, "Your weekend at Villa 65"),
+            React.createElement("p", { className: "text-charcoal-soft leading-relaxed mb-5" }, "Spend the first evening together in the garden, plan a separate safari or sightseeing outing the next day, and leave time to enjoy the private pool. Confirm safari availability separately before finalising your travel dates."),
+            React.createElement(Link, { href: "/properties/villa-65-sariska", className: "inline-flex items-center min-h-[48px] px-6 bg-burgundy text-ivory font-semibold rounded-sm" }, "Explore Villa 65 and check rates"),
+            React.createElement("p", { className: "mt-4" }, React.createElement(Link, { href: "/journal/where-to-stay-near-sariska", className: "text-burgundy underline underline-offset-4" }, "Read our guide to staying near Sariska"))
+          ),
           React.createElement(
                   "section",
             { className: "py-10 md:py-12 max-w-3xl" },
