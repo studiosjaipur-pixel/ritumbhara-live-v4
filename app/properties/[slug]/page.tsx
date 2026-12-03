@@ -77,6 +77,7 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
   const lodgingSchema = {
     "@context": "https://schema.org",
     "@type": "LodgingBusiness",
+    "@id": "https://www.ritumbhara.com/properties/" + property.slug + "#lodging",
     name: property.name,
     description: property.description,
     image: property.heroImage,
