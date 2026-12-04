@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { journalPosts } from "@/lib/journal-posts";
 import { destinations } from "@/config/destinations.config";
 import { socialMetadata } from "@/lib/seo";
@@ -44,6 +45,12 @@ export default function JournalIndexPage() {
       <p className="text-lg text-charcoal-soft leading-relaxed max-w-2xl mb-10 pb-10 border-b border-line">
         Practical guides for planning a trip around our destinations {"\u2014"} when to go, how to get between them, and where to stay.
       </p>
+      <aside className="mb-10 rounded-xl border border-line p-6">
+        <p className="mb-2 text-sm font-medium text-sage">Venture with Shivam · Day 1</p>
+        <Link href="/journal/short-term-rental-demand-jagatpura" className="text-lg text-burgundy underline">
+          How I tested short-term rental demand in Jagatpura, Jaipur
+        </Link>
+      </aside>
       <JournalExplorer posts={posts} filters={filters} />
     </main>
   );

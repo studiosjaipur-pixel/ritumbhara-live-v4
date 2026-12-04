@@ -19,6 +19,7 @@ export default function sitemap() {
     { url: base + "/packages", lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: base + "/destinations", lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: base + "/journal", lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    { url: base + "/journal/short-term-rental-demand-jagatpura", lastModified: new Date("2026-12-04"), changeFrequency: "monthly", priority: 0.6 },
     { url: base + "/serviced-apartments-jaipur", lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: base + "/studios-in-alwar", lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: base + "/stays-in-sariska", lastModified: now, changeFrequency: "monthly", priority: 0.8 },
