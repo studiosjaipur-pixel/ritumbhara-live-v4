@@ -5,8 +5,8 @@ import FaqAccordion from "@/components/FaqAccordion";
 import CheckAvailabilityWidget from "@/components/CheckAvailabilityWidget";
 import { socialMetadata } from "@/lib/seo";
 
-const pageTitle = "Boutique Studios in Alwar | Ritumbhara";
-const pageDescription = "Studio stays in Alwar, Rajasthan — close to Bala Quila Fort, Siliserh Lake, and Sariska Tiger Reserve. Airbnb Superhost, book direct.";
+const pageTitle = "Studios & Serviced Apartments in Alwar | Ritumbhara";
+const pageDescription = "Compare studios for two and a three-bedroom serviced apartment for up to six at Wonder Megacity, Alwar. Explore Ritumbhara stays for family visits and longer trips.";
 
 export const metadata: Metadata = {
     title: { absolute: pageTitle },
@@ -43,14 +43,24 @@ export default function AlwarStudiosPage() {
                   "section",
             { className: "pt-6 pb-10 md:pb-12 border-b border-line" },
                   React.createElement("p", { className: "flex items-center gap-3 text-sm font-medium text-sage mb-3" }, React.createElement("span", { "aria-hidden": true, className: "h-px w-8 bg-burgundy" }), "Alwar"),
-                  React.createElement("h1", { className: "text-[2.6rem] md:text-[3.25rem] lg:text-[3.75rem] text-charcoal leading-[1.04] mb-6" }, "Boutique Studios in Alwar"),
-                  React.createElement("p", { className: "text-lg text-charcoal-soft max-w-2xl mb-8" }, "A well-located studio in Wonder Megacity, 200 ft Road, Alwar — an easily accessible residential area, with Sariska Tiger Reserve about 36 km away."),
+                  React.createElement("h1", { className: "text-[2.6rem] md:text-[3.25rem] lg:text-[3.75rem] text-charcoal leading-[1.04] mb-6" }, "Studios & Serviced Apartments in Alwar"),
+                  React.createElement("p", { className: "text-lg text-charcoal-soft max-w-2xl mb-8" }, "Choose a studio or a three-bedroom serviced apartment at Wonder Megacity, 200 ft Road, Alwar, for a family visit, business trip or weekend in Rajasthan."),
                   React.createElement(
                             "div",
                     { className: "flex" },
                             React.createElement(CheckAvailabilityWidget, { variant: "inline", defaultDestination: "alwar" })
                           )
                 ),
+          React.createElement("section", { className: "py-10 md:py-12 border-b border-line max-w-3xl" },
+            React.createElement("h2", { className: "text-3xl md:text-[2.5rem] text-charcoal mb-5" }, "Choose the right space for your stay"),
+            React.createElement("h3", { className: "text-lg font-semibold mb-2" }, "Studio for two"),
+            React.createElement("p", { className: "text-charcoal-soft leading-relaxed mb-3" }, "Studio 807 at Wonder Megacity is an option for one or two guests. Contact our team for availability and details."),
+            React.createElement(Link, { href: "/properties/studio-807-alwar", className: "inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4" }, "Explore Studio 807"),
+            React.createElement("h3", { className: "text-lg font-semibold mt-6 mb-2" }, "Three-bedroom apartment for families"),
+            React.createElement("p", { className: "text-charcoal-soft leading-relaxed mb-3" }, "Apartment 813 accommodates up to six guests and offers separate bedrooms for families and small groups."),
+            React.createElement(Link, { href: "/properties/apartment-813", className: "inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4" }, "Explore Apartment 813"),
+            React.createElement("p", { className: "mt-4" }, React.createElement(Link, { href: "/journal/alwar-family-stays-studio-or-apartment", className: "text-burgundy underline underline-offset-4" }, "Read our guide to choosing a studio or apartment in Alwar"))
+          ),
           React.createElement(
                   "section",
             { className: "py-10 md:py-12 max-w-3xl" },
