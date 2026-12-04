@@ -19,6 +19,40 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    slug: "jaipur-literature-festival-2027",
+    title: "Jaipur Literature Festival 2027: Plan Your First Visit",
+    metaDescription: "Plan a January visit to the Jaipur Literature Festival with confirmed dates, venue, registration essentials and a way to choose sessions worth staying for.",
+    excerpt: "Coming for one day or staying for two? Choose a conversation, sort out registration and leave time for the book you discover in Jaipur.",
+    destinationTag: "Jaipur",
+    publishedAt: "2026-12-04",
+    readingMinutes: 4,
+    heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u69e76a5fdc6b9/03u69e8535df276f.jpg",
+    body: [
+      { type: "paragraph", text: "The Jaipur Literature Festival runs from Thursday 14 January to Monday 18 January 2027 at Hotel Clarks Amer in Jaipur. If you have one day for the festival, choose it around a conversation you want to hear. If you have two, let each person in your group pick a session and leave room for a discovery. This is the festival's twentieth edition. You can have a good visit without trying to hear twenty years' worth of stories in a weekend." },
+      { type: "heading", text: "Choose your day by the question on stage" },
+      { type: "paragraph", text: "Start with a question you would enjoy hearing two people disagree about. How much can a translator change and still be faithful to a novel? What counts as evidence when a historian writes about a family? When you read the programme, look at the session description as well as the names. A writer you have never read may be talking about the very thing you came to hear." },
+      { type: "paragraph", text: "Write down the date, start time and stage for your first choice. Give it a second line in your notebook for an alternative. That small bit of planning pays off if the programme changes or if two people you hoped to hear appear at the same time. The organiser says the programme may change. Check jaipurliteraturefestival.org again on the morning you attend before setting out from your stay." },
+      { type: "heading", text: "Get the registration details right" },
+      { type: "paragraph", text: "Use the organiser's registration page to choose your dates and category. It lists general, student and group registration, and gives separate terms for the Jaipur Music Stage. If an evening performance is the reason for your trip, read the details for that event before making your daytime booking. Check the name on each registration while you still have the booking page open." },
+      { type: "list", items: [
+          "Carry a valid photo ID and your ticket, pass or registration code. The organiser asks for both identification and proof of registration at entry.",
+          "Save the confirmation where you can open it without searching your inbox. If one person booked for everyone, make sure each traveller can find their own details.",
+          "Enter Hotel Clarks Amer as your destination when planning your journey. Save the address of your accommodation separately so you can find your way back after the last talk.",
+        ] },
+      { type: "heading", text: "Leave an hour for the book you just heard about" },
+      { type: "paragraph", text: "Suppose you and a friend have chosen different talks. Before you split up, agree on a meeting place you can both recognise and a time for lunch. When you meet again, swap one idea from each session. A detail that seemed minor in a talk about translation might sound quite different to someone who spent the morning listening to a poet." },
+      { type: "paragraph", text: "Keep a little space on the page beneath each session title. Use it for a book title, the spelling of a translator's name or a question you want to follow up at home. If someone mentions a work in another language, note which edition they recommend. It is a surprisingly hard detail to reconstruct later from a photograph of the stage." },
+      { type: "paragraph", text: "For a one-day visit, leave the hour after your favourite session open. You can use it to look for a book or sit over lunch with someone who heard the same exchange. If you are staying a second day, use the evening to compare notes and mark up tomorrow's programme. There is still time to change your mind about what to hear next." },
+      { type: "heading", text: "Where to stay for the festival" },
+      { type: "paragraph", text: "For one or two people sharing, Ritumbhara's Studio 925 is at Urban Suites on Mahal Road in Jagatpura. Check the route from the studio to Hotel Clarks Amer against the start time of your first session. If you plan to attend on your arrival or departure day, ask the host about luggage arrangements before booking transport. The studio page below has the property details. You can also compare Ritumbhara's other Jaipur serviced apartments." },
+    ],
+    relatedDestinationSlugs: ["jaipur"],
+    relatedLinks: [
+      { href: "/properties/studio-925", label: "See Studio 925 in Jagatpura" },
+      { href: "/serviced-apartments-jaipur", label: "Compare serviced apartments in Jaipur" },
+    ],
+  },
+  {
     slug: "alwar-family-stays-studio-or-apartment",
     title: "Alwar Family Stays: A Studio or a Three-Bedroom Apartment?",
     metaDescription: "Compare two family stays at Wonder Megacity in Alwar. Choose a layout for your group, plan simple meals and check arrival details before you book.",
