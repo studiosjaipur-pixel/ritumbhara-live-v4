@@ -1,4 +1,4 @@
-import { ANALYTICS_ON } from "@/lib/analytics";
+import { GA_ID, META_PIXEL_ID } from "@/lib/analytics";
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -162,8 +162,10 @@ const sections: Section[] = [
     blocks: [
       {
         type: "p",
-        text: (ANALYTICS_ON
-          ? "We use Google Analytics to understand how visitors use the site, and the Meta Pixel to measure our Facebook and Instagram ads. These set cookies that record pages viewed and actions such as starting a booking; they never receive your ID documents or payment card details. You can block them in your browser settings or with an ad blocker. "
+        text: (GA_ID || META_PIXEL_ID
+          ? (GA_ID ? "We use Google Analytics to measure website visits, campaign sources, enquiry-link clicks and completed website bookings. We do not send guest contact details, WhatsApp message text, booking codes, ID documents or payment card details to Google Analytics. " : "") +
+            (META_PIXEL_ID ? "We use the Meta Pixel to measure our Facebook and Instagram ads. " : "") +
+            "These tools may set cookies. You can block them in your browser settings or with an ad blocker. "
           : "We do not use advertising cookies or tracking pixels on this site. ") + "We keep campaign tags from a link in your browser's session storage until you close the tab, so we can tell which campaign led to an enquiry. PayU's payment page and other sites we link to may use their own cookies under their own policies.",
       },
     ],

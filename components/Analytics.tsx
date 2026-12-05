@@ -2,41 +2,53 @@
 import { useEffect, useRef } from "react";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { GA_ID, META_PIXEL_ID, ANALYTICS_ON, track } from "@/lib/analytics";
+import { GA_ID, META_PIXEL_ID, ANALYTICS_ON, initGoogleAnalytics, track } from "@/lib/analytics";
 
 // Loads GA4 and the Meta Pixel (only if their IDs are set) and records:
 //  - page views, including moves between pages without a full reload
-//  - WhatsApp clicks            → GA4 "generate_lead" / Meta "Contact"
-//  - reaching /checkout         → GA4 "begin_checkout" / Meta "InitiateCheckout"
+//  - WhatsApp link clicks → GA4 "whatsapp_click" (intent, not a submitted enquiry) / Meta "Contact"
+//  - third-party booking links → GA4 "booking_engine_click" (no booking confirmation)
+//  - opening native checkout via its Book now link → GA4 "begin_checkout" / Meta "InitiateCheckout"
 //  - a property page view       → GA4 "view_item" / Meta "ViewContent"
 // Paid bookings are recorded on the confirmation page (components/PurchaseTracker.tsx).
-// Page paths only, never query strings: checkout links carry guest details.
+// Page URLs keep only allowlisted campaign tags; checkout and WhatsApp link details are excluded.
 export default function Analytics() {
   const pathname = usePathname() || "/";
   const first = useRef(true);
 
   useEffect(function () {
     if (!ANALYTICS_ON) return;
+    try { initGoogleAnalytics(); } catch {}
+    track("page_view", null);
     if (first.current) {
-      first.current = false; // the first page view is sent by the loaders below
+      first.current = false; // Meta’s loader sends the initial page view.
     } else {
-      try { if (GA_ID && window.gtag) window.gtag("event", "page_view", { page_path: pathname, page_location: window.location.origin + pathname }); } catch {}
       try { if (META_PIXEL_ID && window.fbq) window.fbq("track", "PageView"); } catch {}
     }
-    if (pathname.startsWith("/checkout")) track("begin_checkout", "InitiateCheckout", { currency: "INR" });
-    const m = pathname.match(/^\/properties\/([^/]+)/);
-    if (m) track("view_item", "ViewContent", { item_id: m[1] });
+    const m = pathname.match(/^\/properties\/([a-z0-9-]+)$/);
+    if (m) track("view_item", "ViewContent", { item_id: m[1], items: [{ item_id: m[1] }] });
   }, [pathname]);
 
   useEffect(function () {
     if (!ANALYTICS_ON) return;
     function onClick(e: MouseEvent) {
       try {
-        if (e.type === "auxclick" && e.button !== 1) return;
+        if (!e.isTrusted || (e.type === "auxclick" && e.button !== 1)) return;
         const t = e.target as Element | null;
-        const link = t && t.closest ? (t.closest('a[href*="wa.me/"]') as HTMLAnchorElement | null) : null;
+        const link = t?.closest?.<HTMLAnchorElement>("a[href]");
         if (!link) return;
-        track("generate_lead", "Contact", { method: "whatsapp", cta: link.dataset.waCta || "", page: window.location.pathname });
+        const url = new URL(link.href);
+        const cta = link.dataset.bookCta || "";
+        const property = /^[a-z0-9-]{1,80}$/.test(link.dataset.bookProperty || "") ? link.dataset.bookProperty : undefined;
+        if (url.hostname === "wa.me" || url.hostname === "api.whatsapp.com") {
+          if (window.location.pathname.startsWith("/booking/")) return; // post-payment support is not enquiry intent
+          const waCta = link.dataset.waCta || "";
+          track("whatsapp_click", "Contact", { method: "whatsapp", cta: /^[a-z0-9_-]{1,64}$/i.test(waCta) ? waCta : undefined });
+        } else if (url.origin === window.location.origin && url.pathname === "/checkout" && cta.startsWith("payu-checkout")) {
+          track("begin_checkout", "InitiateCheckout", { currency: "INR", item_id: property, items: property ? [{ item_id: property }] : undefined });
+        } else if (url.hostname === "reservations.hotel-spider.com" || cta.startsWith("hostex-checkout")) {
+          track("booking_engine_click", null, { provider: cta.startsWith("hostex-checkout") ? "hostex" : "hotel_spider", item_id: property });
+        }
       } catch {}
     }
     document.addEventListener("click", onClick, { capture: true, passive: true });
@@ -48,16 +60,10 @@ export default function Analytics() {
   }, []);
 
   if (!ANALYTICS_ON) return null;
-  const firstPath = "window.location.origin + window.location.pathname";
   return (
     <>
       {GA_ID ? (
-        <>
-          <Script src={"https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID)} strategy="afterInteractive" />
-          <Script id="ga4-init" strategy="afterInteractive">
-            {"window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config'," + JSON.stringify(GA_ID) + ",{page_location:" + firstPath + "});"}
-          </Script>
-        </>
+        <Script src={"https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID)} strategy="afterInteractive" />
       ) : null}
       {META_PIXEL_ID ? (
         <Script id="meta-pixel" strategy="afterInteractive">
