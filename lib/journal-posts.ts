@@ -19,6 +19,41 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    slug: "rental-housekeeping-room-handover",
+    title: "Rental Housekeeping: When Is the Room Ready?",
+    metaDescription: "A practical room handover for rental owners, from checking what the listing promises to reporting a repair and telling guests when they can come in.",
+    excerpt: "A clean room can still have a slow drain or a missing towel. Here is how owners and housekeeping teams can decide when to hand over the keys.",
+    destinationTag: "Hosting",
+    publishedAt: "2026-12-05",
+    readingMinutes: 4,
+    heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u6a51d29f9cdb9/03u6a521621d163f.JPG",
+    body: [
+      { type: "paragraph", text: "Before telling a guest that a rental is ready, we want the host to be able to answer a simple question. If the guest walked in now, what would they still have to ask someone to finish? At Ritumbhara, cleanliness, housekeeping and communication are all part of the same operating standard. For an owner putting that standard into practice, the handover between the person who cleans the room and the person who welcomes the guest is a good place to start." },
+      { type: "heading", text: "Write the check for the room you have" },
+      { type: "paragraph", text: "Take a copy of your listing into the room. Read it as someone arriving with a bag in one hand and a tired child in the other. Where can they put the bag down? Can they find a clean glass without opening every cupboard? If the listing mentions a microwave, open its door. A clean worktop tells you very little about the plate inside." },
+      { type: "paragraph", text: "Our listing for Apartment 813 includes a kitchenette, a microwave, plates and bowls. Those details give an owner a starting point for a room check. Open the cupboard where the bowls belong. Take one from the bottom of the stack. Look at the shelf underneath. Someone checking the room can now describe exactly what they saw. The same method works for a different apartment, but the list of things to open, count or try will come from its own listing." },
+      { type: "heading", text: "Walk through in the order a guest will use things" },
+      { type: "paragraph", text: "Start outside the closed door. Step inside and set a bag down. Follow the route to the bathroom, the bed and the kitchen. Try to do something in each space. It is easier to notice the missing hand towel when you have just washed your hands than when you are looking at a bathroom photograph." },
+      { type: "list", items: [
+          "In the bathroom, run the tap and watch the basin empty. Check the floor around it afterwards. A slow drain belongs on a repair note even when the basin itself is clean.",
+          "At the bed, pull back the cover far enough to see the sheet and pillowcases. If a clean sheet still has a visible mark, set it aside and get a replacement before signing off.",
+          "In the kitchenette, pick up a mug by its handle and look inside. Open the microwave, lift the turntable if it has one, and check the rim beneath it.",
+          "Before leaving, stand where the guest will first put their belongings. Collect anything the cleaning team still needs to take away, including used cloths and the bag behind the door.",
+        ] },
+      { type: "heading", text: "Give unfinished work a name and a next step" },
+      { type: "paragraph", text: "Imagine a cleaner finds water under the sink just as the host asks whether the room is ready. A message saying “cleaning done” can be entirely accurate and still send the guest into a room with a leak. Give the host the room name, what was found and what needs to happen before anyone offers the keys." },
+      { type: "paragraph", text: "For example, a useful note would say that the shelf under the sink became wet again after the tap was run, that the host has been told, and who will check it after the repair. Leave room for that last person to record what happened when they tried the tap. A photograph of a dry shelf taken before the water ran again would leave the important question open." },
+      { type: "heading", text: "Let the person at the door give an honest answer" },
+      { type: "paragraph", text: "If a guest arrives while a check is still open, the person greeting them needs one clear piece of information. Can they take the guest up now? If the answer depends on a repair, agree who will give the guest the next update. Promise a time to get back in touch that you can keep. Give an arrival time for the room once someone has actually checked it." },
+      { type: "paragraph", text: "As owners and partners, we can learn something from the details that keep turning up on these notes. If mugs are repeatedly left on a drying rack, find out whether there is enough space for them in the cupboard. Move a shelf if that solves it. The next person turning over the room should be able to put everything away, close the cupboard and hand over the keys with a straight answer." },
+    ],
+    relatedDestinationSlugs: [],
+    relatedLinks: [
+      { href: "/about", label: "Read about the Ritumbhara Standard" },
+      { href: "/properties/apartment-813", label: "See the Apartment 813 listing" },
+    ],
+  },
+  {
     slug: "jaipur-literature-festival-2027",
     title: "Jaipur Literature Festival 2027: Plan Your First Visit",
     metaDescription: "Plan a January visit to the Jaipur Literature Festival with confirmed dates, venue, registration essentials and a way to choose sessions worth staying for.",
