@@ -19,6 +19,40 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    slug: "alwar-museum-moosi-maharani-chhatri",
+    title: "Alwar Museum and Moosi Maharani ki Chhatri in Half a Day",
+    metaDescription: "Spend a morning with Alwar’s Ragamala paintings, royal manuscripts and a sandstone and marble memorial, with practical tips for visiting both sites.",
+    excerpt: "Look for a melody in a miniature painting, then look up for stories on a ceiling. These two stops reward a slow morning in Alwar.",
+    destinationTag: "Alwar",
+    publishedAt: "2026-12-06",
+    readingMinutes: 4,
+    heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u6a5dcaa9e1652/03u6a5dcc7b711cb.JPG",
+    body: [
+      { type: "paragraph", text: "If you have half a day in Alwar, spend it at the Government Museum in the City Palace and at Moosi Maharani ki Chhatri. Start indoors with a painting small enough to make you lean in. Finish outside, where the interesting detail is overhead. Together the two stops give you a way into Alwar’s courtly past, even if you arrive knowing very little about its rulers." },
+      { type: "heading", text: "Find a melody in the museum" },
+      { type: "paragraph", text: "Ask where you can see the Ragamala paintings. A raga is a melodic framework in Indian music. A Ragamala series gives different ragas a visual form. That makes for an unusual way to look at a painting. Before you read its label, try to decide what the scene would sound like. Does a figure seem to be waiting for someone? Would you give the picture a voice, an instrument or a stretch of silence?" },
+      { type: "paragraph", text: "Then look again for the detail that gave you that impression. It might be the distance between two people, the way a face turns towards a doorway, or a colour you barely noticed at first. Read the label and see whether you would change your mind. With a child, take turns choosing a detail for the other person to find. A small painting can hold a family's attention for quite a while if everyone gets a turn to lead." },
+      { type: "heading", text: "Give one manuscript a closer look" },
+      { type: "paragraph", text: "Rajasthan Tourism lists a manuscript about the life of the Mughal emperor Babur among the museum’s holdings. Ask whether it is on view when you visit. If you find it, start with the whole page. Notice how much space the maker allowed for writing and where the eye settles first. Even if you cannot read the script, you can see decisions about spacing, scale and the order in which a page asks to be read." },
+      { type: "paragraph", text: "If your companion prefers objects to books, the museum also has a collection of arms. Split up for a little while and agree to bring back one thing you would like to show each other. Give directions precise enough for the other person to find it. “The smallest figure on the page” makes a much better invitation to look than “the manuscript room”." },
+      { type: "heading", text: "Look up at Moosi Maharani ki Chhatri" },
+      { type: "paragraph", text: "The chhatri is a memorial to Maharaja Bakhtawar Singh and Rani Moosi. Start far enough back to see the change in material. Red sandstone pillars support an upper level of marble pavilions. From there, move closer and let your eye follow one column upwards. Rajasthan Tourism describes scenes from mythology and court life on the ceiling. It is easy to leave with a photograph of the whole building and miss the pictures above you." },
+      { type: "paragraph", text: "Before you set out, settle three practical details with your group. They matter more to this outing than adding another stop to the map." },
+      { type: "list", items: [
+          "Check the museum’s opening hours for the day you intend to go, including the last admission. If a particular work drew you to Alwar, ask the museum whether it is being shown.",
+          "Ask staff which areas are open to visitors. The City Palace also houses government offices. Use the museum entrance indicated on arrival and check the photography rules before taking out a camera.",
+          "If someone in your group finds steps difficult, ask about access to the galleries and the upper level of the memorial separately. You can appreciate the change from sandstone to marble from outside.",
+        ] },
+      { type: "heading", text: "Where to stay in Alwar" },
+      { type: "paragraph", text: "For two people planning a museum morning, Ritumbhara’s Studio 807 is a top-floor studio at Wonder Megacity in Alwar. Its property page has photographs and availability details. If you are travelling with family and want separate bedrooms, compare it with Apartment 813 before booking. Leave the rest of the afternoon open if you can. Over lunch, ask which detail each person would go back to see. You may come away with quite different accounts of the same morning." },
+    ],
+    relatedDestinationSlugs: ["alwar"],
+    relatedLinks: [
+      { href: "/properties/studio-807-alwar", label: "See Studio 807 at Wonder Megacity" },
+      { href: "/properties/apartment-813", label: "Explore Apartment 813 for a family stay" },
+    ],
+  },
+  {
     slug: "rental-housekeeping-room-handover",
     title: "Rental Housekeeping: When Is the Room Ready?",
     metaDescription: "A practical room handover for rental owners, from checking what the listing promises to reporting a repair and telling guests when they can come in.",
