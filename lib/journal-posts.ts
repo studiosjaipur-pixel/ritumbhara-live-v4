@@ -19,6 +19,101 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    "slug": "sariska-safari-gates-jaipur-alwar",
+    "title": "Sariska Safari Gates: Plan Your Jaipur and Alwar Route",
+    "metaDescription": "Plan a three-day Jaipur, Alwar and Sariska itinerary around your safari gate, with tips on driver pickups, sightseeing and where to stay before the drive.",
+    "excerpt": "The gate on your safari permit determines where to sleep and when to leave. Here’s how to build three days in Jaipur, Alwar and Sariska around that one detail.",
+    "destinationTag": "Sariska",
+    "publishedAt": "2026-12-06",
+    "readingMinutes": 3,
+    "heroImage": "https://bs-image.myhostex.com/listing_images/002eb418-8de1-3e28-8a14-4a38841f275f.png/w960",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "Plan your Jaipur, Alwar and Sariska trip around the gate printed on your safari permit. Rajasthan’s Forest Department lists Sariska Gate and Tehla Gate separately. Before reserving a room or hiring a car, send the gate name and reporting time to your driver and check the drive from your accommodation. A stay described as near Sariska can still be inconvenient for your particular departure."
+      },
+      {
+        "type": "heading",
+        "text": "Day 1 · See Jaipur and make time for lunch"
+      },
+      {
+        "type": "paragraph",
+        "text": "Spend the first morning in the old city. Start with Jantar Mantar, then walk to Hawa Mahal. Leave time for a sit-down lunch of dal, bati and churma before adding another stop. If you want to see Amber Palace, give it a separate block of time and arrange a ride. If you arrive late, choose the old city or Amber and give the one you pick a proper visit. Stay in Jaipur that night and confirm your pickup point before dinner."
+      },
+      {
+        "type": "heading",
+        "text": "Day 2 · Take the transfer in daylight"
+      },
+      {
+        "type": "paragraph",
+        "text": "If you’re travelling through Alwar, use Siliserh Lake as a daylight stop if it fits your route. Keep lunch flexible in Alwar and pick up breakfast for the following morning if your accommodation cannot serve it before departure. If your transfer takes longer than expected, drop the lake stop and head straight to your stay. The evening is a good time to agree on pickup, baggage and the onward drop with the driver."
+      },
+      {
+        "type": "paragraph",
+        "text": "A hired car is the simplest option for combining sightseeing with the transfer. If a Jaipur–Alwar train suits your dates, check the current timetable and arrange the last leg by road ahead of time. Get a separate quote for the pre-safari pickup and onward trip if the same driver will be taking you. Ask who will hold your bags if you need to check out before the drive."
+      },
+      {
+        "type": "heading",
+        "text": "Day 3 · Keep the safari morning clear"
+      },
+      {
+        "type": "paragraph",
+        "text": "Use the reporting time on your confirmation to work backwards. Ask your driver for a door-to-gate estimate and agree on a buffer. For a morning drive, plan lunch and your next transfer after the safari. For an afternoon drive, keep the earlier part of the day close to the departure point. Rajasthan’s Forest Department publishes safari availability through its wildlife permit system. Check it for your dates before you make firm plans."
+      },
+      {
+        "type": "list",
+        "items": [
+          "October to March is a comfortable starting point for outdoor sightseeing. Pack a warm layer for early starts in winter.",
+          "April to June can be hot. Put outdoor stops early and leave the middle of the day for a meal, a rest or an indoor visit.",
+          "For monsoon dates, confirm that your chosen gate and slot are available before locking in your room and driver."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "If you’ll be meeting a new driver in the morning, share your accommodation pin as well as the gate name. Save both pins and the booking confirmation on your phone the night before. If the gate or slot you wanted is unavailable, leave the Alwar day intact and adjust the second night once you have a confirmed permit."
+      },
+      {
+        "type": "heading",
+        "text": "Choose the room around your departure"
+      },
+      {
+        "type": "paragraph",
+        "text": "Keep the first night in Jaipur if city sightseeing is your priority. For the second, choose Alwar if you want an easy dinner in town and have confirmed a pickup that gives you enough time to reach the gate. If you’re travelling with family or friends, Villa 65 Sariska gives up to six guests a whole villa with three bedrooms. The hero photo shows the villa’s pool courtyard. Check the route from the villa to your assigned gate before deciding where to sleep."
+      }
+    ],
+    "relatedDestinationSlugs": [
+      "sariska",
+      "jaipur",
+      "alwar"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/book",
+        "label": "Check dates and book your Ritumbhara stay"
+      },
+      {
+        "href": "https://forest.rajasthan.gov.in/content/raj/forest/hi/forest-department/fmdss-.html",
+        "label": "Rajasthan Forest Department safari booking guidance"
+      },
+      {
+        "href": "https://www.tourism.rajasthan.gov.in/suggested-itineraries.html",
+        "label": "Rajasthan Tourism itinerary"
+      },
+      {
+        "href": "https://www.tourism.rajasthan.gov.in/alwar.html",
+        "label": "Rajasthan Tourism’s Alwar guide"
+      },
+      {
+        "href": "https://www.tourism.rajasthan.gov.in/about-rajasthan.html",
+        "label": "Rajasthan Tourism’s regional cuisine guide"
+      },
+      {
+        "href": "https://rtdc.tourism.rajasthan.gov.in/Pages/Besttimetovisit.aspx",
+        "label": "RTDC seasonal guide"
+      }
+    ]
+  },
+  {
     slug: "alwar-museum-moosi-maharani-chhatri",
     title: "Alwar Museum and Moosi Maharani ki Chhatri in Half a Day",
     metaDescription: "Spend a morning with Alwar’s Ragamala paintings, royal manuscripts and a sandstone and marble memorial, with practical tips for visiting both sites.",
