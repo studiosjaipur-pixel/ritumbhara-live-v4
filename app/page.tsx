@@ -17,6 +17,7 @@ import StandardMarquee from "@/components/immersive/StandardMarquee";
 import DestinationJourney, { type JourneyStop } from "@/components/immersive/DestinationJourney";
 import type { SceneSlug } from "@/components/immersive/DestinationScene";
 import { homeFaqs } from "@/lib/home-faqs";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const faqs = homeFaqs;
 
@@ -57,7 +58,12 @@ return React.createElement("main", null,
                            React.createElement("script", { type: "application/ld+json", dangerouslySetInnerHTML: { __html: JSON.stringify(faqSchema) } }),
                            // Immersive opening, then the ten commitments as a ticker, then a pinned scroll through the destinations.
                            <ImmersiveHero stops={openDestinations.map(function (d) { return { slug: d.slug, name: d.name }; })}>
-                             <CheckAvailabilityWidget variant="hero" />
+                             <div>
+                               <CheckAvailabilityWidget variant="hero" />
+                               <div className="px-5 pb-5 text-center">
+                                 <a href={buildWhatsAppUrl("Hi, I need help choosing a Ritumbhara stay.", "W-HOME-TRIP-HELP")} data-wa-ref="W-HOME-TRIP-HELP" data-wa-cta="home-trip-help" target="_blank" rel="noopener" className="inline-flex items-center justify-center min-h-[44px] text-sm font-semibold text-burgundy underline underline-offset-4">Not sure where to stay? Ask us on WhatsApp</a>
+                               </div>
+                             </div>
                            </ImmersiveHero>,
                            <StandardMarquee items={standardItems} />,
                            <DestinationJourney stops={journeyStops} />,
@@ -67,6 +73,11 @@ return React.createElement("main", null,
                                  <h2 className="text-4xl lg:text-5xl text-charcoal mb-4">One standard, across India</h2>
                                  <p className="text-charcoal-soft leading-relaxed max-w-md mb-6">Every stay is managed the same way, whichever city it is in. See all places and filter by group size.</p>
                                  <Link href="/destinations" className="inline-flex items-center justify-center min-h-[48px] px-6 bg-burgundy text-ivory font-semibold rounded-sm transition-[background-color,transform] duration-200 ease-snap hover-fine:bg-burgundy-deep active:scale-[0.98]">Browse all stays</Link>
+                                 <nav aria-label="Find accommodation by destination" className="mt-5 flex flex-col items-start gap-1">
+                                   <Link href="/serviced-apartments-jaipur" className="inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4">Serviced apartments in Jaipur</Link>
+                                   <Link href="/studios-in-alwar" className="inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4">Studios and apartments in Alwar</Link>
+                                   <Link href="/stays-in-sariska" className="inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4">Private pool villa near Sariska</Link>
+                                 </nav>
                                </Reveal>
                                <Reveal delay={120}><IndiaMap /></Reveal>
                              </div>
