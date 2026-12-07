@@ -14,10 +14,46 @@ export interface JournalPost {
   heroImage: string;
   body: JournalBlock[];
   relatedDestinationSlugs: string[]; // links into /destinations/[slug]
+  sourceLinks?: { href: string; label: string }[];
   relatedLinks: { href: string; label: string }[]; // links into standalone landing pages
 }
 
 export const journalPosts: JournalPost[] = [
+  {
+    slug: "jaipur-stays-jecc-work-trip",
+    title: "Where to Stay for a Jaipur Work Trip to JECC",
+    metaDescription: "Compare two Jaipur studios for a work trip to JECC in Sitapura, with practical checks for the morning journey, desk space, luggage and checkout.",
+    excerpt: "A day on the exhibition floor starts at your room door. Choose a Jaipur studio around your first appointment and the work you bring back.",
+    destinationTag: "Jaipur",
+    publishedAt: "2026-12-07",
+    readingMinutes: 4,
+    heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u69eb3760dfbec/03u69f0554772bec.jpg",
+    body: [
+      { type: "paragraph", text: "For a work trip to the Jaipur Exhibition & Convention Centre (JECC) in Sitapura, choose your stay around the first appointment you have to keep and the work you will bring back at night. An exhibitor who needs to unpack samples has different needs from a visitor who wants a desk for an evening call. Two Jaipur studios worth comparing are Ritumbhara’s Studio 1212 in Jeerota and Studio 925 on Mahal Road in Jagatpura. Start with your working day, then look at the rooms." },
+      { type: "heading", text: "Put the right entrance on your map" },
+      { type: "paragraph", text: "Ask the organiser for the entrance you should use and the time you need to be there. A visitor collecting a badge and a colleague taking cartons to a stand may have different instructions. Send the pin to whoever is arranging your ride. Save the studio address separately. When a driver calls in the morning, it helps to have both ends of the journey in front of you." },
+      { type: "paragraph", text: "Work backwards from the appointment. If you have promised to meet a buyer at your stand, allow time to get from the entrance to the stand and put your things away. Look up the journey from each shortlisted property for the time you expect to leave. For a team arriving in different cars, agree where to meet inside the venue so that one delayed car need not hold up the others." },
+      { type: "heading", text: "Picture the desk at the end of the day" },
+      { type: "paragraph", text: "Suppose you come back with a laptop, a stack of visiting cards and a sample folder. On a room photograph, find the surface where you could lay them out together. Look for a chair you would be comfortable using while you type up the conversations you want to remember. Studio 1212 lists a work desk, a seating area and a kitchenette. It also lists a refrigerator, handy if your next morning begins before you feel like going out for breakfast." },
+      { type: "paragraph", text: "Studio 925 is a studio for two with Wi-Fi and a balcony at Urban Suites. Look at the photographs with your travelling companion before choosing a room. Capacity answers how many people can stay. If you both have a private call at the same time, a separate room for each person may be worth more to you than sharing a larger bed. If the presentation depends on a reliable connection, ask about the connection at the desk and keep a local copy of your slides." },
+      { type: "heading", text: "Settle the awkward ends of the booking" },
+      { type: "paragraph", text: "A trade fair can leave a gap at either end of a stay. You might arrive before the room is ready or finish packing up your stand after checkout. Send the host your actual arrival and departure plans. A precise question about a suitcase on Monday afternoon is easier to answer than a general enquiry about flexibility." },
+      { type: "list", items: [
+          "If you are coming straight from the station or airport, confirm when you can collect the key and where your bags can go until then.",
+          "If you are exhibiting, describe anything bulkier than a suitcase before booking. Ask the organiser about storage for cartons and the host about access for the bags you intend to keep with you.",
+          "If your office is paying, check which billing details the property needs before you book. Give the person travelling a copy of the confirmation and the host’s contact details.",
+          "If you plan to leave directly from the show, agree who will collect any stored luggage and by when. Put that collection on the same itinerary as the journey home.",
+        ] },
+      { type: "heading", text: "Where to stay for your Jaipur work trip" },
+      { type: "paragraph", text: "Start with Studio 1212 if you want to lay out paperwork at a desk and prepare a simple breakfast. Look at Studio 925 if a base on Mahal Road fits the rest of your appointments. The property pages below show each room. Before settling on either one, compare the routes for the morning you have the least room for delay. That is the journey your choice of stay needs to suit." },
+    ],
+    relatedDestinationSlugs: ["jaipur"],
+    relatedLinks: [
+      { href: "/properties/studio-1212", label: "See Studio 1212 in Jeerota" },
+      { href: "/properties/studio-925", label: "See Studio 925 on Mahal Road" },
+      { href: "/serviced-apartments-jaipur", label: "Compare Jaipur serviced apartments" },
+    ],
+  },
   {
     "slug": "sariska-safari-gates-jaipur-alwar",
     "title": "Sariska Safari Gates: Plan Your Jaipur and Alwar Route",
@@ -26,7 +62,7 @@ export const journalPosts: JournalPost[] = [
     "destinationTag": "Sariska",
     "publishedAt": "2026-12-06",
     "readingMinutes": 3,
-    "heroImage": "https://bs-image.myhostex.com/listing_images/002eb418-8de1-3e28-8a14-4a38841f275f.png/w960",
+    "heroImage": "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u6a2269dc57865/03u6a226bf5c08ad.jpg",
     "body": [
       {
         "type": "paragraph",
@@ -78,7 +114,7 @@ export const journalPosts: JournalPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "Keep the first night in Jaipur if city sightseeing is your priority. For the second, choose Alwar if you want an easy dinner in town and have confirmed a pickup that gives you enough time to reach the gate. If you’re travelling with family or friends, Villa 65 Sariska gives up to six guests a whole villa with three bedrooms. The hero photo shows the villa’s pool courtyard. Check the route from the villa to your assigned gate before deciding where to sleep."
+        "text": "Keep the first night in Jaipur if city sightseeing is your priority. For the second, choose Alwar if you want an easy dinner in town and have confirmed a pickup that gives you enough time to reach the gate. If you’re travelling with family or friends, Villa 65 Sariska gives up to six guests a whole villa with three bedrooms. Check the route from the villa to your assigned gate before deciding where to sleep."
       }
     ],
     "relatedDestinationSlugs": [
@@ -90,7 +126,9 @@ export const journalPosts: JournalPost[] = [
       {
         "href": "/book",
         "label": "Check dates and book your Ritumbhara stay"
-      },
+      }
+    ],
+    "sourceLinks": [
       {
         "href": "https://forest.rajasthan.gov.in/content/raj/forest/hi/forest-department/fmdss-.html",
         "label": "Rajasthan Forest Department safari booking guidance"

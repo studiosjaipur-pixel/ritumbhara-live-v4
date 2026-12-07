@@ -173,7 +173,7 @@ export default async function JournalPostPage(props: { params: Promise<{ slug: s
               "See stays and things to do in " + d.name + " →"
             );
           }),
-          post.relatedLinks.map(function (link) {
+          post.relatedLinks.concat(post.sourceLinks ?? []).map(function (link) {
             return React.createElement(
               Link,
               { key: link.href, href: link.href, className: "inline-flex items-center min-h-[40px] text-burgundy font-medium hover:underline" },
