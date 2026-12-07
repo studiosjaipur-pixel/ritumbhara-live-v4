@@ -21,13 +21,12 @@ export default async function ConfirmedPage(props: { searchParams: Promise<Recor
       <main className="min-h-[100svh] pt-32 pb-16 px-6 max-w-xl mx-auto w-full">
         <h1 className="text-[2.2rem] text-charcoal mb-3">Booking link not recognised</h1>
         <p className="text-charcoal-soft mb-6">If you’ve paid, message us and we’ll confirm right away.</p>
-        <a href={WHATSAPP_BASE_URL} className="inline-block rounded-full bg-burgundy px-6 py-3 font-semibold text-white">Message us on WhatsApp</a>
+        <a href={WHATSAPP_BASE_URL} referrerPolicy="no-referrer" rel="noreferrer" className="inline-block rounded-full bg-burgundy px-6 py-3 font-semibold text-white">Message us on WhatsApp</a>
       </main>
     );
   }
 
   const code = v("c");
-  const wa = WHATSAPP_BASE_URL + "?text=" + encodeURIComponent("Hi, I just paid for " + name + " (" + v("in") + " to " + v("out") + "). Payment ref " + v("t") + (code ? ", booking " + code : "") + ".");
   return (
     <main className="min-h-[100svh] pt-32 lg:pt-36 pb-16 px-6 max-w-xl mx-auto w-full">
       {code && property && v("t") ? <PurchaseTracker txnId={sign("analytics|" + v("t"))} value={Number(v("a"))} stay={property.slug} /> : null}
@@ -48,7 +47,7 @@ export default async function ConfirmedPage(props: { searchParams: Promise<Recor
         <div className="flex justify-between"><dt className="text-charcoal-soft">Check-in / out</dt><dd className="text-charcoal">{bookingEngine.checkIn.split(" ")[0] + " / " + bookingEngine.checkOut}</dd></div>
       </dl>
       <div className="flex flex-col gap-3">
-        <a href={wa} className="rounded-full bg-burgundy px-6 py-3 text-center font-semibold text-white">Message us on WhatsApp</a>
+        <a href={WHATSAPP_BASE_URL} referrerPolicy="no-referrer" rel="noreferrer" className="rounded-full bg-burgundy px-6 py-3 text-center font-semibold text-white">Message us on WhatsApp</a>
         <Link href="/" className="rounded-full border border-charcoal/20 px-6 py-3 text-center font-semibold text-charcoal">Back to home</Link>
       </div>
       <p className="text-xs text-charcoal-soft mt-6">Save or screenshot this page for your records.</p>
