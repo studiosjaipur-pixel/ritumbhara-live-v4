@@ -20,6 +20,46 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    slug: "jaipur-alwar-via-abhaneri",
+    title: "Jaipur to Alwar via Abhaneri: A Stepwell Road Trip",
+    metaDescription: "Plan a Jaipur-to-Alwar road trip via Chand Baori and Harshat Mata Temple, with an Alwar overnight, local food and an optional Sariska safari.",
+    excerpt: "Make Chand Baori the main stop on your drive from Jaipur to Alwar. Here’s how to fit in the stepwell, a meal in Alwar and an optional Sariska safari.",
+    destinationTag: "Alwar",
+    publishedAt: "2026-12-07",
+    readingMinutes: 4,
+    heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u6a51d29f9cdb9/03u6a916da21434c.jpeg",
+    body: [
+      { type: "paragraph", text: "If you have a day to get from Jaipur to Alwar, take the road via Abhaneri and stop at Chand Baori. Leave Jaipur in the morning, see the stepwell and the temple next door, then continue to Alwar for dinner. If you want to add Sariska, give the safari a separate day. That leaves you time to look around Abhaneri and arrive in Alwar without watching the clock." },
+      { type: "heading", text: "Give Jaipur its own morning" },
+      { type: "paragraph", text: "If you arrive in Jaipur the day before the drive, set aside a morning for Amber Palace. Its courtyards and halls are worth a few hours. A late arrival is a good reason to save Amber for another day. On transfer morning, have breakfast before you leave, fill your water bottles and ask the driver to put both Chand Baori and your Alwar stay into the route." },
+      { type: "heading", text: "See the stepwell and temple in one stop" },
+      { type: "paragraph", text: "Rajasthan Tourism routes the Jaipur approach through Dausa and Sikandra. At Chand Baori, pause at the viewing edge and follow the stair patterns as they narrow towards the water. Look across at the pavilion on the fourth side. Then walk over to the adjoining Harshat Mata Temple and take a few minutes with the stone carvings. Allow about an hour for the pair as a planning estimate, with extra time if you like to linger over photographs." },
+      { type: "paragraph", text: "Check opening hours before leaving Jaipur. If anyone in your group has limited mobility, ask about the approach to the viewing area and the steps at the temple. Plan a lunch stop with the driver before you leave Jaipur. You can eat before continuing to Alwar, or carry something simple and make dinner in town the main meal." },
+      { type: "list", items: [
+        "With a hired car, ask for a Jaipur pickup, waiting time in Abhaneri and an Alwar drop in the same quote. Confirm what the fare includes and agree where the driver will meet you after the visit.",
+        "If you are travelling without a car, Rajasthan Tourism suggests hiring a taxi or jeep from Sikandra. Arrange the onward ride to Alwar before you set out, especially if you are carrying luggage.",
+        "October to March is a comfortable window for this outdoor stop. In the hotter April to June months, aim for the morning. During the monsoon, check the day’s weather and road conditions before leaving.",
+      ] },
+      { type: "heading", text: "Have dinner in Alwar and leave Sariska for tomorrow" },
+      { type: "paragraph", text: "If you arrive with daylight to spare, take a short walk around the markets near Hope Circus. For dinner, try gatte ki sabzi or a plate of dal baati churma. At a sweet shop, ask for Alwar ka mawa, the local milk cake. For an early start the next day, sort breakfast and a pickup that evening." },
+      { type: "paragraph", text: "Check the Rajasthan Forest Department’s permit guidance before fixing a Sariska date. Once you have a slot, share the gate and reporting time with your driver. If you are skipping the safari, give yourself a slower morning in Alwar and visit Siliserh Lake before your onward drive." },
+      { type: "paragraph", text: "If you need to reach a station or airport after the safari, agree on the onward pickup and allow time for a meal and any luggage collection. A flexible departure makes it easier to keep the Abhaneri drive and the safari on separate days." },
+      { type: "heading", text: "Choose the overnight around your next morning" },
+      { type: "paragraph", text: "Stay in Alwar for dinner in town and an easy start to a second day of sightseeing. Apartment 813 is a three-bedroom option for up to six guests. The photo above shows its terrace. For an early Sariska safari, compare pickup times from Alwar and from a stay closer to the gate on your permit before deciding where to spend the night." },
+    ],
+    relatedDestinationSlugs: ["alwar", "jaipur", "sariska"],
+    relatedLinks: [
+      { href: "/properties/apartment-813#book", label: "Check dates and book Apartment 813 in Alwar" },
+    ],
+    sourceLinks: [
+      { href: "https://www.tourism.rajasthan.gov.in/content/rajasthan-tourism/en/tourist-destinations/chand-baori.html", label: "Rajasthan Tourism’s Chand Baori guide" },
+      { href: "https://www.tourism.rajasthan.gov.in/content/rajasthan-tourism/en/tourist-destinations/amber-palace.html", label: "Rajasthan Tourism’s Amber Palace guide" },
+      { href: "https://www.incredibleindia.gov.in/en/rajasthan/alwar", label: "Incredible India’s Alwar guide" },
+      { href: "https://rtdc.tourism.rajasthan.gov.in/Pages/Besttimetovisit.aspx", label: "Rajasthan Tourism Development Corporation’s seasonal guide" },
+      { href: "https://forest.rajasthan.gov.in/content/raj/forest/hi/forest-department/fmdss-.html", label: "Rajasthan Forest Department’s safari permit guidance" },
+    ],
+  },
+  {
     slug: "jaipur-stays-jecc-work-trip",
     title: "Where to Stay for a Jaipur Work Trip to JECC",
     metaDescription: "Compare two Jaipur studios for a work trip to JECC in Sitapura, with practical checks for the morning journey, desk space, luggage and checkout.",
