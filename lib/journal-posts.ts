@@ -20,6 +20,43 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    slug: "anokhi-museum-amber-block-printing",
+    title: "Block Printing in Jaipur: A Morning at the Anokhi Museum",
+    metaDescription: "Plan a morning at the Anokhi Museum in Amber, Jaipur. Find opening days, watch block carving and printing, and learn what to look for in the cloth.",
+    excerpt: "Follow one flower across a printed textile, watch a printer place the block, then return to the gallery to see the pattern with fresh eyes.",
+    destinationTag: "Jaipur",
+    publishedAt: "2026-12-08",
+    readingMinutes: 4,
+    heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u69e76a5fdc6b9/03u69e8535df276f.jpg",
+    body: [
+      { type: "paragraph", text: "To see how Jaipur’s printed textiles are made, give the Anokhi Museum of Hand Printing a morning in Amber. There are three things worth making time for: a finished cloth, the wooden block that puts a design on fabric, and a printer at work. Seeing them in that order gives you a question to take to the demonstration. Seeing the cloth again afterwards is the part of the visit we would save time for." },
+      { type: "heading", text: "Find the haveli and choose your morning" },
+      { type: "paragraph", text: "The museum occupies Chanwar Palkiwalon ki Haveli, a restored mansion in Amber, also written Amer. Save the museum’s own directions before you leave Jaipur. If you are arranging a car, give the driver the museum name and agree on a pickup point. A booking that says only “Amber Fort” leaves the last part of the outing to sort out on arrival." },
+      { type: "paragraph", text: "The museum lists Tuesday through Saturday hours as 10:30 am to 5 pm. On Sunday it opens at 11 am and closes at 4:30 pm. Monday is its weekly closing day. Check the museum’s opening-times page before setting out, especially over a holiday. The block carving and printing demonstrations have a lunch break, longer on Friday. If watching a printer is the reason for going, arrive in the morning and ask when the next demonstration begins before you settle into the galleries." },
+      { type: "heading", text: "Follow a single flower across the cloth" },
+      { type: "paragraph", text: "Choose one printed piece that catches your eye. From a few steps away it may look like a field of flowers. Move closer and pick out a single stem. Follow it to the next flower, then try to find the point where the same group of leaves starts again. That little stretch of fabric gives you an idea of the decision the printer has to make each time the block comes down." },
+      { type: "paragraph", text: "Try looking at the empty space too. On a busy print, the gap between two petals can be easier to recognise than the petals themselves. If you are visiting with a child, each choose a small detail and challenge the other person to find its next appearance. Then look along the border. Does the maker change the size of the motif, turn it, or introduce another shape to bring the pattern to an edge?" },
+      { type: "heading", text: "Watch the moment before the block lands" },
+      { type: "paragraph", text: "At the demonstration, give yourself a few impressions to watch without taking a photograph. The interesting bit comes just before contact, when the printer decides exactly where the next impression should sit. At the carving demonstration, look at the face of a block and try to picture which parts will leave colour on the cloth. Take that image back into the gallery and look again at your flower." },
+      { type: "list", items: [
+          "Watch one hand for a whole repeat. Where does it pause? What does the other hand do while the printer lifts and moves the block?",
+          "If several colours appear in a design, ask the demonstrator how many blocks that particular design needs. The answer is easier to follow with the cloth and the tools in front of you.",
+          "Ask before photographing an artisan or a demonstration. A small sketch of the block beside its impression also makes a good souvenir, especially if you label which way the motif faces.",
+        ] },
+      { type: "heading", text: "Where to stay in Jaipur" },
+      { type: "paragraph", text: "If Amber is one outing in a longer Jaipur visit, choose your base around the rest of your plans as well. Ritumbhara’s Studio 925 at Urban Suites on Mahal Road in Jagatpura is a studio for two with Wi-Fi and a balcony. Look up the journey from the studio to the museum for your intended departure time. If the museum and palace share a day on your itinerary, settle which one you most want to linger in before booking the ride back. The studio and Jaipur serviced apartment pages below give you places to start comparing stays." },
+    ],
+    relatedDestinationSlugs: ["jaipur"],
+    relatedLinks: [
+      { href: "/properties/studio-925", label: "See Studio 925 in Jagatpura" },
+      { href: "/serviced-apartments-jaipur", label: "Compare serviced apartments in Jaipur" },
+    ],
+    sourceLinks: [
+      { href: "https://www.anokhimuseum.com/opening-times/", label: "Museum hours and demonstration breaks" },
+      { href: "https://www.anokhimuseum.com/getting-to-amhp/", label: "Directions from the Anokhi Museum" },
+    ],
+  },
+  {
     slug: "jaipur-alwar-via-abhaneri",
     title: "Jaipur to Alwar via Abhaneri: A Stepwell Road Trip",
     metaDescription: "Plan a Jaipur-to-Alwar road trip via Chand Baori and Harshat Mata Temple, with an Alwar overnight, local food and an optional Sariska safari.",
