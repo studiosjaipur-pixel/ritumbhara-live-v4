@@ -20,6 +20,47 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    slug: "bhangarh-fort-jaipur-sariska",
+    title: "Bhangarh Fort in Daylight: A Jaipur to Sariska Guide",
+    metaDescription: "Plan a daylight visit to Bhangarh Fort from Jaipur, with a walking route through the ruins, transport tips and an overnight near Sariska.",
+    excerpt: "Leave time for the old market street, temple carvings and the walk towards the palace. Here’s how to fit Bhangarh into a Jaipur and Sariska trip.",
+    destinationTag: "Sariska",
+    publishedAt: "2026-12-08",
+    readingMinutes: 4,
+    // Villa 65 Sariska booking gallery, photo 3: https://bs-image.myhostex.com/listing_images/7a7d7ee2-1c42-3bfc-1bcf-ae51f1c92599.jpeg/w1440
+    heroImage: "/journal/villa-65-sariska-bhangarh-guide.webp",
+    body: [
+      { type: "paragraph", text: "If you’re driving from Jaipur towards Sariska, make Bhangarh Fort your main daylight stop. The ruined town is the reason to linger. Inside the fortifications are a former market street, temples and the remains of a palace, all framed by the Aravalli hills. Visit in the morning, then continue to an overnight near Sariska or to Alwar for dinner." },
+      { type: "heading", text: "Start with the market street" },
+      { type: "paragraph", text: "Follow the old market street and look into the rows of stone shopfronts. The empty doorways give you a sense of how people moved through the town when it was occupied. Continue towards the temple area and spend a few minutes looking at the carvings around the Gopinath Temple. If the marked route towards the palace is open and your group is comfortable walking farther, continue up for a wider view of the ruins and hills." },
+      { type: "paragraph", text: "Allow around ninety minutes as a planning estimate. With young children or anyone who prefers a shorter walk, give most of that time to the market street and temple area, then turn back before the climb. Check access at the entrance, wear shoes with grip and stay on marked routes around the ruins. Leave room to pause in the shade and take a drink of water." },
+      { type: "heading", text: "Arrange the onward ride before you leave Jaipur" },
+      { type: "paragraph", text: "For a hired car, ask for one quote covering Jaipur pickup, waiting at Bhangarh and the onward drop. Share the exact accommodation pin with the driver, especially if you’re staying outside Alwar city. If you prefer the train for part of the journey, Incredible India identifies Dausa as the nearest railhead. Check the train for your date and set up a car from the station that can wait while you walk through the fort." },
+      { type: "paragraph", text: "If you’re making a same-day return to Jaipur, agree on a departure time from the fort before you go in. On an overnight trip, ask the driver to suggest a meeting point at the entrance and leave the afternoon open for the onward drive." },
+      { type: "list", items: [
+        "Plan for daylight and check current opening and last-entry times before departure. Aim to finish the walk well before sunset.",
+        "October to March is a comfortable window for a longer outdoor visit. From April to June, choose an early slot and take water.",
+        "During the monsoon, check the weather and road conditions. Give the walk extra time if the stone surfaces are wet.",
+      ] },
+      { type: "heading", text: "Keep lunch flexible and leave the next morning open" },
+      { type: "paragraph", text: "Have breakfast before leaving Jaipur and carry a snack for the walk. Ask your driver where a lunch stop fits on your chosen route. If you’re heading into Alwar, try gatte ki sabzi, a curry with gram-flour dumplings, and pick up Alwar ka mawa, the local milk cake. If you’re going straight to a stay near Sariska, decide where to eat before the last stretch of the drive." },
+      { type: "paragraph", text: "For a two-day trip, keep the next morning for Sariska if you have a confirmed safari permit. Use the gate and reporting time on the permit to arrange pickup. If the fort was your main reason for coming, there’s room for a later breakfast and a stop in Alwar before heading home." },
+      { type: "heading", text: "Choose an overnight that fits the drive" },
+      { type: "paragraph", text: "Pick Alwar city if you want dinner in town and plan to spend the following morning there. If you want an evening together outside the city, Villa 65 in Dhanwala is a three-bedroom stay for up to six guests. The cover shows the villa’s front veranda and lawn. For a safari the following morning, check the drive from the villa to the gate on your permit before settling on your pickup time." },
+    ],
+    relatedDestinationSlugs: ["sariska", "jaipur", "alwar"],
+    relatedLinks: [
+      { href: "/properties/villa-65-sariska#book", label: "Check dates and book Villa 65 Sariska" },
+    ],
+    sourceLinks: [
+      { href: "https://www.tourism.rajasthan.gov.in/content/rajasthan-tourism/en/tourist-destinations/bhangarh-fort.html", label: "Rajasthan Tourism’s Bhangarh Fort guide" },
+      { href: "https://www.incredibleindia.gov.in/en/rajasthan/dausa/bhangarh-fort", label: "Incredible India’s Bhangarh sightseeing and transport guide" },
+      { href: "https://www.incredibleindia.gov.in/en/rajasthan/alwar", label: "Incredible India’s Alwar food guide" },
+      { href: "https://rtdc.tourism.rajasthan.gov.in/Pages/Besttimetovisit.aspx", label: "Rajasthan Tourism Development Corporation’s seasonal guide" },
+      { href: "https://forest.rajasthan.gov.in/content/raj/forest/hi/forest-department/fmdss-.html", label: "Rajasthan Forest Department’s safari permit guidance" },
+    ],
+  },
+  {
     slug: "anokhi-museum-amber-block-printing",
     title: "Block Printing in Jaipur: A Morning at the Anokhi Museum",
     metaDescription: "Plan a morning at the Anokhi Museum in Amber, Jaipur. Find opening days, watch block carving and printing, and learn what to look for in the cloth.",
