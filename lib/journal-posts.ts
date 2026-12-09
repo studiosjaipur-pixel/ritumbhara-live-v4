@@ -20,6 +20,38 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    slug: "albert-hall-museum-ram-niwas-garden-jaipur",
+    title: "Albert Hall Museum and Ram Niwas Garden in Half a Day",
+    metaDescription: "Plan a half-day at Jaipur’s Albert Hall Museum and Ram Niwas Garden, with gallery picks, a flexible route and tips for arriving from south Jaipur.",
+    excerpt: "Start with the courtyard, pick a few galleries and leave time for Ram Niwas Garden. A practical half-day in central Jaipur for first-time visitors.",
+    destinationTag: "Jaipur",
+    publishedAt: "2026-12-09",
+    readingMinutes: 3,
+    // Studio 212 booking gallery, photo 2: https://bs-image.myhostex.com/listing_images/81f0f218-3caa-0390-39c4-4b5451d26433.jpeg/w1440
+    heroImage: "/journal/studio-212-jaipur-albert-hall.webp",
+    body: [
+      { type: "paragraph", text: "A morning at Albert Hall can give your Jaipur trip a little breathing room. The museum sits inside Ram Niwas Garden, so the two stops work as a single outing. Give yourself about two hours for the building and a few galleries, then keep the rest of the morning free for the garden and lunch." },
+      { type: "heading", text: "Pause in the courtyard before going inside" },
+      { type: "paragraph", text: "Take a few minutes to look back at the facade from the courtyard. Pick one detail to follow as you walk, such as the shape of the arches or the way the small domes sit above the roofline. Ask at the entrance which galleries are open and check the current ticket and last-entry details before leaving your stay." },
+      { type: "heading", text: "Pick three things to see in the galleries" },
+      { type: "paragraph", text: "Start with the miniature paintings. Choose one scene and see how many things are happening along its edges. Then look for pottery or metalwork so you can compare what the artists do with a very different surface. For a final stop, ask where to find the Persian Garden Carpet, one of the museum’s named highlights. If a gallery is crowded or closed, give that time to a display you can see comfortably." },
+      { type: "paragraph", text: "With children, let each person pick one object and describe it so the others can find it. If anyone in your group needs step-free access or places to sit, check which galleries and entrances will work for them before committing to a route." },
+      { type: "heading", text: "Leave room for the garden and lunch" },
+      { type: "paragraph", text: "After the galleries, take a short walk along the open paths in Ram Niwas Garden. On a hot day, do that part first and go indoors as the morning warms up. If the weather turns or the galleries take longer than expected, head straight to lunch. If you still have energy in the afternoon, choose one stop in the walled city, such as Jantar Mantar." },
+      { type: "heading", text: "Plan the ride from where you’re staying" },
+      { type: "paragraph", text: "For a cab or auto, use Albert Hall Museum at Ram Niwas Garden as your drop-off point. If you’re staying in south Jaipur, check the drive at the hour you expect to leave and keep a return ride in mind. The cover photo shows Ritumbhara’s Studio 212, a two-person stay with a kitchenette and balcony in the Jagatpura area. It suits a trip that also takes you to south Jaipur. Allow time to get from the studio to the museum in central Jaipur." },
+    ],
+    relatedDestinationSlugs: ["jaipur"],
+    relatedLinks: [
+      { href: "/properties/studio-212#book", label: "Check dates and book Studio 212 in Jaipur" },
+    ],
+    sourceLinks: [
+      { href: "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/albert-hall-museum", label: "Incredible India’s Albert Hall Museum guide" },
+      { href: "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/ram-niwas-garden", label: "Incredible India’s Ram Niwas Garden guide" },
+      { href: "https://www.tourism.rajasthan.gov.in/jaipur.html", label: "Rajasthan Tourism’s Jaipur sightseeing guide" },
+    ],
+  },
+  {
     slug: "bhangarh-fort-jaipur-sariska",
     title: "Bhangarh Fort in Daylight: A Jaipur to Sariska Guide",
     metaDescription: "Plan a daylight visit to Bhangarh Fort from Jaipur, with a walking route through the ruins, transport tips and an overnight near Sariska.",
