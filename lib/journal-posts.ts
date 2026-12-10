@@ -19,6 +19,74 @@ export interface JournalPost {
 }
 
 export const journalPosts: JournalPost[] = [
+  // Cover photo from the official Apartment 103 booking gallery.
+  {
+    "slug": "jantar-mantar-jaipur-with-kids",
+    "title": "Jantar Mantar With Kids: Read the Shadows in Jaipur",
+    "metaDescription": "Plan a family visit to Jaipur’s Jantar Mantar with three instruments to look for, a simple sundial activity and an optional City Palace stop.",
+    "excerpt": "Can a shadow tell the time? Give the kids one question to answer and spend an unhurried morning at Jaipur’s open-air observatory.",
+    "destinationTag": "Jaipur",
+    "publishedAt": "2026-12-10",
+    "readingMinutes": 3,
+    "heroImage": "https://bs-image.myhostex.com/listing_images/aa781e18-7def-cd7e-7a49-86b312b1fac9.jpeg/w1440",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "Before you enter Jantar Mantar, ask the kids: could you tell the time without a phone? Jaipur’s open-air observatory was built for Sawai Jai Singh II in the early 18th century. Its stone instruments were built to measure time and observe positions in the sky. See a few well rather than trying to tick off every instrument."
+      },
+      {
+        "type": "heading",
+        "text": "Start with the big sundial"
+      },
+      {
+        "type": "paragraph",
+        "text": "Find the Samrat Yantra and look for the shadow cast by its tall stone ramp. Ask someone to point out where the shadow falls on the marked scale. It gives local solar time, which need not match the clock on your phone. If it’s overcast, trace where the shadow would fall, then ask a guide to show you what would be easier to see on a clear day."
+      },
+      {
+        "type": "heading",
+        "text": "Give each child a shape to find"
+      },
+      {
+        "type": "paragraph",
+        "text": "Look for the bowl-shaped Jai Prakash Yantra, then compare it with the circular faces of the Narivalaya Yantra. Try one question at each stop: where are the markings, and what could they tell an observer? Stay behind barriers and keep the questions simple. A child who can explain one instrument to the rest of the family has got something worthwhile from the visit."
+      },
+      {
+        "type": "heading",
+        "text": "Leave time for one nearby stop"
+      },
+      {
+        "type": "paragraph",
+        "text": "Allow about an hour at the observatory, with extra time if you take a guided tour. It’s mostly outdoors, so bring water and sun protection. Check current ticket and last-entry details before leaving, and ask about access in advance if someone in your group needs a step-free route. If everyone still has energy, City Palace is nearby. Otherwise, stop for lunch and save the palace for another day."
+      },
+      {
+        "type": "heading",
+        "text": "Plan where to rest afterwards"
+      },
+      {
+        "type": "paragraph",
+        "text": "The cover photo shows Ritumbhara’s Apartment 103, not the observatory. It’s a two-bedroom Jaipur stay with a kitchen for up to five guests. Check your drive to the walled city before you set off, and choose your dates on the booking page to see availability."
+      }
+    ],
+    "relatedDestinationSlugs": [
+      "jaipur"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/properties/apartment-103#book",
+        "label": "Check dates for Apartment 103 in Jaipur"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://whc.unesco.org/en/list/1338",
+        "label": "UNESCO World Heritage Centre’s Jantar Mantar entry"
+      },
+      {
+        "href": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/jantar-mantar",
+        "label": "Incredible India’s Jantar Mantar guide"
+      }
+    ]
+  },
   {
     slug: "albert-hall-museum-ram-niwas-garden-jaipur",
     title: "Albert Hall Museum and Ram Niwas Garden in Half a Day",
