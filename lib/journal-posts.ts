@@ -19,6 +19,45 @@ export interface JournalPost {
 }
 
 export const journalPosts: JournalPost[] = [
+  {
+    slug: "makar-sankranti-alwar-marbles-sweets",
+    title: "Makar Sankranti in Alwar: Marbles, Til Laddus and Milk Cake",
+    metaDescription: "Plan a January Sankranti weekend in Alwar around local marble games, sesame laddus and milk cake, with a museum morning and places to stay.",
+    excerpt: "In parts of Alwar district, Sankranti brings out the glass marbles. Make time for a game, a family lunch and a taste of Alwar’s milk cake.",
+    destinationTag: "Alwar",
+    publishedAt: "2026-12-11",
+    readingMinutes: 4,
+    heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u6a5dcaa9e1652/03u6a5dcc7b711cb.JPG",
+    body: [
+      { type: "paragraph", text: "Makar Sankranti falls on Friday, 15 January 2027 in Alwar. If you are coming for the weekend, leave Friday free for a family meal, a sweet-shop stop and a game. In parts of Alwar district, one of the things people remember about Sankranti is playing kanche, or glass marbles. It is a good opening question for anyone who grew up here: which game did you play, and who made the rules?" },
+      { type: "heading", text: "Ask someone to teach you their game" },
+      { type: "paragraph", text: "In Ramgarh, in Alwar district, local reporting has recorded people getting out their marbles for Sankranti. Other accounts from the district mention cricket and pitthu, a game played with a ball and a stack of stones. These are glimpses of how people have spent the day in different places. Ask relatives or your host whether they know of a game you could watch this year before arranging a ride out of town." },
+      { type: "paragraph", text: "If someone offers to teach you kanche, let them set up the first round. Ask where your hand starts, which marble you are aiming for and what earns another turn. Then hand the marbles to the person who says they have forgotten how to play. Watching them line up a shot can bring back more of the game than a description ever could. If a grandparent and a child are playing together, let each explain a round in their own words." },
+      { type: "heading", text: "Bring til and gur to the table" },
+      { type: "paragraph", text: "Til means sesame and gur means jaggery. Together they turn up in laddus for Sankranti. If you are visiting someone for lunch, ask what the family is already making before you buy a box. You may be invited to bring a different sweet, or to arrive early enough to help shape the laddus. A question about who taught the cook is often enough to get a second generation into the kitchen." },
+      { type: "paragraph", text: "Save some appetite for Alwar’s milk cake, also called kalakand. Break a piece across the middle before sharing it. The pale, grainy outside can give way to a darker centre. Try a small piece while you are in town and decide what you want to take home closer to departure. Tell the seller how long your journey will be and ask how to carry and store the box they are packing." },
+      { type: "heading", text: "Build the weekend around one invitation" },
+      { type: "paragraph", text: "If Friday lunch is the reason for travelling, arrive on Thursday if you can. That leaves time to find your room and buy anything you promised to bring. On Friday, keep the address of the family gathering separate from the address of your stay. Alwar city and a village elsewhere in the district are different destinations, even when both invitations simply say “Alwar”." },
+      { type: "list", items: [
+          "Before leaving home, ask your hosts what time they would actually like you there. Someone helping with lunch may be wanted much earlier than someone joining the meal.",
+          "If a game is part of the plan, find out whether visitors can join and where people will meet. An account of last year’s celebration is a reason to enquire, rather than a confirmed programme for this January.",
+          "Give Saturday its own outing. The Alwar Museum and Moosi Maharani ki Chhatri make a pair for a morning in town. Check museum opening arrangements for your date before leaving your stay.",
+        ] },
+      { type: "heading", text: "Where to stay in Alwar" },
+      { type: "paragraph", text: "For a couple visiting family, Studio 807 at Wonder Megacity in Alwar is a top-floor studio for two. For a family travelling together, Apartment 813 at Wonder Megacity has three bedrooms and accommodates up to six guests. Compare the two property pages below with whoever is sharing the booking. If some of you plan to stay at the family gathering longer than others, agree on the return arrangements before you head out. That leaves the last round of marbles to the people who still want to play." },
+    ],
+    relatedDestinationSlugs: ["alwar"],
+    relatedLinks: [
+      { href: "/properties/studio-807-alwar", label: "See Studio 807 in Alwar" },
+      { href: "/properties/apartment-813", label: "See Apartment 813 for a family stay" },
+      { href: "/journal/alwar-museum-moosi-maharani-chhatri", label: "Plan a morning at the museum and chhatri" },
+    ],
+    sourceLinks: [
+      { href: "https://apnapanchang.in/en/panchang/alwar/2027/01", label: "January 2027 festival calendar for Alwar" },
+      { href: "https://www.rajasthanone.com/culture/news/rajasthan-alwar-makar-sankranti-tradition-and-culture--1513", label: "Local reporting on Alwar’s Sankranti games and food" },
+      { href: "https://www.tribuneindia.com/news/archive/travel/food-flavours-and-forts-of-alwar-394875/", label: "The Tribune on Alwar’s milk cake" },
+    ],
+  },
   // Cover photo from the official Apartment 103 booking gallery.
   {
     "slug": "jantar-mantar-jaipur-with-kids",
@@ -28,7 +67,7 @@ export const journalPosts: JournalPost[] = [
     "destinationTag": "Jaipur",
     "publishedAt": "2026-12-10",
     "readingMinutes": 3,
-    "heroImage": "https://bs-image.myhostex.com/listing_images/aa781e18-7def-cd7e-7a49-86b312b1fac9.jpeg/w1440",
+    "heroImage": "/journal/apartment-103-jantar-mantar.webp",
     "body": [
       {
         "type": "paragraph",
