@@ -751,12 +751,12 @@ export const journalPosts: JournalPost[] = [
       { type: "heading", text: "Day two: Sariska Tiger Reserve" },
       {
         type: "paragraph",
-        text: "Sariska is roughly 36 km from Alwar city — close enough that basing yourself in Alwar gives you a genuine shot at both the morning and afternoon safari slots without a long drive in between. Book the permit a day or two ahead, especially on weekends between October and March.",
+        text: "Sariska is roughly 36 km from Alwar city — close enough that basing yourself in Alwar gives you a genuine shot at both the morning and afternoon safari slots without a long drive in between. Check permit availability before committing to accommodation, especially on weekends; confirm the reporting gate and current booking instructions with the Rajasthan Forest Department.",
       },
       { type: "heading", text: "Where to base yourself" },
       {
         type: "paragraph",
-        text: "Alwar's own accommodation options tend to be smaller and more residential than Jaipur's — useful if you want a quieter base with easy access to both the city sights and the reserve, rather than commuting in from Jaipur each day.",
+        text: "For a weekend combining Alwar city and Siliserh Lake, base yourself in Alwar if you want convenient access to the fort, palace, restaurants and a separate lake outing. Choose a lake-side stay if scenery and relaxation matter more than city access. Ritumbhara offers studios for two and a three-bedroom serviced apartment for up to six at Wonder Megacity, Alwar. Compare availability and the exact route to the lake before booking.",
       },
     ],
     relatedDestinationSlugs: ["alwar", "sariska"],
@@ -780,7 +780,7 @@ export const journalPosts: JournalPost[] = [
     body: [
       {
         type: "paragraph",
-        text: "First-time Sariska visitors usually ask the same question first: where do I actually sleep? There are three reasonable answers — right by the reserve, in Alwar city, or further out in Jaipur — and the right one depends on how many safari drives you want and how much driving you are willing to do at 5am.",
+        text: "If your safari permit says Sariska main gate, choose accommodation based on the drive to that entrance, not Tehla Gate. The two entrances are separate: do not assume a hotel described as near Sariska is close to both. For an early safari, confirm the exact reporting point and driving route before booking. Ritumbhara’s Villa 65 in Dhanwala, Alwar district, offers three bedrooms, a private pool and garden for up to six guests; compare its drive to your booked gate with a gate-side stay.",
       },
       { type: "heading", text: "Staying near Sariska itself" },
       {

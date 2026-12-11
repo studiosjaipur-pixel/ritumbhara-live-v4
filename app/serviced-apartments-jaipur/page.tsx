@@ -53,6 +53,8 @@ export default function JaipurServicedApartmentsPage() {
                 ),
           React.createElement("section", { className: "py-10 md:py-12 border-b border-line max-w-3xl" },
             React.createElement("h2", { className: "text-3xl md:text-[2.5rem] text-charcoal mb-5" }, "Find a Jaipur stay that fits your trip"),
+            React.createElement("h3", { className: "text-lg font-semibold mb-2" }, "Family stays: an entire apartment or two hotel rooms?"),
+            React.createElement("p", { className: "text-charcoal-soft leading-relaxed mb-5" }, "Choose an entire apartment if your family needs shared living space, separate sleeping areas and somewhere to prepare meals. Compare the listed maximum occupancy, bedroom count, kitchen facilities and total price for your dates; a studio for two is not a substitute for a larger family apartment. South Jaipur is worth considering for events near JECC or Sitapura, while a central location may be more convenient for a sightseeing-heavy trip. Check Ritumbhara’s individual Jaipur listings for a suitable layout before booking."),
             React.createElement("h3", { className: "text-lg font-semibold mb-2" }, "Business trips and exhibition visits"),
             React.createElement("p", { className: "text-charcoal-soft leading-relaxed mb-5" }, "Travelling for meetings or an event at Jaipur Exhibition & Convention Centre? Compare the exact property location, workspace, Wi-Fi and transport options before choosing your stay."),
             React.createElement("h3", { className: "text-lg font-semibold mb-2" }, "Couple stays and longer visits"),
