@@ -1,3 +1,4 @@
+import AdMeasurement from "@/components/AdMeasurement";
 import React from "react";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
@@ -159,7 +160,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                                                              React.createElement(ShortlistDrawer, { stays: shortlistStays }),
                                                              React.createElement(SearchPalette, { items: searchItems }),
                                                              React.createElement(PageEnhancer, null),
-                                                             React.createElement(Analytics, null)
+                                                             React.createElement(AdMeasurement, null), React.createElement(Analytics, null)
                                                            )
                                  );
 }

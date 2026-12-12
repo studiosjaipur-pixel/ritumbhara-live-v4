@@ -1,4 +1,5 @@
 "use client";
+import { measureBooking } from "@/components/AdMeasurement";
 import { useMemo, useState } from "react";
 import { ACCEPT, ID_TYPES, IdType, MAX_FILE_BYTES, uploadGuestFile } from "@/lib/guest-ids";
 
@@ -108,6 +109,7 @@ export default function CheckoutForm(props: Props) {
         f.appendChild(inp);
       });
       document.body.appendChild(f);
+      measureBooking(props.stay, "lead_created", checkoutId);
       f.submit();
     } catch (err) {
       const msg = err instanceof Error ? err.message : "";

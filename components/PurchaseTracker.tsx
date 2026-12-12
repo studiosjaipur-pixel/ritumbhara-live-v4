@@ -1,10 +1,12 @@
 "use client";
+import { measureBooking } from "@/components/AdMeasurement";
 import { useEffect } from "react";
 import { ANALYTICS_ON, track } from "@/lib/analytics";
 
 // Runs only after the server has verified payment and obtained a confirmed reservation code.
 export default function PurchaseTracker(props: { txnId: string; value: number; stay: string }) {
   useEffect(function () {
+    measureBooking(props.stay, "order_created", props.txnId);
     if (!ANALYTICS_ON || !props.txnId || !Number.isFinite(props.value) || props.value <= 0) return;
     const key = "rb_purchase_" + props.txnId;
     try { if (window.localStorage.getItem(key)) return; } catch {}
