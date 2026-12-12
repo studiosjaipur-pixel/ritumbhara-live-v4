@@ -19,6 +19,78 @@ export interface JournalPost {
 }
 
 export const journalPosts: JournalPost[] = [
+  // The cover is from the official Studio 1211 booking gallery.
+  {
+    "slug": "gaitore-ki-chhatriyan-jaipur-amber",
+    "title": "Gaitore Ki Chhatriyan: A Quiet Stop on the Way to Amber",
+    "metaDescription": "Plan a 45-minute stop at Gaitore’s royal cenotaphs in Jaipur before Amber Fort. Know what to look for and how to plan your ride.",
+    "excerpt": "Look closely at the carved pillars and marble canopies of Jaipur’s royal cenotaphs, then leave time for Amber Fort.",
+    "destinationTag": "Jaipur",
+    "publishedAt": "2026-12-12",
+    "readingMinutes": 3,
+    "heroImage": "https://bs-image.myhostex.com/listing_images/4f6ab406-8f20-54c7-c5c4-86b11c873d97.jpeg/w1440",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "If you’re heading from Jaipur to Amber Fort, set aside 45 minutes for Gaitore Ki Chhatriyan. Just off the Jaipur–Amber road, the site holds memorials to Jaipur’s former rulers in a valley below the hills. It’s a compact stop, and there’s enough detail in the carvings to make it worth slowing down."
+      },
+      {
+        "type": "heading",
+        "text": "Start with Jai Singh II’s marble memorial"
+      },
+      {
+        "type": "paragraph",
+        "text": "Look for the cenotaph of Sawai Jai Singh II, the founder of Jaipur. A chhatri is a canopy, and here the canopy and its carved pillars form the memorial. Step back to see how the columns frame the dome, then take a closer look at the relief work. Compare it with a nearby sandstone memorial to see how differently the carvings catch the light."
+      },
+      {
+        "type": "heading",
+        "text": "Give the courtyards 45–60 minutes"
+      },
+      {
+        "type": "paragraph",
+        "text": "That’s enough time to look closely at a few memorials rather than rush through each courtyard. Wear shoes you’re comfortable walking in; if you need step-free access or frequent seats, confirm the route before going. Check current entry times and ticket details locally rather than assuming they match Amber’s."
+      },
+      {
+        "type": "heading",
+        "text": "Keep Amber as the main stop"
+      },
+      {
+        "type": "paragraph",
+        "text": "If you’re doing both sites in one morning, ask your cab or auto driver to wait at Gaitore or agree on a pickup point before getting out. Then leave the longer part of your morning for Amber Fort. If you’re already running late, do Amber first and keep the quieter Gaitore visit for another morning."
+      },
+      {
+        "type": "heading",
+        "text": "Check the drive from your stay"
+      },
+      {
+        "type": "paragraph",
+        "text": "The cover shows Ritumbhara’s Studio 1211, a two-person stay with a kitchenette and balcony in south Jaipur, rather than Gaitore itself. If you’re starting from that side of town, check the drive at your planned departure time and leave room for both stops."
+      }
+    ],
+    "relatedDestinationSlugs": [
+      "jaipur"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/properties/studio-1211#book",
+        "label": "Check dates for Studio 1211 in Jaipur"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/gaitore",
+        "label": "Incredible India’s Gaitore guide"
+      },
+      {
+        "href": "https://www.tourism.rajasthan.gov.in/jaipur.html",
+        "label": "Rajasthan Tourism’s Jaipur sightseeing guide"
+      },
+      {
+        "href": "https://ignca.gov.in/online-digital-resources/archaeological-sites/rajasthan/jaipur-2/",
+        "label": "IGNCA’s Jaipur monument records"
+      }
+    ]
+  },
   {
     "slug": "guest-arrival-message-for-rental-hosts",
     "title": "What to Put in a Guest’s Arrival Message",
