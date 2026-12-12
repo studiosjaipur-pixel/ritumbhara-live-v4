@@ -20,6 +20,91 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    "slug": "guest-arrival-message-for-rental-hosts",
+    "title": "What to Put in a Guest’s Arrival Message",
+    "metaDescription": "Write arrival instructions guests can follow from the car to the door, with a Jaipur studio example and practical checks for rental owners.",
+    "excerpt": "Could a guest find the door with a bag in one hand and a phone in the other? Walk the route with your arrival message and see where the directions run out.",
+    "destinationTag": "Hosting",
+    "publishedAt": "2026-12-12",
+    "readingMinutes": 4,
+    "heroImage": "/journal/apartment-103-jantar-mantar.webp",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "A guest’s arrival message should tell them what to say to the driver, which entrance to use, how to get the key and who can help if a step goes wrong. At Ritumbhara, communication is one of the commitments in our Standard. For an owner writing directions, we suggest a simple test. Could someone holding a bag in one hand find the right door using just the phone in the other?"
+      },
+      {
+        "type": "heading",
+        "text": "Give the driver a line the guest can read aloud"
+      },
+      {
+        "type": "paragraph",
+        "text": "Start with the name on the building, the road and the booked property. Put them together on a line the guest can copy to a driver. Studio 925, for example, is at Urban Suites by BluSalzz Jaipur on Mahal Road in Jagatpura. We also have Jaipur studios at Ashadeep Rainbow Studios. A perfectly legible map pin for the wrong building can take a guest all the way to somebody else’s door."
+      },
+      {
+        "type": "paragraph",
+        "text": "Write that first line from the record for the booked unit. Open any map link yourself and look at where it ends. If all you can confirm is the address, send the address. Ask the person who handles arrivals to check the drop-off point before you add a pin. Keep entry codes out of the line a guest might forward to a driver."
+      },
+      {
+        "type": "heading",
+        "text": "Walk the last few steps yourself"
+      },
+      {
+        "type": "paragraph",
+        "text": "Stand where a passenger would put down their bag. Face the building. What can you actually see from there? A sign over a side entrance can be an excellent cue. A reception desk around a corner is a poor first instruction because the guest has to find it before the sentence makes sense. Walk the route once with your draft open and change the order of the sentences as you go."
+      },
+      {
+        "type": "paragraph",
+        "text": "Read your directions again as someone arriving after dark. If your only cue is the colour of a gate, check whether you can make it out from the road. A photograph taken from the drop-off point can help when two entrances look alike. Frame it from the guest’s angle and leave neighbours, number plates and access details out of the picture."
+      },
+      {
+        "type": "heading",
+        "text": "Write the handover for this booking"
+      },
+      {
+        "type": "paragraph",
+        "text": "Give the guest the steps that apply to their arrival. For an Airbnb reservation, the guest can find check-in details in Trips under their reservation. For a handover in person, the important detail may be as small as which side of the entrance to wait on. Before sending the message, ask the person meeting the guest to read the handover lines and confirm they can do what those lines promise."
+      },
+      {
+        "type": "list",
+        "items": [
+          "For a key collection, name the meeting point and the agreed window. Tell the guest how to let the person with the key know they have arrived.",
+          "For self check-in, describe the sequence at the door. Share private access details through the channel intended for the booked guest.",
+          "For a delayed arrival, give one contact who can check the arrangement. If a new time needs confirmation, make clear who will reply."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Let a first-time reader find the gaps"
+      },
+      {
+        "type": "paragraph",
+        "text": "Hand the draft to someone who has never visited the property. Ask them to show you where they would get out of the car and what they would do next. Give them time to hesitate. If they ask whether “the main gate” means the entrance to the complex or the entrance to the block, write down those exact words. That is the sentence to fix."
+      },
+      {
+        "type": "paragraph",
+        "text": "When a guest calls from the street, help them get inside first. Later, compare what they could see with what your message told them to look for. Perhaps the old sign came down. Perhaps both gates carry the same name. Correct the saved directions for that unit as well as the reply to that guest. The next person arriving with a bag in one hand should get the benefit of what you learned."
+      }
+    ],
+    "relatedDestinationSlugs": [],
+    "relatedLinks": [
+      {
+        "href": "/about",
+        "label": "Read about the Ritumbhara Standard"
+      },
+      {
+        "href": "/properties/studio-925",
+        "label": "See the location details for Studio 925"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://www.airbnb.com/help/article/41",
+        "label": "Airbnb’s guide to finding check-in details"
+      }
+    ]
+  },
+  {
     slug: "makar-sankranti-alwar-marbles-sweets",
     title: "Makar Sankranti in Alwar: Marbles, Til Laddus and Milk Cake",
     metaDescription: "Plan a January Sankranti weekend in Alwar around local marble games, sesame laddus and milk cake, with a museum morning and places to stay.",
