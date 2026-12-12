@@ -39,7 +39,7 @@ const faqs: Faq[] = [
   },
   {
     question: "How do I become a Ritumbhara partner?",
-    answer: "Start with the Partner With Us form, or contact the team to talk it through first. The FOCO model above explains what owners keep and what Ritumbhara takes on.",
+    answer: "Start by telling us where your property is, how many bedrooms it has, and whether it is ready for guests. We can discuss whether it fits before you complete formal onboarding.",
   },
 ];
 
@@ -76,10 +76,10 @@ export default function AboutPage() {
                                                                                ),
                                                              React.createElement("section", null,
                                                                                  React.createElement("h2", { className: "text-[1.6rem] leading-tight text-charcoal mb-2" }, "For property owners"),
-                                                                                 React.createElement("p", { className: "text-[15px] text-charcoal-soft leading-relaxed mb-2" }, "If you own a hotel, villa, studio or serviced apartment and want it run to a consistent standard, the FOCO model keeps the asset yours while Ritumbhara handles operations."),
+                                                                                 React.createElement("p", { className: "text-[15px] text-charcoal-soft leading-relaxed mb-2" }, "Own a villa or other hospitality property in Jaipur, Alwar or near Sariska? Tell us where it is, how many bedrooms it has, and whether it’s ready for guests. In a Franchise-Owned, Company-Operated partnership, you retain ownership while Ritumbhara runs the agreed operations."),
                                                                                  React.createElement("div", { className: "flex flex-wrap gap-x-6" },
-                                                                                                     React.createElement("a", { href: "/partner-onboarding.html", className: linkClass + " inline-flex items-center min-h-[44px]" }, "Partner With Us"),
-                                                                                                     React.createElement(Link, { href: "/contact", className: linkClass + " inline-flex items-center min-h-[44px]" }, "Contact the team")
+                                                                                                     React.createElement("a", { href: "https://wa.me/919503002629?text=Hi%20Ritumbhara%2C%20I%E2%80%99d%20like%20to%20discuss%20a%20property%20partnership.%0AProperty%20location%3A%0ABedrooms%3A%0AGuest-ready%20or%20under%20development%3A%0ARef%3A%20WEBSITE-OWNER-ABOUT", className: linkClass + " inline-flex items-center min-h-[44px] font-semibold" }, "Discuss your property on WhatsApp"),
+                                                                                                     React.createElement("a", { href: "/partner-onboarding.html", className: linkClass + " inline-flex items-center min-h-[44px]" }, "Already in touch? Start owner onboarding")
                                                                                                    )
                                                                                ),
                                                              React.createElement("section", null,
