@@ -7,12 +7,13 @@ import { socialMetadata } from "@/lib/seo";
 
 const pageTitle = "Serviced Apartments in Jaipur | Ritumbhara";
 const pageDescription = "Explore serviced studios and apartments in Jaipur for business trips, couple stays and longer visits. Compare amenities and check live rates with Ritumbhara.";
+const canonicalUrl = "https://www.ritumbhara.com/serviced-apartments-jaipur";
 
 export const metadata: Metadata = {
     title: { absolute: pageTitle },
     description: pageDescription,
-    alternates: { canonical: "/serviced-apartments-jaipur" },
-    ...socialMetadata("/serviced-apartments-jaipur", pageTitle, pageDescription),
+    alternates: { canonical: canonicalUrl },
+    ...socialMetadata(canonicalUrl, pageTitle, pageDescription),
 };
 
 const faqs = [
