@@ -20,6 +20,7 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    // Cover photo from the official Villa 65 booking gallery.
     "slug": "sariska-family-villa-weekend",
     "title": "A Sariska Villa Weekend When Only Some Want a Safari",
     "metaDescription": "Plan a family villa stay near Sariska with separate morning plans, shared meals and a bedroom checklist for guests travelling together.",
@@ -27,7 +28,7 @@ export const journalPosts: JournalPost[] = [
     "destinationTag": "Sariska",
     "publishedAt": "2026-12-13",
     "readingMinutes": 4,
-    "heroImage": "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u6a2269dc57865/03u6a226bf5c08ad.jpg",
+    "heroImage": "/journal/villa-65-family-weekend.webp",
     "body": [
       {
         "type": "paragraph",
@@ -91,7 +92,7 @@ export const journalPosts: JournalPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "The Villa 65 page below has photos and availability for the whole villa at MS Valley in Dhanwala. Send it to everyone who will share the booking and ask them to look at the rooms together. Use the Sariska stays page for the wider area. Once the beds and meals are settled, there is very little the whole family needs to agree on before breakfast."
+        "text": "The Villa 65 page below has photos and availability for the whole villa at MS Valley in Dhanwala. Send it to everyone who will share the booking and ask them to look at the rooms together. Once the beds and meals are settled, there is very little the whole family needs to agree on before breakfast."
       }
     ],
     "relatedDestinationSlugs": [
@@ -99,12 +100,8 @@ export const journalPosts: JournalPost[] = [
     ],
     "relatedLinks": [
       {
-        "href": "/properties/villa-65-sariska",
+        "href": "/properties/villa-65-sariska#book",
         "label": "See Villa 65 and check your dates"
-      },
-      {
-        "href": "/stays-in-sariska",
-        "label": "Explore stays near Sariska"
       }
     ],
     "sourceLinks": [
