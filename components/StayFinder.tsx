@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { properties, Property } from "@/config/properties.config";
+import { publicProperties as properties, Property } from "@/config/properties.config";
 import { destinations } from "@/config/destinations.config";
 import { useTrip } from "@/lib/useTrip";
 import { plural, tripSummary } from "@/lib/trip";

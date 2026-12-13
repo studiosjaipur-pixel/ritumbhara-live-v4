@@ -11,7 +11,7 @@ import PageEnhancer from "@/components/PageEnhancer";
 import Analytics from "@/components/Analytics";
 import SearchPalette, { SearchItem } from "@/components/SearchPalette";
 import ShortlistDrawer, { ShortlistStay } from "@/components/ShortlistDrawer";
-import { properties } from "@/config/properties.config";
+import { publicProperties as properties } from "@/config/properties.config";
 import { destinations } from "@/config/destinations.config";
 import { isPlacementVerified } from "@/config/locations.config";
 import { journalPosts } from "@/lib/journal-posts";

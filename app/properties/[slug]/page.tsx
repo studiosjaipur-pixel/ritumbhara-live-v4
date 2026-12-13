@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import { properties } from "@/config/properties.config";
+import { isPublicProperty, properties } from "@/config/properties.config";
 import { destinations } from "@/config/destinations.config";
 import { testimonials } from "@/config/testimonials.config";
 import { getLocationDetails, isPropertyPlacementVerified } from "@/config/locations.config";
@@ -31,6 +31,11 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const params = await props.params;
   const property = properties.find(function (p) { return p.slug === params.slug; });
   if (!property) return {};
+  if (!isPublicProperty(property)) return {
+    title: property.name,
+    description: "Property information and support for existing Ritumbhara guests.",
+    robots: { index: false, follow: true },
+  };
   const title = property.seoTitle || property.name;
   const description = property.seoDescription || property.description;
   // Link previews (WhatsApp, social) use the same Hostex cover photo as the page.
@@ -62,6 +67,7 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
   const params = await props.params;
   const property = properties.find(function (p) { return p.slug === params.slug; });
   if (!property) return notFound();
+  const publicStay = isPublicProperty(property);
   const destination = destinations.find(function (d) { return d.slug === property.destinationSlug; });
   // Hotel-Spider does not confirm where the "Alwar"-named rooms are, so their pages make no city claim:
   // no destination name, area, distances, destination links or destination-matched testimonial.
@@ -177,19 +183,19 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
       ? "Check-in is " + bookingEngine.checkIn + " and check-out is by " + bookingEngine.checkOut + ". " + bookingEngine.cancellation + " For house rules, message us on WhatsApp."
       : "Message us on WhatsApp and we'll confirm the check-in and check-out times, cancellation terms and house rules for your dates before you book.",
   });
-  faqItems.push({
+  if (publicStay) faqItems.push({
     q: "Can I book directly instead of through an OTA?",
     a: "Yes \u2014 booking directly with Ritumbhara gets you the same or better rates than Airbnb or other platforms, with no platform fees and direct WhatsApp support.",
   });
 
   return React.createElement(React.Fragment, null,
-    React.createElement("script", { type: "application/ld+json", dangerouslySetInnerHTML: { __html: JSON.stringify(lodgingSchema) } }),
+    publicStay && React.createElement("script", { type: "application/ld+json", dangerouslySetInnerHTML: { __html: JSON.stringify(lodgingSchema) } }),
     React.createElement("script", { type: "application/ld+json", dangerouslySetInnerHTML: { __html: JSON.stringify(breadcrumbSchema) } }),
     React.createElement("div", { className: "relative h-[62vh] min-h-[420px] max-h-[680px] w-full overflow-hidden bg-charcoal" },
       React.createElement(FallbackImage, { src: heroSrc, alt: heroAlt, sizes: "100vw", priority: true, note: false, scene: placeDestination ? (placeDestination.slug as SceneSlug) : undefined, className: "object-cover" }),
       React.createElement("div", { className: "absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/45" }),
       gallery.length > 0 && React.createElement(HeroPhotosButton, { count: gallery.length + 1 }),
-      React.createElement("div", { className: "absolute top-[6.5rem] right-4 lg:right-10 z-10 flex gap-2" }, React.createElement(ShareStayButton, { name: property.name, path: "/properties/" + property.slug }), React.createElement(SaveStayButton, { slug: property.slug, name: property.name })),
+      publicStay && React.createElement("div", { className: "absolute top-[6.5rem] right-4 lg:right-10 z-10 flex gap-2" }, React.createElement(ShareStayButton, { name: property.name, path: "/properties/" + property.slug }), React.createElement(SaveStayButton, { slug: property.slug, name: property.name })),
       React.createElement("div", { className: "absolute top-24 left-0 right-0 px-6 lg:px-10" },
         React.createElement("nav", { "aria-label": "Breadcrumb", className: "max-w-7xl mx-auto text-xs text-ivory/80 flex flex-wrap items-center gap-x-2" },
           React.createElement("a", { href: "/", className: "inline-flex items-center min-h-[44px] hover:text-ivory" }, "Home"),
@@ -319,7 +325,14 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
           React.createElement("figcaption", { className: "text-sm text-charcoal-soft font-medium" }, matchingTestimonial.guestLabel + " \u2014 a guest in " + matchingTestimonial.location)
         )
       ),
-      React.createElement(PropertyBooking, { slug: property.slug, name: property.name })
+      publicStay
+        ? React.createElement(PropertyBooking, { slug: property.slug, name: property.name })
+        : React.createElement("aside", { id: "book", className: "border border-line rounded-lg p-6 scroll-mt-28" },
+            React.createElement("h2", { className: "text-2xl text-charcoal mb-3" }, "Not offered for new bookings"),
+            React.createElement("p", { className: "text-charcoal-soft mb-4" }, "Already booked? Keep using the details on your confirmation, or contact us for help with your reservation."),
+            React.createElement(Link, { href: "/contact", className: "block min-h-[44px] text-burgundy font-semibold underline" }, "Get help with an existing booking"),
+            React.createElement(Link, { href: "/destinations/jaipur", className: "block min-h-[44px] text-burgundy font-semibold underline" }, "See current Jaipur studios")
+          )
     ),
     )
   );

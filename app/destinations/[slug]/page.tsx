@@ -4,7 +4,7 @@ import type { SceneSlug } from "@/components/immersive/DestinationScene";
 import Link from "next/link";
 import Image from "next/image";
 import { destinations } from "@/config/destinations.config";
-import { properties } from "@/config/properties.config";
+import { publicProperties as properties } from "@/config/properties.config";
 import { testimonials } from "@/config/testimonials.config";
 import PropertyCard from "@/components/PropertyCard";
 import { getHostexPhotos } from "@/lib/hostex-server";
@@ -26,17 +26,11 @@ export function generateStaticParams() {
   return destinations.map(function (d) { return { slug: d.slug }; });
 }
 
-// Keep Jaipur destination marketing aligned with the current studio portfolio.
-function marketedProperties(slug: string) {
-  return properties.filter(function (p) {
-    return p.destinationSlug === slug && (slug !== "jaipur" || (p.propertyType === "Studio" && p.slug !== "studio-925"));
-  });
-}
-
 // Property types shown on the destination page.
 function propertyTypePhrase(slug: string) {
   const types: string[] = [];
-  marketedProperties(slug).forEach(function (p) {
+  properties.forEach(function (p) {
+    if (p.destinationSlug !== slug) return;
     const plural = p.propertyType === "Serviced Apartment" ? "serviced apartments" : p.propertyType.toLowerCase() + "s";
     if (types.indexOf(plural) === -1) types.push(plural);
   });
@@ -68,7 +62,7 @@ export default async function DestinationPage(props: { params: Promise<{ slug: s
   const params = await props.params;
   const destination = destinations.find(function (d) { return d.slug === params.slug; });
   if (!destination) return notFound();
-  const destinationProperties = marketedProperties(destination.slug);
+  const destinationProperties = properties.filter(function (p) { return p.destinationSlug === destination.slug; });
   const photos = await getHostexPhotos(destinationProperties);
   const matchingTestimonial = testimonials.find(function (t) { return t.location.toLowerCase() === destination.name.toLowerCase(); });
   const guideHref = travelGuides[destination.slug];

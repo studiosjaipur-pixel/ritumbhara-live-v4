@@ -8,7 +8,7 @@ import { useHostexQuote } from "@/lib/useHostexQuote";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { destinations } from "@/config/destinations.config";
-import { properties } from "@/config/properties.config";
+import { publicProperties as properties } from "@/config/properties.config";
 import { bookingEngine } from "@/config/booking.config";
 import { buildWhatsAppUrl, makeWhatsAppRef, pageRefFromPath } from "@/lib/whatsapp";
 import { useTrip } from "@/lib/useTrip";

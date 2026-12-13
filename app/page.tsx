@@ -4,7 +4,7 @@ import Image, { getImageProps } from "next/image";
 import { destinations } from "@/config/destinations.config";
 import { isPlacementVerified } from "@/config/locations.config";
 import { bookingEngine } from "@/config/booking.config";
-import { properties } from "@/config/properties.config";
+import { publicProperties as properties } from "@/config/properties.config";
 import FeaturedStays from "@/components/FeaturedStays";
 import IndiaMap from "@/components/IndiaMap";
 import Testimonials from "@/components/Testimonials";

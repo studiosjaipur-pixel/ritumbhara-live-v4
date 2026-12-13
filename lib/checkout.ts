@@ -1,6 +1,6 @@
 // Shared server-side checks for website checkout: the stay, dates and live price always come from
 // our config and Hostex, never from the browser.
-import { properties, Property } from "@/config/properties.config";
+import { properties, isPublicProperty, Property } from "@/config/properties.config";
 import { fetchHostexQuote } from "@/lib/hostex";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -26,6 +26,7 @@ export function nightsBetween(a: string, b: string): number {
 
 export async function quoteForCheckout(slug: string, checkIn: string, checkOut: string, adults: number): Promise<{ ok: true; quote: CheckoutQuote } | { ok: false; reason: string }> {
   const property = properties.find(function (p) { return p.slug === slug; });
+  if (property && !isPublicProperty(property)) return { ok: false, reason: "This stay is not offered for new bookings on our website." };
   if (!property || !property.hostexListingId) return { ok: false, reason: "This stay can't be booked online yet." };
   if (!DATE.test(checkIn) || !DATE.test(checkOut)) return { ok: false, reason: "Please choose your dates again." };
   const nights = nightsBetween(checkIn, checkOut);

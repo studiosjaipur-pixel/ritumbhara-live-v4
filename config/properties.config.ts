@@ -405,3 +405,17 @@ export const properties: Property[] = [
     featured: false,
   },
 ];
+
+// Shivam confirmed the active Jaipur portfolio is exclusively at Ashadeep Rainbow Studios.
+// config/locations.config.ts places these studios there; the three excluded legacy properties
+// each have a separate location. Keep the complete catalogue for past bookings and support.
+const ASHADEEP_JAIPUR_STUDIOS = new Set([
+  "studio-212", "studio-615", "studio-616", "studio-711", "studio-909",
+  "studio-1210", "studio-1211", "studio-1212", "studio-1213",
+]);
+
+export function isPublicProperty(property: Property): boolean {
+  return property.destinationSlug !== "jaipur" || (property.propertyType === "Studio" && ASHADEEP_JAIPUR_STUDIOS.has(property.slug));
+}
+
+export const publicProperties = properties.filter(isPublicProperty);
