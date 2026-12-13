@@ -8,7 +8,7 @@ import { GA_ID, META_PIXEL_ID, ANALYTICS_ON, initGoogleAnalytics, track } from "
 //  - page views, including moves between pages without a full reload
 //  - WhatsApp link clicks → GA4 "whatsapp_click" (intent, not a submitted enquiry) / Meta "Contact"
 //  - third-party booking links → GA4 "booking_engine_click" (no booking confirmation)
-//  - opening native checkout via its Book now link → GA4 "begin_checkout" / Meta "InitiateCheckout"
+//  - clicking Book now → GA4 "book_now_click" (intent only); rendering the valid native checkout form → "begin_checkout" / Meta "InitiateCheckout"
 //  - a property page view       → GA4 "view_item" / Meta "ViewContent"
 // Paid bookings are recorded on the confirmation page (components/PurchaseTracker.tsx).
 // Page URLs keep only allowlisted campaign tags; checkout and WhatsApp link details are excluded.
@@ -27,6 +27,11 @@ export default function Analytics() {
     }
     const m = pathname.match(/^\/properties\/([a-z0-9-]+)$/);
     if (m) track("view_item", "ViewContent", { item_id: m[1], items: [{ item_id: m[1] }] });
+    const checkoutForm = document.querySelector<HTMLFormElement>('form[data-checkout-form="native"]');
+    if (checkoutForm) {
+      const property = /^[a-z0-9-]{1,80}$/.test(checkoutForm.dataset.bookProperty || "") ? checkoutForm.dataset.bookProperty : undefined;
+      track("begin_checkout", "InitiateCheckout", { currency: "INR", item_id: property, items: property ? [{ item_id: property }] : undefined });
+    }
   }, [pathname]);
 
   useEffect(function () {
@@ -45,7 +50,7 @@ export default function Analytics() {
           const waCta = link.dataset.waCta || "";
           track("whatsapp_click", "Contact", { method: "whatsapp", cta: /^[a-z0-9_-]{1,64}$/i.test(waCta) ? waCta : undefined });
         } else if (url.origin === window.location.origin && url.pathname === "/checkout" && cta.startsWith("payu-checkout")) {
-          track("begin_checkout", "InitiateCheckout", { currency: "INR", item_id: property, items: property ? [{ item_id: property }] : undefined });
+          track("book_now_click", null, { currency: "INR", item_id: property, items: property ? [{ item_id: property }] : undefined });
         } else if (url.hostname === "reservations.hotel-spider.com" || cta.startsWith("hostex-checkout")) {
           track("booking_engine_click", null, { provider: cta.startsWith("hostex-checkout") ? "hostex" : "hotel_spider", item_id: property });
         }
