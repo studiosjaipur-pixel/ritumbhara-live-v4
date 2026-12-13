@@ -19,7 +19,7 @@ export const destinations: Destination[] = [
     name: "Jaipur",
     state: "Rajasthan",
     status: "operational",
-    heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u69e76a5fdc6b9/03u69e8535df276f.jpg",
+    heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u69eb3760dfbec/03u69f0554772bec.jpg",
     shortStory: "The Pink City and Ritumbhara’s founding destination. Find furnished stays at Ashadeep Rainbow Studios in the Jagatpura area.",
     propertyCount: 5,
     proximity: "Karolan Ka Barh, Jeerota village \u2014 about 19 km from central Jaipur",
