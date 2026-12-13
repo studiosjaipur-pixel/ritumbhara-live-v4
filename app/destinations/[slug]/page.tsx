@@ -26,11 +26,17 @@ export function generateStaticParams() {
   return destinations.map(function (d) { return { slug: d.slug }; });
 }
 
-// Property types actually listed for a destination in config, e.g. "studios and serviced apartments".
+// Keep Jaipur destination marketing aligned with the current studio portfolio.
+function marketedProperties(slug: string) {
+  return properties.filter(function (p) {
+    return p.destinationSlug === slug && (slug !== "jaipur" || (p.propertyType === "Studio" && p.slug !== "studio-925"));
+  });
+}
+
+// Property types shown on the destination page.
 function propertyTypePhrase(slug: string) {
   const types: string[] = [];
-  properties.forEach(function (p) {
-    if (p.destinationSlug !== slug) return;
+  marketedProperties(slug).forEach(function (p) {
     const plural = p.propertyType === "Serviced Apartment" ? "serviced apartments" : p.propertyType.toLowerCase() + "s";
     if (types.indexOf(plural) === -1) types.push(plural);
   });
@@ -62,7 +68,7 @@ export default async function DestinationPage(props: { params: Promise<{ slug: s
   const params = await props.params;
   const destination = destinations.find(function (d) { return d.slug === params.slug; });
   if (!destination) return notFound();
-  const destinationProperties = properties.filter(function (p) { return p.destinationSlug === destination.slug; });
+  const destinationProperties = marketedProperties(destination.slug);
   const photos = await getHostexPhotos(destinationProperties);
   const matchingTestimonial = testimonials.find(function (t) { return t.location.toLowerCase() === destination.name.toLowerCase(); });
   const guideHref = travelGuides[destination.slug];
