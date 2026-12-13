@@ -216,7 +216,7 @@ export const properties: Property[] = [
     destinationSlug: "alwar",
     propertyType: "Studio",
     heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u6a5dcaa9e1652/03u6a5dcc7b711cb.JPG",
-    amenities: ["Private pool", "Garden"], // shown in the public listing
+    amenities: ["Mountain view", "Wi-Fi"],
     description: "A top-floor studio for two at Wonder Megacity, Alwar, with mountain views and Wi-Fi.",
     // Room ID 03u6a5dcaa9e1652 is not listed on the Hotel-Spider engine (verified Oct 2026), so no room link.
     contact: { phone: "+91 9503002629", email: "studios.jaipur@gmail.com" },
