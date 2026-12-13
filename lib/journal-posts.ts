@@ -191,7 +191,7 @@ export const journalPosts: JournalPost[] = [
     "destinationTag": "Hosting",
     "publishedAt": "2026-12-12",
     "readingMinutes": 4,
-    "heroImage": "/journal/apartment-103-jantar-mantar.webp",
+    "heroImage": "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u69eb3760dfbec/03u69f0554772bec.jpg",
     "body": [
       {
         "type": "paragraph",
@@ -203,7 +203,7 @@ export const journalPosts: JournalPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "Start with the name on the building, the road and the booked property. Put them together on a line the guest can copy to a driver. Studio 925, for example, is at Urban Suites by BluSalzz Jaipur on Mahal Road in Jagatpura. We also have Jaipur studios at Ashadeep Rainbow Studios. A perfectly legible map pin for the wrong building can take a guest all the way to somebody else’s door."
+        "text": "Start with the name on the building, the road and the booked property. Put them together on a line the guest can copy to a driver. For Studio 1212, for example, the line starts with Ashadeep Rainbow Studios, Karolan Ka Barh, Jeerota, Jaipur. A perfectly legible map pin for the wrong building can take a guest all the way to somebody else’s door."
       },
       {
         "type": "paragraph",
@@ -257,8 +257,8 @@ export const journalPosts: JournalPost[] = [
         "label": "Read about the Ritumbhara Standard"
       },
       {
-        "href": "/properties/studio-925",
-        "label": "See the location details for Studio 925"
+        "href": "/properties/studio-1212",
+        "label": "See the location details for Studio 1212"
       }
     ],
     "sourceLinks": [
@@ -307,7 +307,7 @@ export const journalPosts: JournalPost[] = [
       { href: "https://www.tribuneindia.com/news/archive/travel/food-flavours-and-forts-of-alwar-394875/", label: "The Tribune on Alwar’s milk cake" },
     ],
   },
-  // Cover photo from the official Apartment 103 booking gallery.
+  // Cover photo from the official Studio 1212 booking gallery.
   {
     "slug": "jantar-mantar-jaipur-with-kids",
     "title": "Jantar Mantar With Kids: Read the Shadows in Jaipur",
@@ -316,7 +316,7 @@ export const journalPosts: JournalPost[] = [
     "destinationTag": "Jaipur",
     "publishedAt": "2026-12-10",
     "readingMinutes": 3,
-    "heroImage": "/journal/apartment-103-jantar-mantar.webp",
+    "heroImage": "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u69eb3760dfbec/03u69f0554772bec.jpg",
     "body": [
       {
         "type": "paragraph",
@@ -352,7 +352,7 @@ export const journalPosts: JournalPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "The cover photo shows Ritumbhara’s Apartment 103, not the observatory. It’s a two-bedroom Jaipur stay with a kitchen for up to five guests. Check your drive to the walled city before you set off, and choose your dates on the booking page to see availability."
+        "text": "The cover photo shows Ritumbhara’s Studio 1212 at Ashadeep Rainbow Studios, not the observatory. The studio sleeps up to two; if you’re travelling with more people, ask about multiple studios. Check the drive to the walled city before setting off."
       }
     ],
     "relatedDestinationSlugs": [
@@ -360,8 +360,8 @@ export const journalPosts: JournalPost[] = [
     ],
     "relatedLinks": [
       {
-        "href": "/properties/apartment-103#book",
-        "label": "Check dates for Apartment 103 in Jaipur"
+        "href": "/serviced-apartments-jaipur",
+        "label": "See Jaipur studios and ask about multiple rooms"
       }
     ],
     "sourceLinks": [
@@ -473,11 +473,11 @@ export const journalPosts: JournalPost[] = [
           "Ask before photographing an artisan or a demonstration. A small sketch of the block beside its impression also makes a good souvenir, especially if you label which way the motif faces.",
         ] },
       { type: "heading", text: "Where to stay in Jaipur" },
-      { type: "paragraph", text: "If Amber is one outing in a longer Jaipur visit, choose your base around the rest of your plans as well. Ritumbhara’s Studio 925 at Urban Suites on Mahal Road in Jagatpura is a studio for two with Wi-Fi and a balcony. Look up the journey from the studio to the museum for your intended departure time. If the museum and palace share a day on your itinerary, settle which one you most want to linger in before booking the ride back. The studio and Jaipur serviced apartment pages below give you places to start comparing stays." },
+      { type: "paragraph", text: "If Amber is one outing in a longer Jaipur visit, choose your base around the rest of your plans as well. Ritumbhara’s Studio 1212 at Ashadeep Rainbow Studios is a studio for two with a kitchenette and a work desk. Look up the journey from the studio to the museum for your intended departure time. If the museum and palace share a day on your itinerary, settle which one you most want to linger in before booking the ride back. The studio and Jaipur serviced apartment pages below give you places to start comparing stays." },
     ],
     relatedDestinationSlugs: ["jaipur"],
     relatedLinks: [
-      { href: "/properties/studio-925", label: "See Studio 925 in Jagatpura" },
+      { href: "/properties/studio-1212", label: "See Studio 1212 at Ashadeep Rainbow Studios" },
       { href: "/serviced-apartments-jaipur", label: "Compare serviced apartments in Jaipur" },
     ],
     sourceLinks: [
@@ -535,13 +535,13 @@ export const journalPosts: JournalPost[] = [
     readingMinutes: 4,
     heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u69eb3760dfbec/03u69f0554772bec.jpg",
     body: [
-      { type: "paragraph", text: "For a work trip to the Jaipur Exhibition & Convention Centre (JECC) in Sitapura, choose your stay around the first appointment you have to keep and the work you will bring back at night. An exhibitor who needs to unpack samples has different needs from a visitor who wants a desk for an evening call. Two Jaipur studios worth comparing are Ritumbhara’s Studio 1212 in Jeerota and Studio 925 on Mahal Road in Jagatpura. Start with your working day, then look at the rooms." },
+      { type: "paragraph", text: "For a work trip to the Jaipur Exhibition & Convention Centre (JECC) in Sitapura, choose your stay around the first appointment you have to keep and the work you will bring back at night. An exhibitor who needs to unpack samples has different needs from a visitor who wants a desk for an evening call. Ritumbhara’s Studio 1212 at Ashadeep Rainbow Studios in Jeerota gives you a desk and a kitchenette. Start with your working day, then see whether the room fits." },
       { type: "heading", text: "Put the right entrance on your map" },
       { type: "paragraph", text: "Ask the organiser for the entrance you should use and the time you need to be there. A visitor collecting a badge and a colleague taking cartons to a stand may have different instructions. Send the pin to whoever is arranging your ride. Save the studio address separately. When a driver calls in the morning, it helps to have both ends of the journey in front of you." },
       { type: "paragraph", text: "Work backwards from the appointment. If you have promised to meet a buyer at your stand, allow time to get from the entrance to the stand and put your things away. Look up the journey from each shortlisted property for the time you expect to leave. For a team arriving in different cars, agree where to meet inside the venue so that one delayed car need not hold up the others." },
       { type: "heading", text: "Picture the desk at the end of the day" },
       { type: "paragraph", text: "Suppose you come back with a laptop, a stack of visiting cards and a sample folder. On a room photograph, find the surface where you could lay them out together. Look for a chair you would be comfortable using while you type up the conversations you want to remember. Studio 1212 lists a work desk, a seating area and a kitchenette. It also lists a refrigerator, handy if your next morning begins before you feel like going out for breakfast." },
-      { type: "paragraph", text: "Studio 925 is a studio for two with Wi-Fi and a balcony at Urban Suites. Look at the photographs with your travelling companion before choosing a room. Capacity answers how many people can stay. If you both have a private call at the same time, a separate room for each person may be worth more to you than sharing a larger bed. If the presentation depends on a reliable connection, ask about the connection at the desk and keep a local copy of your slides." },
+      { type: "paragraph", text: "Studio 1212 sleeps up to two. Look at the photographs with your travelling companion before choosing a room. Capacity answers how many people can stay. If you both have a private call at the same time, a separate room for each person may be worth more to you than sharing a larger bed. If the presentation depends on a reliable connection, ask about the connection at the desk and keep a local copy of your slides." },
       { type: "heading", text: "Settle the awkward ends of the booking" },
       { type: "paragraph", text: "A trade fair can leave a gap at either end of a stay. You might arrive before the room is ready or finish packing up your stand after checkout. Send the host your actual arrival and departure plans. A precise question about a suitcase on Monday afternoon is easier to answer than a general enquiry about flexibility." },
       { type: "list", items: [
@@ -551,12 +551,11 @@ export const journalPosts: JournalPost[] = [
           "If you plan to leave directly from the show, agree who will collect any stored luggage and by when. Put that collection on the same itinerary as the journey home.",
         ] },
       { type: "heading", text: "Where to stay for your Jaipur work trip" },
-      { type: "paragraph", text: "Start with Studio 1212 if you want to lay out paperwork at a desk and prepare a simple breakfast. Look at Studio 925 if a base on Mahal Road fits the rest of your appointments. The property pages below show each room. Before settling on either one, compare the routes for the morning you have the least room for delay. That is the journey your choice of stay needs to suit." },
+      { type: "paragraph", text: "Start with Studio 1212 if you want to lay out paperwork at a desk and prepare a simple breakfast. It’s at Ashadeep Rainbow Studios in the Jagatpura area. Before choosing your stay, compare routes for the morning you have the least room for delay. That is the journey your choice of stay needs to suit." },
     ],
     relatedDestinationSlugs: ["jaipur"],
     relatedLinks: [
       { href: "/properties/studio-1212", label: "See Studio 1212 in Jeerota" },
-      { href: "/properties/studio-925", label: "See Studio 925 on Mahal Road" },
       { href: "/serviced-apartments-jaipur", label: "Compare Jaipur serviced apartments" },
     ],
   },
@@ -752,11 +751,11 @@ export const journalPosts: JournalPost[] = [
       { type: "paragraph", text: "Keep a little space on the page beneath each session title. Use it for a book title, the spelling of a translator's name or a question you want to follow up at home. If someone mentions a work in another language, note which edition they recommend. It is a surprisingly hard detail to reconstruct later from a photograph of the stage." },
       { type: "paragraph", text: "For a one-day visit, leave the hour after your favourite session open. You can use it to look for a book or sit over lunch with someone who heard the same exchange. If you are staying a second day, use the evening to compare notes and mark up tomorrow's programme. There is still time to change your mind about what to hear next." },
       { type: "heading", text: "Where to stay for the festival" },
-      { type: "paragraph", text: "For one or two people sharing, Ritumbhara's Studio 925 is at Urban Suites on Mahal Road in Jagatpura. Check the route from the studio to Hotel Clarks Amer against the start time of your first session. If you plan to attend on your arrival or departure day, ask the host about luggage arrangements before booking transport. The studio page below has the property details. You can also compare Ritumbhara's other Jaipur serviced apartments." },
+      { type: "paragraph", text: "For one or two people sharing, Ritumbhara’s Studio 1212 is at Ashadeep Rainbow Studios in the Jagatpura area. Check the route from the studio to Hotel Clarks Amer against the start time of your first session. If you plan to attend on your arrival or departure day, ask the host about luggage arrangements before booking transport. The studio page below has the property details. You can also compare Ritumbhara's other Jaipur serviced apartments." },
     ],
     relatedDestinationSlugs: ["jaipur"],
     relatedLinks: [
-      { href: "/properties/studio-925", label: "See Studio 925 in Jagatpura" },
+      { href: "/properties/studio-1212", label: "See Studio 1212 at Ashadeep Rainbow Studios" },
       { href: "/serviced-apartments-jaipur", label: "Compare serviced apartments in Jaipur" },
     ],
   },
