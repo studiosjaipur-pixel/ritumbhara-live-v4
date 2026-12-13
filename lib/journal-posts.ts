@@ -19,6 +19,101 @@ export interface JournalPost {
 }
 
 export const journalPosts: JournalPost[] = [
+  {
+    "slug": "sariska-family-villa-weekend",
+    "title": "A Sariska Villa Weekend When Only Some Want a Safari",
+    "metaDescription": "Plan a family villa stay near Sariska with separate morning plans, shared meals and a bedroom checklist for guests travelling together.",
+    "excerpt": "Who keeps the car when half the family goes on safari? A guide to bedrooms, breakfast and unhurried mornings at a shared villa near Sariska.",
+    "destinationTag": "Sariska",
+    "publishedAt": "2026-12-13",
+    "readingMinutes": 4,
+    "heroImage": "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u6a2269dc57865/03u6a226bf5c08ad.jpg",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "If half the family wants a safari and the other half wants to sleep in, book the stay around the people who will spend the most time there. Near Sariska, a whole villa gives the early risers a place to come back to and everyone else a morning of their own. Before you reserve, settle three things together: who sleeps where, who keeps the car and when you all want to sit down to eat."
+      },
+      {
+        "type": "heading",
+        "text": "Start with the bedrooms"
+      },
+      {
+        "type": "paragraph",
+        "text": "Take Villa 65 in Dhanwala as an example. It is an entire three-bedroom villa for up to six guests, with a private pool and garden. Tell your group both numbers. Six friends may fit the stated capacity and still want a different sleeping arrangement. Two couples and two relatives travelling on their own may need four separate rooms. It is easier to discover that while everyone is still choosing dates."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ask each household one quiet question about the night. Does a child need to go to bed before supper? Would someone prefer a room close to a bathroom? If stairs are a concern, ask the host about the route from the car to the bedroom and bathroom you intend to use. A photograph of the front of a villa tells you little about that particular walk."
+      },
+      {
+        "type": "heading",
+        "text": "Give each half of the group a morning"
+      },
+      {
+        "type": "paragraph",
+        "text": "Decide who actually wants the early start. The people going out can put their bags and shoes together the night before, agree where to meet their driver and take the directions with them. If the group is sharing one car, say who will have it until lunch. Someone who pictured a short drive for breakfast may be disappointed to watch the keys leave before they wake."
+      },
+      {
+        "type": "paragraph",
+        "text": "For those staying behind, plan one thing they would look forward to even if nobody went on safari. It could be tea with a grandparent in the garden, a book each person has brought for someone else, or a swim with the children. If children want to use the pool, agree which adult will stay with them. Give that person time for their own breakfast before handing over."
+      },
+      {
+        "type": "heading",
+        "text": "Agree on meals before you buy groceries"
+      },
+      {
+        "type": "paragraph",
+        "text": "Lunch is a good time to bring the two mornings back together. Pick something that can wait if the outing runs late. Before anyone volunteers to cook, find out what meal arrangements the host offers for your dates and what you would need to bring. Here are the questions worth sending in one message."
+      },
+      {
+        "type": "list",
+        "items": [
+          "If some of us leave early, what can we arrange for breakfast, and when do you need our order?",
+          "If we bring food for lunch, what can we use to store, prepare and serve it? Mention any dishes you have in mind so the host can give a specific answer.",
+          "One of us has a dietary requirement. Who should we discuss ingredients with before confirming a meal?"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Give one person the host’s reply and the shopping list. If the early risers are taking the car, buy any agreed supplies before they leave. That small decision lets the people at the villa have breakfast when they please."
+      },
+      {
+        "type": "heading",
+        "text": "Leave one outing open"
+      },
+      {
+        "type": "paragraph",
+        "text": "For a shared afternoon away from the villa, consider Siliserh Lake in Alwar district. Rajasthan Tourism describes a wooded lakeside setting with cenotaphs on the embankment. Ask about current access before setting out. A short visit to look at the water may suit everyone better than a second full excursion. Let the person who needs the most rest choose whether to go that afternoon or save it for the journey home."
+      },
+      {
+        "type": "heading",
+        "text": "Where to stay near Sariska"
+      },
+      {
+        "type": "paragraph",
+        "text": "The Villa 65 page below has photos and availability for the whole villa at MS Valley in Dhanwala. Send it to everyone who will share the booking and ask them to look at the rooms together. Use the Sariska stays page for the wider area. Once the beds and meals are settled, there is very little the whole family needs to agree on before breakfast."
+      }
+    ],
+    "relatedDestinationSlugs": [
+      "sariska"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/properties/villa-65-sariska",
+        "label": "See Villa 65 and check your dates"
+      },
+      {
+        "href": "/stays-in-sariska",
+        "label": "Explore stays near Sariska"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://www.tourism.rajasthan.gov.in/alwar.html",
+        "label": "Rajasthan Tourism on Siliserh Lake and Alwar"
+      }
+    ]
+  },
   // The cover is from the official Studio 1211 booking gallery.
   {
     "slug": "gaitore-ki-chhatriyan-jaipur-amber",
@@ -28,7 +123,7 @@ export const journalPosts: JournalPost[] = [
     "destinationTag": "Jaipur",
     "publishedAt": "2026-12-12",
     "readingMinutes": 3,
-    "heroImage": "https://bs-image.myhostex.com/listing_images/4f6ab406-8f20-54c7-c5c4-86b11c873d97.jpeg/w1440",
+    "heroImage": "/journal/studio-1211-gaitore.webp",
     "body": [
       {
         "type": "paragraph",
