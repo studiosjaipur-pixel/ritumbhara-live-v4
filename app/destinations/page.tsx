@@ -29,7 +29,6 @@ const linkClass = "text-sm font-semibold text-burgundy underline decoration-burg
 // config/booking.config.ts, so they stay in step with the destination and property pages.
 const jaipurLoc = destinationLocations.jaipur;
 const sariskaLoc = propertyLocations["villa-65-sariska"];
-const alwar = destinations.find(function (d) { return d.slug === "alwar"; });
 
 const faqs: Faq[] = [
   {
