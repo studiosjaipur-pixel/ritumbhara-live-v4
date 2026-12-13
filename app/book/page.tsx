@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import { socialMetadata } from "@/lib/seo";
-import { properties } from "@/config/properties.config";
+import { publicProperties as properties } from "@/config/properties.config";
 import { getHostexPhotos } from "@/lib/hostex-server";
 import BookResults from "@/components/BookResults";
 

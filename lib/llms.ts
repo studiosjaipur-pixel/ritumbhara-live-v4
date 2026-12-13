@@ -1,7 +1,7 @@
 // Builds llms.txt and llms-full.txt from the site's own config, so AI assistants always read what the
 // site actually says: same properties, destinations, guides and FAQs, nothing added by hand here.
 import { destinations } from "@/config/destinations.config";
-import { properties } from "@/config/properties.config";
+import { publicProperties as properties } from "@/config/properties.config";
 import { bookingEngine } from "@/config/booking.config";
 import { isPropertyPlacementVerified } from "@/config/locations.config";
 import { journalPosts } from "@/lib/journal-posts";

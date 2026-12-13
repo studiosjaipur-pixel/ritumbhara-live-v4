@@ -6,7 +6,7 @@ import { destinationLocations, propertyLocations } from "@/config/locations.conf
 import { bookingEngine } from "@/config/booking.config";
 import { socialMetadata } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema, itemListSchema, pageSchema } from "@/lib/schema";
-import { properties } from "@/config/properties.config";
+import { publicProperties as properties } from "@/config/properties.config";
 import type { Faq } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import FaqSection from "@/components/FaqSection";

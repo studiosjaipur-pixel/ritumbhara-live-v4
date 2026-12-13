@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useId, useState } from "react";
-import { properties, Property } from "@/config/properties.config";
+import { publicProperties as properties, Property } from "@/config/properties.config";
 import { destinations } from "@/config/destinations.config";
 import { useTrip } from "@/lib/useTrip";
 import { HostexQuote, fetchHostexQuote, hostexCheckoutUrl } from "@/lib/hostex";

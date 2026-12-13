@@ -1,5 +1,5 @@
 import { destinations } from "@/config/destinations.config";
-import { properties } from "@/config/properties.config";
+import { publicProperties as properties } from "@/config/properties.config";
 import { journalPosts } from "@/lib/journal-posts";
 
 export default function sitemap() {
