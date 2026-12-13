@@ -21,17 +21,18 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     return p.slug === params.slug;
   });
   if (!post) return {};
+  const canonicalUrl = "https://www.ritumbhara.com/journal/" + post.slug;
   return {
     title: post.title,
     description: post.metaDescription,
-    alternates: { canonical: "/journal/" + post.slug },
+    alternates: { canonical: canonicalUrl },
     openGraph: {
       siteName: "Ritumbhara",
       locale: "en_IN",
       type: "article",
       title: post.title,
       description: post.metaDescription,
-      url: "/journal/" + post.slug,
+      url: canonicalUrl,
       images: post.heroImage ? [{ url: post.heroImage }] : undefined,
     },
     twitter: {
@@ -93,13 +94,18 @@ export default async function JournalPostPage(props: { params: Promise<{ slug: s
   const primaryDestinationSlug = post.relatedDestinationSlugs[0];
   const primaryDestination = destinations.find(function (d) { return d.slug === primaryDestinationSlug && d.status === "operational"; });
 
+  const updatedAtBySlug: Record<string, string> = {
+    "where-to-stay-near-sariska": "2026-12-11",
+    "alwar-weekend-guide": "2026-12-11",
+  };
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
     description: post.metaDescription,
     datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
+    dateModified: updatedAtBySlug[post.slug] || post.publishedAt,
     author: { "@type": "Organization", name: "Ritumbhara" },
     publisher: { "@type": "Organization", name: "Ritumbhara" },
     mainEntityOfPage: "https://www.ritumbhara.com/journal/" + post.slug,
