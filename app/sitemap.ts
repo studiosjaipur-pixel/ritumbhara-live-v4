@@ -20,7 +20,7 @@ export default function sitemap() {
     { url: base + "/destinations", lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: base + "/journal", lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: base + "/journal/short-term-rental-demand-jagatpura", lastModified: new Date("2026-12-04"), changeFrequency: "monthly", priority: 0.6 },
-    { url: base + "/serviced-apartments-jaipur", lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: base + "/serviced-apartments-jaipur", lastModified: new Date("2026-12-12"), changeFrequency: "monthly", priority: 0.8 },
     { url: base + "/studios-in-alwar", lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: base + "/stays-in-sariska", lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     ...destinations.map(function (d) {
@@ -30,7 +30,8 @@ export default function sitemap() {
       return { url: base + "/properties/" + p.slug, lastModified: now, changeFrequency: "weekly", priority: 0.85 };
     }),
     ...journalPosts.map(function (p) {
-      return { url: base + "/journal/" + p.slug, lastModified: p.publishedAt, changeFrequency: "monthly", priority: 0.6 };
+      const updatedAt = p.slug === "where-to-stay-near-sariska" || p.slug === "alwar-weekend-guide" ? "2026-12-11" : p.publishedAt;
+      return { url: base + "/journal/" + p.slug, lastModified: updatedAt, changeFrequency: "monthly", priority: 0.6 };
     }),
   ];
 }
