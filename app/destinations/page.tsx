@@ -29,12 +29,11 @@ const linkClass = "text-sm font-semibold text-burgundy underline decoration-burg
 // config/booking.config.ts, so they stay in step with the destination and property pages.
 const jaipurLoc = destinationLocations.jaipur;
 const sariskaLoc = propertyLocations["villa-65-sariska"];
-const alwar = destinations.find(function (d) { return d.slug === "alwar"; });
 
 const faqs: Faq[] = [
   {
     question: "Which destination should I choose?",
-    answer: "Choose Jaipur for the Pink City and its palaces, Alwar for forts and lakes, and Sariska for a stay near the tiger reserve. Our journal guide to choosing a base compares the three in more detail.",
+    answer: "Choose Jaipur for the Pink City; Alwar city for Bala Qila, City Palace and Siliserh Lake; and Sariska for a safari-led trip near your permit's reporting gate. If your safari permit specifies Sariska Main Gate or Tehla, match your stay to that exact entrance before booking. Our travel guides explain the trade-offs.",
   },
   {
     question: "How far are the Jaipur studios from the airport and railway stations?",
@@ -53,7 +52,7 @@ const terms: { label: string; value: string }[] = [
   { label: "Payment", value: bookingEngine.payment },
 ];
 
-function destinationBlock(key: string, name: string, href: string, paragraphs: string[], guideHref: string, guideLabel: string) {
+function destinationBlock(key: string, name: string, href: string, paragraphs: React.ReactNode[], guideHref: string, guideLabel: string) {
     return React.createElement("article", { key: key },
         React.createElement("h3", { className: "text-[1.5rem] leading-tight text-charcoal mb-2" },
             React.createElement(Link, { href: href, className: "hover-fine:text-burgundy transition-colors" }, name)),
@@ -105,8 +104,8 @@ export default async function DestinationsPage() {
                                                                                      "From the Karolan Ka Barh studios, Chokhi Dhani is about 6 minutes by car, and Hawa Mahal and City Palace are about 20 minutes each. Jaipur International Airport is around 15 km away.",
                                                                                  ], "/serviced-apartments-jaipur", "Jaipur travel guide"),
                                                                                  destinationBlock("alwar", "Alwar", "/destinations/alwar", [
-                                                                                     "A historic district of forts and forest. Bala Qila & City Palace define Alwar's skyline, and Siliserh Lake is a quiet spot just outside the city.",
-                                                                                     "Ritumbhara lists studios and a serviced apartment under Alwar. The studios sleep up to 2 guests and Apartment 813 up to 6. Getting there: " + (alwar ? alwar.transportation : "Alwar Junction railway station."),
+                                                                                     React.createElement(React.Fragment, null, "For a weekend centred on Alwar's Bala Qila, City Palace and Siliserh Lake, base yourself in Alwar city. Rajasthan Tourism lists these city sights and places Siliserh Lake about 15 km southwest of Alwar. ", React.createElement("a", { href: "https://www.tourism.rajasthan.gov.in/alwar.html", target: "_blank", rel: "noopener noreferrer", className: linkClass }, "See Rajasthan Tourism's Alwar guide"), "."),
+                                                                                     React.createElement(React.Fragment, null, "Choose Sariska as your base when the safari is the main reason for the trip. Match your stay to the exact reporting gate on your permit: Sariska Main Gate and Tehla are separate entrances. Ritumbhara's Alwar stays include studios for two and Apartment 813 for up to six; Villa 65 near Sariska is a three-bedroom villa for up to six. ", React.createElement(Link, { href: "/journal/where-to-stay-near-sariska", className: linkClass }, "Compare the Sariska gate and stay options"), ". For official reserve information, see ", React.createElement("a", { href: "https://www.tourism.rajasthan.gov.in/content/rajasthan-tourism/en/tourist-destinations/sariska-tiger-reserve.html", target: "_blank", rel: "noopener noreferrer", className: linkClass }, "Rajasthan Tourism's Sariska guide"), "."),
                                                                                  ], "/studios-in-alwar", "Alwar travel guide"),
                                                                                  destinationBlock("sariska", "Sariska", "/destinations/sariska", [
                                                                                      "Villa 65 Sariska is in Alwar district, near Sariska Tiger Reserve, " + sariskaLoc.summary.charAt(0).toLowerCase() + sariskaLoc.summary.slice(1) + ".",
