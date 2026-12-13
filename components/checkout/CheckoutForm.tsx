@@ -121,7 +121,7 @@ export default function CheckoutForm(props: Props) {
   const input = "w-full rounded-lg border border-charcoal/20 bg-white px-4 py-3 text-base text-charcoal focus:outline-none focus:ring-2 focus:ring-burgundy/40";
   const fileBtn = "block w-full text-sm text-charcoal-soft file:mr-3 file:rounded-full file:border-0 file:bg-sand file:px-4 file:py-2 file:text-sm file:font-semibold file:text-charcoal";
   return (
-    <form onSubmit={onSubmit} className="space-y-4" noValidate>
+    <form onSubmit={onSubmit} className="space-y-4" noValidate data-checkout-form="native" data-book-property={props.stay}>
       <div>
         <label htmlFor="co-name" className="block text-sm font-medium text-charcoal mb-1">Full name</label>
         <input id="co-name" className={input} autoComplete="name" required value={name} onChange={function (e) { setName(e.target.value); }} />
