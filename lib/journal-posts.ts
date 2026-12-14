@@ -22,7 +22,7 @@ export const journalPosts: JournalPost[] = [
   {
     "slug": "jaipur-international-film-festival-2027-delegate-guide",
     "title": "Jaipur International Film Festival 2027 Delegate Guide",
-    "metaDescription": "Plan your January trip to the Jaipur International Film Festival with opening and closing venues, delegate access and tips for choosing screenings.",
+    "metaDescription": "Plan your Jaipur film festival trip with January 2027 venues, delegate access, a cinema outing for travel companions and where to stay.",
     "excerpt": "Opening night, screenings and the closing ceremony take you to different doors in Jaipur. Here is how to plan your festival days.",
     "destinationTag": "Jaipur",
     "publishedAt": "2026-12-14",
@@ -79,11 +79,19 @@ export const journalPosts: JournalPost[] = [
       },
       {
         "type": "heading",
+        "text": "A cinema outing for travel companions"
+      },
+      {
+        "type": "paragraph",
+        "text": "If your travel companion has a free afternoon, suggest a film at Raj Mandir in C-Scheme. The cinema is on Bhagwan Das Road at Panch Batti. Check the film language, subtitles and end time before choosing a show. If you plan to meet for dinner afterward, share the cinema pin and the name of your own festival venue so you can pick a meeting spot that suits both journeys."
+      },
+      {
+        "type": "heading",
         "text": "Where to stay in Jaipur"
       },
       {
         "type": "paragraph",
-        "text": "For one or two people sharing a base, Ritumbhara’s Studio 1211 in Jagatpura has a dedicated workspace and a Juliet balcony. The desk may be useful if you need to send screening notes or revise a pitch between festival days. Compare the studio address with your first confirmed venue and check the return journey from your last one. The property page and the Jaipur serviced apartments guide below can help you choose your dates."
+        "text": "For one or two people sharing a base, Ritumbhara’s Studio 1211 in Jagatpura has a dedicated workspace and a Juliet balcony. The desk may be useful if you need to send screening notes or revise a pitch between festival days. Compare the studio address with your first confirmed venue and check the return journey from your last one. Use the Studio 1211 booking page below to check your dates."
       }
     ],
     "relatedDestinationSlugs": [
@@ -91,12 +99,8 @@ export const journalPosts: JournalPost[] = [
     ],
     "relatedLinks": [
       {
-        "href": "/properties/studio-1211",
-        "label": "See Studio 1211 in Jagatpura"
-      },
-      {
-        "href": "/serviced-apartments-jaipur",
-        "label": "Compare serviced apartments in Jaipur"
+        "href": "/properties/studio-1211#book",
+        "label": "Check dates for Studio 1211"
       }
     ],
     "sourceLinks": [
@@ -111,6 +115,10 @@ export const journalPosts: JournalPost[] = [
       {
         "href": "https://www.jiffindia.org/documents/JIFF27_2ndList7Nov.pdf",
         "label": "Second list of nominated films and screenplays"
+      },
+      {
+        "href": "https://rajmandircinema.com/",
+        "label": "Raj Mandir Cinema’s official site"
       }
     ]
   },
