@@ -20,6 +20,101 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    "slug": "jaipur-international-film-festival-2027-delegate-guide",
+    "title": "Jaipur International Film Festival 2027 Delegate Guide",
+    "metaDescription": "Plan your January trip to the Jaipur International Film Festival with opening and closing venues, delegate access and tips for choosing screenings.",
+    "excerpt": "Opening night, screenings and the closing ceremony take you to different doors in Jaipur. Here is how to plan your festival days.",
+    "destinationTag": "Jaipur",
+    "publishedAt": "2026-12-14",
+    "readingMinutes": 4,
+    "heroImage": "/journal/studio-1211-gaitore.webp",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "The 19th Jaipur International Film Festival runs from Friday, 8 January to Tuesday, 12 January 2027. If you are coming as a filmmaker or industry delegate, save three venue names before you book your stay. The opening night, the main festival programme and the closing ceremony have different addresses. Start with the day you most want to attend, then work out where you need to be that morning and where you will finish."
+      },
+      {
+        "type": "heading",
+        "text": "Pin the right door for each day"
+      },
+      {
+        "type": "paragraph",
+        "text": "On Friday, 8 January, the organiser lists the opening ceremony at Maharana Pratap Auditorium on K. M. Munshi Marg, opposite Dainik Bhaskar. The announced start is 4:30 pm. If you are arriving in Jaipur that afternoon, allow time to leave your luggage and collect anything the organiser asks you to bring. Give your driver the auditorium name as well as the map pin."
+      },
+      {
+        "type": "paragraph",
+        "text": "From Saturday, 9 January through Tuesday, 12 January, the main festival venue is the Constitution Club of Rajasthan, near the Rajasthan Legislative Assembly. The closing ceremony on Tuesday has its own address: the main auditorium at Rajasthan International Centre on JLN Road. It is listed for 4:30 pm. If you have a Tuesday afternoon meeting at the club, agree on an end time that leaves room for the change of venue."
+      },
+      {
+        "type": "heading",
+        "text": "Find out what your registration covers"
+      },
+      {
+        "type": "paragraph",
+        "text": "JIFF describes its 2027 edition as dedicated to film industry professionals and nominated filmmakers. Before arranging travel around a particular screening or ceremony, check the delegate information with the organiser. If a colleague or family member is travelling with you, ask about their admission separately. It is much easier to plan an evening together once you know who can come through the door."
+      },
+      {
+        "type": "paragraph",
+        "text": "Keep the confirmation where you can retrieve it without searching a crowded inbox. If several members of a film crew are travelling together, send each person their own details. Agree on a place to meet afterwards in case one of you stays behind for a conversation. A meeting point outside a named auditorium is easier to find than a message that says only “see you at the festival”."
+      },
+      {
+        "type": "heading",
+        "text": "Choose a film, then check its screening slot"
+      },
+      {
+        "type": "paragraph",
+        "text": "Start with the nomination lists if you enjoy discovering a film through its language or running time. For instance, the second list includes Anwesh’s Hindi feature Kathaakar Ki Diary and Manikandan CR’s Tamil feature Moi Virundhu. The entries give you two names to look for when the screening schedule is in hand. A nomination alone gives you neither a seat nor a showtime."
+      },
+      {
+        "type": "list",
+        "items": [
+          "For a screening, copy the title, date, room and start time from the latest schedule. Check the subtitle information if you will need it.",
+          "For a meeting, put the other person’s name and a precise meeting spot beside the session in your calendar. Leave time to walk out after the credits.",
+          "For a film you especially want to discuss, write down one question while the scene is fresh. A question about a particular cut or sound can start a better conversation than a request to explain the whole film."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "If you are attending with a collaborator, you can each pick a different session and meet over a meal to compare notes. The programme highlights include the Jaipur Film Market and a co-production meet alongside the film festival. Check the entry arrangements for the activity you choose before promising to meet someone inside."
+      },
+      {
+        "type": "heading",
+        "text": "Where to stay in Jaipur"
+      },
+      {
+        "type": "paragraph",
+        "text": "For one or two people sharing a base, Ritumbhara’s Studio 1211 in Jagatpura has a dedicated workspace and a Juliet balcony. The desk may be useful if you need to send screening notes or revise a pitch between festival days. Compare the studio address with your first confirmed venue and check the return journey from your last one. The property page and the Jaipur serviced apartments guide below can help you choose your dates."
+      }
+    ],
+    "relatedDestinationSlugs": [
+      "jaipur"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/properties/studio-1211",
+        "label": "See Studio 1211 in Jagatpura"
+      },
+      {
+        "href": "/serviced-apartments-jaipur",
+        "label": "Compare serviced apartments in Jaipur"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://www.jiffindia.org/",
+        "label": "JIFF dates, venues and delegate registration"
+      },
+      {
+        "href": "https://www.jiffindia.org/JIFF2027.php",
+        "label": "Official 2027 programme highlights"
+      },
+      {
+        "href": "https://www.jiffindia.org/documents/JIFF27_2ndList7Nov.pdf",
+        "label": "Second list of nominated films and screenplays"
+      }
+    ]
+  },
+  {
     // Cover photo from the official Villa 65 booking gallery.
     "slug": "sariska-family-villa-weekend",
     "title": "A Sariska Villa Weekend When Only Some Want a Safari",
