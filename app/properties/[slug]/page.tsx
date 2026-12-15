@@ -23,6 +23,36 @@ const travelGuides: Record<string, string> = {
   sariska: "/stays-in-sariska",
 };
 
+type StayAnswer = { question: string; answer: string; guide?: { href: string; label: string } };
+
+const stayAnswers: Record<string, StayAnswer> = {
+  "villa-65-sariska": {
+    question: "Is Villa 65 a private pool villa for six near Sariska?",
+    answer: "Yes. Villa 65 is an entire three-bedroom villa in Dhanwala, Alwar district, with its own pool and garden. It sleeps up to six guests. If you are planning a safari, confirm the entry gate on your permit separately from your stay.",
+    guide: { href: "/journal/where-to-stay-near-sariska", label: "Compare Sariska safari gates before your stay" },
+  },
+  "apartment-813": {
+    question: "Where can a family of six stay together in Alwar?",
+    answer: "Apartment 813 is a three-bedroom serviced penthouse at Wonder Megacity in Alwar that sleeps up to six guests. It has a terrace and a kitchenette.",
+  },
+  "studio-502-alwar": {
+    question: "Does Studio 502 work for two guests?",
+    answer: "Studio 502 sleeps up to two guests and has a private balcony. Confirm any specific amenities you need before booking.",
+  },
+  "studio-807-alwar": {
+    question: "Which studio for two has mountain views in Alwar?",
+    answer: "Studio 807 at Wonder Megacity is a top-floor studio for two with mountain views and Wi-Fi.",
+  },
+  "studio-808-alwar": {
+    question: "Does Studio 808 have a kitchenette?",
+    answer: "Yes. Studio 808 is a top-floor corner studio for two, with a kitchenette and mountain views.",
+  },
+  "studio-603-alwar": {
+    question: "Does Studio 603 have a balcony?",
+    answer: "Yes. Studio 603 is a studio for two with a Juliet balcony and Wi-Fi.",
+  },
+};
+
 export function generateStaticParams() {
   return properties.map(function (p) { return { slug: p.slug }; });
 }
@@ -68,6 +98,7 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
   const property = properties.find(function (p) { return p.slug === params.slug; });
   if (!property) return notFound();
   const publicStay = isPublicProperty(property);
+  const stayAnswer = publicStay ? stayAnswers[property.slug] : undefined;
   const destination = destinations.find(function (d) { return d.slug === property.destinationSlug; });
   // Hotel-Spider does not confirm where the "Alwar"-named rooms are, so their pages make no city claim:
   // no destination name, area, distances, destination links or destination-matched testimonial.
@@ -225,6 +256,18 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
     React.createElement("div", { className: "grid lg:grid-cols-[1fr_380px] gap-10 lg:gap-16 items-start" },
       React.createElement("div", { className: "min-w-0" },
         React.createElement("p", { className: "text-lg lg:text-xl text-charcoal leading-relaxed mb-10 max-w-2xl" }, property.description),
+        stayAnswer && React.createElement("section", {
+          id: "stay-at-a-glance",
+          "aria-labelledby": "stay-at-a-glance-title",
+          className: "mb-8 max-w-2xl scroll-mt-24 rounded-lg border border-line px-5 py-4",
+        },
+          React.createElement("h2", { id: "stay-at-a-glance-title", className: "mb-2 text-lg font-semibold text-charcoal" }, stayAnswer.question),
+          React.createElement("p", { className: "leading-relaxed text-charcoal-soft" }, stayAnswer.answer),
+          React.createElement("div", { className: "mt-2 flex flex-wrap gap-x-5" },
+            React.createElement(Link, { href: "#book", className: "inline-flex min-h-[44px] items-center text-sm font-semibold text-burgundy underline underline-offset-4" }, "Check dates and price"),
+            stayAnswer.guide && React.createElement(Link, { href: stayAnswer.guide.href, className: "inline-flex min-h-[44px] items-center text-sm font-semibold text-burgundy underline underline-offset-4" }, stayAnswer.guide.label)
+          )
+        ),
         // Photos with a full-screen viewer (tap any photo, arrows, swipe, keyboard). The hero is photo 1.
         gallery.length > 0 && React.createElement(PropertyGallery, { name: property.name, photos: [{ src: heroSrc, alt: heroAlt }].concat(gallery) }),
         React.createElement("section", { className: "mb-10" },
