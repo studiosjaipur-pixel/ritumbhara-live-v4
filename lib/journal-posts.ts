@@ -20,6 +20,7 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    // Cover photo from Studio 807’s official Ritumbhara booking gallery.
     "slug": "siliserh-lake-birdwatching-alwar",
     "title": "Birdwatching at Siliserh Lake Near Alwar",
     "metaDescription": "Plan a morning of birdwatching at Siliserh Lake near Alwar. Learn where to look, how to share a sighting and what to record in a first field note.",
@@ -27,7 +28,7 @@ export const journalPosts: JournalPost[] = [
     "destinationTag": "Alwar",
     "publishedAt": "2026-12-15",
     "readingMinutes": 4,
-    "heroImage": "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u6a5dcaa9e1652/03u6a5dcc7b711cb.JPG",
+    "heroImage": "/journal/studio-807-siliserh-guide.webp",
     "body": [
       {
         "type": "paragraph",
@@ -83,7 +84,7 @@ export const journalPosts: JournalPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "For two people making a morning trip from Alwar, Studio 807 is a top-floor studio at Wonder Megacity with mountain views. Apartment 813, also at Wonder Megacity, has three bedrooms for a family or group of up to six. Use the property pages below to compare the layouts. Before leaving for Siliserh, check which lakeside viewpoints are open that day and agree on a pickup point with your driver."
+        "text": "For two people making a morning trip from Alwar, Studio 807 is a top-floor studio at Wonder Megacity with mountain views. The cover shows the studio. Before leaving for Siliserh, check which lakeside viewpoints are open that day. If you’re taking a taxi from Alwar, arrange the return pickup before you set out and give the driver the name of the viewpoint you plan to use."
       }
     ],
     "relatedDestinationSlugs": [
@@ -91,12 +92,8 @@ export const journalPosts: JournalPost[] = [
     ],
     "relatedLinks": [
       {
-        "href": "/properties/studio-807-alwar",
-        "label": "See Studio 807 in Alwar"
-      },
-      {
-        "href": "/properties/apartment-813",
-        "label": "See Apartment 813 for a family stay"
+        "href": "/properties/studio-807-alwar#book",
+        "label": "Check dates for Studio 807 in Alwar"
       }
     ],
     "sourceLinks": [
@@ -105,8 +102,8 @@ export const journalPosts: JournalPost[] = [
         "label": "Convention on Wetlands on Siliserh and its birdlife"
       },
       {
-        "href": "https://environment.rajasthan.gov.in/content/dam/raj/udh/organizations/ruidp/SafeguardPolicies/IEE%20Alwar%20Water%20Supply.pdf",
-        "label": "Rajasthan’s Alwar water supply study on the lake and embankment"
+        "href": "https://www.incredibleindia.gov.in/en/rajasthan/alwar/siliserh-lake",
+        "label": "Incredible India on Siliserh Lake and its history"
       }
     ]
   },
