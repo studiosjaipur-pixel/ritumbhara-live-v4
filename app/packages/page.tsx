@@ -207,9 +207,24 @@ export default function PackagesPage() {
           <h2 className="text-[1.6rem] text-charcoal mb-3">
             For companies and wedding planners
           </h2>
+          <div id="jaipur-wedding-studio-block" className="mb-5 max-w-2xl scroll-mt-24 text-[15px] leading-relaxed text-charcoal-soft">
+            <h3 className="mb-2 font-semibold text-charcoal">Can I book studios for wedding guests in Jaipur?</h3>
+            <p>
+              Yes. Ritumbhara takes group enquiries for serviced studios at Ashadeep
+              Rainbow Studios in Jagatpura, Jaipur. The number of studios and the
+              group rate depend on your dates. Share your check-in and check-out
+              dates, the number of studios you need each night, and the wedding
+              venue when you ask for a quote.
+            </p>
+            <p className="mt-2">
+              <Link href="/properties/studio-1212" className="text-burgundy underline underline-offset-4">
+                See Studio 1212 photos and amenities
+              </Link>
+              . Studio 1212 is an example of a studio for two with a kitchenette.
+            </p>
+          </div>
           <p className="text-[15px] text-charcoal-soft max-w-2xl leading-relaxed mb-5">
-            Long stays for visiting teams in Alwar, and blocks of 5 to 10 studios for
-            wedding guests in Jaipur. Monthly GST invoicing available.
+            Long stays for visiting teams are available in Alwar. Monthly GST invoicing is available.
           </p>
           <a
             href={WA + encodeURIComponent("Hi, I'd like corporate / group rates for Ritumbhara stays.")}
