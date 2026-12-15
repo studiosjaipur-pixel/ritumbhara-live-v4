@@ -241,7 +241,7 @@ export default function PackagesPage() {
           <ul className="space-y-1.5">
             <li>Prices include the stay and the listed inclusions. Taxes as applicable.</li>
             <li>Full payment confirms the booking. Package dates are not discounted.</li>
-            <li>Extra guest at Villa 65: ₹3,000 per night, up to 2 extra guests.</li>
+            <li>Villa 65 has a strict maximum occupancy of 6 guests in total. Additional guests are not permitted.</li>
             <li>Quiet hours after 1 am. No outside DJ setups.</li>
             <li>
               Free cancellation up to 1 day before check-in, as in our{" "}
