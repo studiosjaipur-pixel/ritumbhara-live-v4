@@ -20,6 +20,97 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    "slug": "siliserh-lake-birdwatching-alwar",
+    "title": "Birdwatching at Siliserh Lake Near Alwar",
+    "metaDescription": "Plan a morning of birdwatching at Siliserh Lake near Alwar. Learn where to look, how to share a sighting and what to record in a first field note.",
+    "excerpt": "Follow one bird from the bank of Siliserh Lake. A simple sketch and a few notes can reveal more than a long list of names.",
+    "destinationTag": "Alwar",
+    "publishedAt": "2026-12-15",
+    "readingMinutes": 4,
+    "heroImage": "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u6a5dcaa9e1652/03u6a5dcc7b711cb.JPG",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "For a first morning of birdwatching near Alwar, give Siliserh Lake an hour with no other stop pencilled in. Choose a permitted viewpoint where you can see both open water and a stretch of shore. Spend the first few minutes looking with your own eyes. A bird crossing a wide sheet of water is surprisingly easy to lose while you are trying to find it through binoculars."
+      },
+      {
+        "type": "heading",
+        "text": "Read the shape of the lake"
+      },
+      {
+        "type": "paragraph",
+        "text": "Siliserh is a reservoir southwest of Alwar. In 1845 an embankment was built across a tributary of the Ruparel, holding water in the valley. Try tracing the waterline with your eye from the embankment towards the hills. Where the shore bends out of sight, pick a fixed landmark. If a companion spots movement, “just left of the bend” gives you both somewhere to look."
+      },
+      {
+        "type": "paragraph",
+        "text": "There is another reason to look beyond the water itself. Siliserh lies within the buffer zone of Sariska Tiger Reserve. In December 2025 the Convention on Wetlands announced its addition to the Ramsar List of internationally important wetlands. Its account mentions both the river tern and the black stork. The bird records cover the wetland and the land that drains into it. On a single visit you see only a small piece of that landscape."
+      },
+      {
+        "type": "heading",
+        "text": "Watch one bird long enough to describe it"
+      },
+      {
+        "type": "paragraph",
+        "text": "Begin with whatever is easy to keep in view. Is it sitting high on the water, standing at the margin or flying low across the surface? Follow one individual until it changes direction or disappears. Try saying aloud what it did. “It circled twice and dropped to the water” will help you remember the encounter long after you have forgotten which page you opened in a field guide."
+      },
+      {
+        "type": "paragraph",
+        "text": "If you are sharing binoculars, find the bird with your eyes and keep looking at it as you raise the glasses. Before passing them on, describe the landmark and the direction the bird is travelling. Let a child give the directions for the next sighting. Finding the same small shape together is usually more satisfying than having an adult announce a name no one else has had time to see."
+      },
+      {
+        "type": "heading",
+        "text": "Make a small field note"
+      },
+      {
+        "type": "paragraph",
+        "text": "A pencil and a folded sheet of paper are enough. Draw the line of the bank across the page and mark the bird’s position with a dot. Add a few words while you can still see it. If you later compare notes with someone who knows the lake, these details give them something to work with."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Place and time. Record where you stood and whether you were looking into bright reflections or had a clear view of the bird.",
+          "Shape and movement. Sketch the neck and bill in profile if you can. Note whether the bird swam, dived, waded or flew past without landing.",
+          "What you could see clearly. A bird seen against the light may look dark all over. Leave its colour or name blank if you could only make out its outline."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Stay at the viewing point while you work. Binoculars let you inspect a distant bird without following it along the bank. If it moves out of sight, look back at the patch of water you started with. After watching one moving shape closely, you may pick out a second bird that had been sitting still the whole time."
+      },
+      {
+        "type": "heading",
+        "text": "Where to stay in Alwar"
+      },
+      {
+        "type": "paragraph",
+        "text": "For two people making a morning trip from Alwar, Studio 807 is a top-floor studio at Wonder Megacity with mountain views. Apartment 813, also at Wonder Megacity, has three bedrooms for a family or group of up to six. Use the property pages below to compare the layouts. Before leaving for Siliserh, check which lakeside viewpoints are open that day and agree on a pickup point with your driver."
+      }
+    ],
+    "relatedDestinationSlugs": [
+      "alwar"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/properties/studio-807-alwar",
+        "label": "See Studio 807 in Alwar"
+      },
+      {
+        "href": "/properties/apartment-813",
+        "label": "See Apartment 813 for a family stay"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://www.ramsar.org/news/india-names-two-more-wetlands-international-importance-0",
+        "label": "Convention on Wetlands on Siliserh and its birdlife"
+      },
+      {
+        "href": "https://environment.rajasthan.gov.in/content/dam/raj/udh/organizations/ruidp/SafeguardPolicies/IEE%20Alwar%20Water%20Supply.pdf",
+        "label": "Rajasthan’s Alwar water supply study on the lake and embankment"
+      }
+    ]
+  },
+  {
     "slug": "jaipur-international-film-festival-2027-delegate-guide",
     "title": "Jaipur International Film Festival 2027 Delegate Guide",
     "metaDescription": "Plan your Jaipur film festival trip with January 2027 venues, delegate access, a cinema outing for travel companions and where to stay.",
