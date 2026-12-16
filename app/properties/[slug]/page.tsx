@@ -216,7 +216,7 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
   });
   if (publicStay) faqItems.push({
     q: "Can I book directly instead of through an OTA?",
-    a: "Yes \u2014 booking directly with Ritumbhara gets you the same or better rates than Airbnb or other platforms, with no platform fees and direct WhatsApp support.",
+    a: "Yes. Booking directly lets you contact Ritumbhara for date-specific pricing and booking support. Compare the final price and cancellation terms for your dates before confirming.",
   });
 
   return React.createElement(React.Fragment, null,
