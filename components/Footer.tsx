@@ -32,7 +32,7 @@ export default function Footer() {
           React.createElement(Link, { href: "/terms-of-stay", className: linkClass }, "Terms of Stay"),
           React.createElement(Link, { href: "/privacy-policy", className: linkClass }, "Privacy Policy"),
           React.createElement("a", { href: "/partner-onboarding.html", className: linkClass }, "Partner With Us"),
-          React.createElement("a", { href: "https://stay-audit-shivam.civilcapybara8.chatgpt.site/", target: "_blank", rel: "noopener noreferrer", className: linkClass }, "Free Stay Audit")
+          React.createElement(Link, { href: "/stay-audit", className: linkClass }, "Free Stay Audit")
         )
       ),
       React.createElement("div", null,

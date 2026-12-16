@@ -140,6 +140,7 @@ const searchItems: SearchItem[] = [
   { href: "/destinations#all-stays", title: "Browse all stays", hint: "Filter by place and group size", group: "Pages", keywords: "find stay filter" },
   { href: "/experiences", title: "Experiences", hint: "Things to do", group: "Pages" },
   { href: "/about", title: "Our Story", hint: "About Ritumbhara", group: "Pages", keywords: "about" },
+  { href: "/stay-audit", title: "Free Stay Audit", hint: "For hotel and rental owners", group: "Pages", keywords: "occupancy pricing revenue short term rental audit" },
   { href: "/contact", title: "Contact", hint: "Reach the team", group: "Pages", keywords: "phone email whatsapp enquiry" },
   { href: "/journal", title: "Journal", hint: "Travel guides", group: "Pages" },
   { href: "/ai", title: "Ritumbhara AI", hint: "For property operators", group: "Pages" },
