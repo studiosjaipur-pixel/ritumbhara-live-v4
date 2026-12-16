@@ -20,6 +20,93 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    "slug": "jecrc-campus-visit-jaipur-where-to-stay",
+    "title": "Where to Stay for a JECRC Campus Visit in Jaipur",
+    "metaDescription": "Check which JECRC campus you need, compare two Jagatpura studios and plan room sharing, paperwork and luggage for a campus visit in Jaipur.",
+    "excerpt": "Two Jaipur campus addresses mention Sitapura. Match yours to the appointment letter, then choose a studio that works for the people sharing it.",
+    "destinationTag": "Jaipur",
+    "publishedAt": "2026-12-16",
+    "readingMinutes": 4,
+    "heroImage": "/journal/studio-212-jaipur-albert-hall.webp",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "For a JECRC campus visit in Jaipur, choose your stay in two steps. First, match the address on your appointment letter to the campus you need. Then decide how you and your travelling companion want to share the room. A Jagatpura studio can work well for two people who are happy sharing a bed and want a desk for paperwork. If you need separate beds, settle that question before you start comparing amenities."
+      },
+      {
+        "type": "heading",
+        "text": "Save the campus address from your letter"
+      },
+      {
+        "type": "paragraph",
+        "text": "Two Jaipur addresses turn up when you search for JECRC. JECRC University lists its campus in Ramchandrapura Industrial Area, Vidhani, in Sitapura Extension. Jaipur Engineering College and Research Centre lists Shri Ram ki Nangal, via Sitapura RIICO on Tonk Road. Both addresses mention Sitapura. If your letter names a particular department, ask that office which entrance to use and save its reply beside the appointment time."
+      },
+      {
+        "type": "paragraph",
+        "text": "Open the route with your proposed accommodation as the starting point. Check the trip in the direction you will actually travel on the morning of the visit. If a parent plans to return to the studio while a student stays on campus, save the studio address on both phones. Agree where to meet afterwards in case the appointment runs over or one of you loses reception inside a building."
+      },
+      {
+        "type": "heading",
+        "text": "Picture the evening before the appointment"
+      },
+      {
+        "type": "paragraph",
+        "text": "At Ritumbhara’s Studio 212 in Ashadeep Rainbow, the layout includes a queen bed, a dedicated workspace and a kitchenette. For a student travelling with a parent, the bed is the first detail worth discussing. For a solo visitor arriving the night before an interview, the desk might matter more. You can lay out a folder, charge your phone and check the next morning’s instructions without unpacking your bag across the bed."
+      },
+      {
+        "type": "paragraph",
+        "text": "Studio 1211 in Jagatpura also has a queen bed, a workspace and a kitchenette. Its listing includes room-darkening blinds and a washing machine. Those details may earn their keep if a single appointment turns into several campus days. If two people need to make calls at the same time, look closely at the studio photos. Decide whether sharing one room will work for both conversations."
+      },
+      {
+        "type": "heading",
+        "text": "Plan for the parent who has an afternoon free"
+      },
+      {
+        "type": "paragraph",
+        "text": "A campus day can finish at different times for the two people on the booking. One person might have a conversation with a department after lunch while the other has already seen everything they came for. Before leaving the room together, agree who will have the key or access instructions and who will carry the documents. Avoid packing the student’s folder into the bag that goes back to the studio."
+      },
+      {
+        "type": "list",
+        "items": [
+          "If you are driving, check the arrival instructions for your booked studio. Ask the campus separately where visitors should leave a vehicle.",
+          "If you expect an early start, decide what you can make in the kitchenette and buy what you need the evening before. Leave the appointment letter beside your bag.",
+          "If your return train or flight is on the day of the visit, compare checkout with the time you expect to finish. Ask the host about luggage arrangements for that date before planning a second campus stop."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Where to stay in Jagatpura"
+      },
+      {
+        "type": "paragraph",
+        "text": "Start with the Studio 212 page if you want to see the workspace and check the layout at Ashadeep Rainbow. Open the Studio 1211 page alongside it if laundry and room-darkening blinds matter for a longer visit. Both studios accommodate up to two guests. Compare the photos with the person who will share the room, enter your dates, and save the address of the property you actually book. Keep it beside the campus entrance in your phone so you have both journeys ready."
+      }
+    ],
+    "relatedDestinationSlugs": [
+      "jaipur"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/properties/studio-212",
+        "label": "See Studio 212 at Ashadeep Rainbow"
+      },
+      {
+        "href": "/properties/studio-1211",
+        "label": "Compare Studio 1211 in Jagatpura"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://jecrcuniversity.edu.in/contact-us/",
+        "label": "JECRC University campus address"
+      },
+      {
+        "href": "https://jecrcfoundation.com/contact-us/",
+        "label": "Jaipur Engineering College and Research Centre address"
+      }
+    ]
+  },
+  {
     // Cover photo from Studio 807’s official Ritumbhara booking gallery.
     "slug": "siliserh-lake-birdwatching-alwar",
     "title": "Birdwatching at Siliserh Lake Near Alwar",
