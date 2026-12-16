@@ -22,7 +22,7 @@ const faqs = [
   { q: "What's the nearest airport?", a: "Jaipur International Airport is about 2.5–3 hours away, and Delhi IGI Airport is about 3.5–4 hours. Cab pickup can be arranged on request." },
   { q: "How do I find the exact building on arrival?", a: "Once you reach Wonder Megacity / 200 ft Road, call or message us and we'll guide you to the exact tower for a seamless check-in — we recommend staying in touch during the final 5 minutes of arrival." },
   { q: "Is Alwar a good base for visiting Sariska?", a: "Yes — Sariska Tiger Reserve is about 36 km from Alwar city, making it an easy half-day trip." },
-  { q: "Can I book directly instead of through an OTA?", a: "Yes — booking directly with Ritumbhara gets you the same or better rates than Airbnb or other platforms, with no platform fees and direct WhatsApp support." },
+  { q: "Can I book directly instead of through an OTA?", a: "Yes. Booking directly lets you contact Ritumbhara for date-specific pricing and booking support. Compare the final price and cancellation terms for your dates before confirming." },
   ];
 
 // FAQPage structured data generated from the same FAQs shown on this page.
@@ -102,7 +102,7 @@ export default function AlwarStudiosPage() {
                             React.createElement(
                                         "ul",
                               { className: "space-y-3 text-charcoal-soft" },
-                                        React.createElement("li", null, "• Same or better rates than Airbnb and other OTAs — no platform markup"),
+                                        React.createElement("li", null, "• Contact Ritumbhara directly for date-specific pricing and booking support"),
                                         React.createElement("li", null, "• Direct WhatsApp support before, during, and after your stay"),
                                         React.createElement("li", null, "• Airbnb Superhost track record, verified guest reviews")
                                       )
