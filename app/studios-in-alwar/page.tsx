@@ -4,9 +4,11 @@ import Link from "next/link";
 import FaqAccordion from "@/components/FaqAccordion";
 import CheckAvailabilityWidget from "@/components/CheckAvailabilityWidget";
 import { socialMetadata } from "@/lib/seo";
+import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 
-const pageTitle = "Studios & Serviced Apartments in Alwar | Ritumbhara";
-const pageDescription = "Compare studios for two and a three-bedroom serviced apartment for up to six at Wonder Megacity, Alwar. Explore Ritumbhara stays for family visits and longer trips.";
+const pageTitle = "Family Serviced Apartments & Studios in Alwar | Ritumbhara";
+const pageDescription = "Studios for two and a three-bedroom serviced apartment for up to six at Wonder Megacity, Alwar — for family visits, groups and longer trips. Check your dates.";
 
 export const metadata: Metadata = {
     title: { absolute: pageTitle },
@@ -25,20 +27,13 @@ const faqs = [
   { q: "Can I book directly instead of through an OTA?", a: "Yes. Booking directly lets you contact Ritumbhara for date-specific pricing and booking support. Compare the final price and cancellation terms for your dates before confirming." },
   ];
 
-// FAQPage structured data generated from the same FAQs shown on this page.
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map(function (f) {
-    return { "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } };
-  }),
-};
 
 export default function AlwarStudiosPage() {
     return React.createElement(
           "main",
       { className: "max-w-7xl mx-auto px-6 lg:px-10 pt-28 lg:pt-32 pb-24" },
-    React.createElement("script", { type: "application/ld+json", dangerouslySetInnerHTML: { __html: JSON.stringify(faqSchema) } }),
+    React.createElement(JsonLd, { data: breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Alwar", path: "/destinations/alwar" }, { name: "Family serviced apartments and studios in Alwar", path: "/studios-in-alwar" }]) }),
+    React.createElement(JsonLd, { data: faqSchema(faqs.map(function (f) { return { question: f.q, answer: f.a }; })) }),
           React.createElement(
                   "section",
             { className: "pt-6 pb-10 md:pb-12 border-b border-line" },
@@ -59,7 +54,10 @@ export default function AlwarStudiosPage() {
             React.createElement("h3", { className: "text-lg font-semibold mt-6 mb-2" }, "Three-bedroom apartment for families"),
             React.createElement("p", { className: "text-charcoal-soft leading-relaxed mb-3" }, "Apartment 813 accommodates up to six guests and offers separate bedrooms for families and small groups."),
             React.createElement(Link, { href: "/properties/apartment-813", className: "inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4" }, "Explore Apartment 813"),
-            React.createElement("p", { className: "mt-4" }, React.createElement(Link, { href: "/journal/alwar-family-stays-studio-or-apartment", className: "text-burgundy underline underline-offset-4" }, "Read our guide to choosing a studio or apartment in Alwar"))
+            React.createElement("p", { className: "mt-4" }, React.createElement(Link, { href: "/journal/alwar-family-stays-studio-or-apartment", className: "text-burgundy underline underline-offset-4" }, "Read our guide to choosing a studio or apartment in Alwar")),
+            React.createElement("p", { className: "mt-3" }, React.createElement(Link, { href: "/journal/alwar-weekend-guide", className: "text-burgundy underline underline-offset-4" }, "Plan a weekend in Alwar")),
+            React.createElement("p", { className: "mt-3" }, React.createElement(Link, { href: "/stays-in-sariska", className: "text-burgundy underline underline-offset-4" }, "Prefer a private pool villa near Sariska?")),
+            React.createElement("p", { className: "mt-3" }, React.createElement(Link, { href: "/book", className: "text-burgundy underline underline-offset-4" }, "Check dates across all Ritumbhara stays"))
           ),
           React.createElement(
                   "section",

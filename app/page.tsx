@@ -77,6 +77,8 @@ return React.createElement("main", null,
                                    <Link href="/serviced-apartments-jaipur" className="inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4">Serviced apartments in Jaipur</Link>
                                    <Link href="/studios-in-alwar" className="inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4">Studios and apartments in Alwar</Link>
                                    <Link href="/stays-in-sariska" className="inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4">Private pool villa near Sariska</Link>
+                                   <Link href="/stay-near-jecc-jaipur" className="inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4">Stay near JECC Jaipur for exhibitions</Link>
+                                   <Link href="/book" className="inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4">Check dates and book direct</Link>
                                  </nav>
                                </Reveal>
                                <Reveal delay={120}><IndiaMap /></Reveal>

@@ -3,16 +3,18 @@ import React from "react";
 import Link from "next/link";
 import FaqAccordion from "@/components/FaqAccordion";
 import { socialMetadata } from "@/lib/seo";
+import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 
-const pageTitle = "Serviced Apartments in Jaipur | Ritumbhara";
-const pageDescription = "Explore Ritumbhara’s serviced studios at Ashadeep Rainbow Studios in Jaipur for work trips, couple stays and longer visits. View Studio 1212 and check your dates.";
-const canonicalUrl = "https://www.ritumbhara.com/serviced-apartments-jaipur";
+const pageTitle = "Serviced Apartments in Jagatpura, Jaipur Near JECC | Ritumbhara";
+const pageDescription = "Serviced studios in Jagatpura, Jaipur, about 7 minutes from JECC and 15 km from the airport. Studio 1212 sleeps two with a work desk and kitchenette — check your dates.";
+const canonicalPath = "/serviced-apartments-jaipur";
 
 export const metadata: Metadata = {
     title: { absolute: pageTitle },
     description: pageDescription,
-    alternates: { canonical: canonicalUrl },
-    ...socialMetadata(canonicalUrl, pageTitle, pageDescription),
+    alternates: { canonical: canonicalPath },
+    ...socialMetadata(canonicalPath, pageTitle, pageDescription),
 };
 
 const faqs = [
@@ -25,25 +27,18 @@ const faqs = [
   { q: "Can I book directly instead of through an OTA?", a: "Yes. Check rates and availability for your dates on the property page, or contact Ritumbhara if you need more than one studio." },
   ];
 
-// FAQPage structured data generated from the same FAQs shown on this page.
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map(function (f) {
-    return { "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } };
-  }),
-};
 
 export default function JaipurServicedApartmentsPage() {
     return React.createElement(
           "main",
       { className: "max-w-7xl mx-auto px-6 lg:px-10 pt-28 lg:pt-32 pb-24" },
-    React.createElement("script", { type: "application/ld+json", dangerouslySetInnerHTML: { __html: JSON.stringify(faqSchema) } }),
+    React.createElement(JsonLd, { data: breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Jaipur", path: "/destinations/jaipur" }, { name: "Serviced apartments in Jagatpura, Jaipur", path: canonicalPath }]) }),
+    React.createElement(JsonLd, { data: faqSchema(faqs.map(function (f) { return { question: f.q, answer: f.a }; })) }),
           React.createElement(
                   "section",
             { className: "pt-6 pb-10 md:pb-12 border-b border-line" },
                   React.createElement("p", { className: "flex items-center gap-3 text-sm font-medium text-sage mb-3" }, React.createElement("span", { "aria-hidden": true, className: "h-px w-8 bg-burgundy" }), "Jaipur"),
-                  React.createElement("h1", { className: "text-[2.6rem] md:text-[3.25rem] lg:text-[3.75rem] text-charcoal leading-[1.04] mb-6" }, "Serviced Apartments in Jaipur"),
+                  React.createElement("h1", { className: "text-[2.6rem] md:text-[3.25rem] lg:text-[3.75rem] text-charcoal leading-[1.04] mb-6" }, "Serviced Apartments in Jagatpura, Jaipur"),
                   React.createElement("p", { className: "text-lg text-charcoal-soft max-w-2xl mb-8" }, "Ritumbhara’s Jaipur stays are at Ashadeep Rainbow Studios in the Jagatpura area. Studio 1212 is a furnished option for up to two guests near Bombay Hospital, with a queen bed, work desk and kitchenette."),
                   React.createElement(
                             "div",
@@ -62,7 +57,10 @@ export default function JaipurServicedApartmentsPage() {
             React.createElement("p", { className: "text-charcoal-soft leading-relaxed mb-5" }, "For a weekend or a longer visit, Studio 1212 gives two guests a place to prep a light meal and a separate desk for work. Review the listing photos and amenities before booking."),
             React.createElement(Link, { href: "/properties/studio-1212", className: "inline-flex items-center min-h-[48px] px-6 bg-burgundy text-ivory font-semibold rounded-sm" }, "See Studio 1212 and photos"),
             React.createElement("p", { className: "mt-4" }, React.createElement(Link, { href: "/destinations/jaipur", className: "text-burgundy underline underline-offset-4" }, "Explore the Jaipur destination guide")),
-            React.createElement("p", { className: "mt-3" }, React.createElement(Link, { href: "/journal/best-time-to-visit-jaipur", className: "text-burgundy underline underline-offset-4" }, "Plan your visit: best time to visit Jaipur"))
+            React.createElement("p", { className: "mt-3" }, React.createElement(Link, { href: "/journal/best-time-to-visit-jaipur", className: "text-burgundy underline underline-offset-4" }, "Plan your visit: best time to visit Jaipur")),
+            React.createElement("p", { className: "mt-3" }, React.createElement(Link, { href: "/stay-near-jecc-jaipur", className: "text-burgundy underline underline-offset-4" }, "Staying near JECC for an exhibition or work trip?")),
+            React.createElement("p", { className: "mt-3" }, React.createElement(Link, { href: "/journal/jaipur-stays-jecc-work-trip", className: "text-burgundy underline underline-offset-4" }, "Read our guide to a Jaipur work trip to JECC")),
+            React.createElement("p", { className: "mt-3" }, React.createElement(Link, { href: "/book", className: "text-burgundy underline underline-offset-4" }, "Check dates across all Ritumbhara stays"))
           ),
           React.createElement(
                   "section",

@@ -51,6 +51,13 @@ export default function JournalIndexPage() {
           How I tested short-term rental demand in Jagatpura, Jaipur
         </Link>
       </aside>
+      <nav aria-label="Find a stay" className="mb-10 flex flex-wrap gap-x-6 gap-y-2">
+        <Link href="/serviced-apartments-jaipur" className="inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4">Serviced apartments in Jagatpura, Jaipur</Link>
+        <Link href="/stay-near-jecc-jaipur" className="inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4">Stay near JECC Jaipur</Link>
+        <Link href="/studios-in-alwar" className="inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4">Family apartments and studios in Alwar</Link>
+        <Link href="/stays-in-sariska" className="inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4">Private pool villa near Sariska</Link>
+        <Link href="/book" className="inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4">Check dates and book direct</Link>
+      </nav>
       <JournalExplorer posts={posts} filters={filters} />
     </main>
   );
