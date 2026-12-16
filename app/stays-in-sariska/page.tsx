@@ -42,7 +42,7 @@ const faqs = [
   },
   {
         q: "Can I book directly instead of through an OTA?",
-        a: "Yes — booking directly with Ritumbhara gets you the same or better rates than Airbnb or other platforms, with no platform fees and direct WhatsApp support.",
+        a: "Yes. Booking directly lets you contact Ritumbhara for date-specific pricing and booking support. Compare the final price and cancellation terms for your dates before confirming.",
   },
   ];
 
@@ -124,7 +124,7 @@ export default function SariskaStaysPage() {
                             React.createElement(
                                         "ul",
                               { className: "space-y-3 text-charcoal-soft" },
-                                        React.createElement("li", null, "• Same or better rates than Airbnb and other OTAs — no platform markup"),
+                                        React.createElement("li", null, "• Contact Ritumbhara directly for date-specific pricing and booking support"),
                                         React.createElement("li", null, "• Direct WhatsApp support before, during, and after your stay"),
                                         React.createElement("li", null, "• Airbnb Superhost track record, verified guest reviews")
                                       )
