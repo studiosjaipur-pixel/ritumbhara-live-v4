@@ -8,22 +8,23 @@ export default function sitemap() {
   // changed every time, which makes them trust lastmod less. Bump this when site content genuinely changes.
   const now = new Date("2026-11-16");
   return [
-    { url: base, lastModified: now, changeFrequency: "weekly", priority: 1 },
+    { url: base, lastModified: new Date("2026-12-16"), changeFrequency: "weekly", priority: 1 },
     { url: base + "/stay-audit", lastModified: new Date("2026-12-16"), changeFrequency: "monthly", priority: 0.7 },
     { url: base + "/about", lastModified: now, changeFrequency: "monthly", priority: 0.7 },
-    { url: base + "/ai", lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: base + "/ai", lastModified: now, changeFrequency: "monthly", priority: 0.4 },
     { url: base + "/contact", lastModified: now, changeFrequency: "yearly", priority: 0.5 },
     { url: base + "/book", lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: base + "/privacy-policy", lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: base + "/terms-of-stay", lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: base + "/experiences", lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: base + "/packages", lastModified: now, changeFrequency: "weekly", priority: 0.8 },
-    { url: base + "/destinations", lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: base + "/journal", lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    { url: base + "/destinations", lastModified: new Date("2026-12-16"), changeFrequency: "weekly", priority: 0.9 },
+    { url: base + "/journal", lastModified: new Date("2026-12-16"), changeFrequency: "weekly", priority: 0.7 },
     { url: base + "/journal/short-term-rental-demand-jagatpura", lastModified: new Date("2026-12-04"), changeFrequency: "monthly", priority: 0.6 },
-    { url: base + "/serviced-apartments-jaipur", lastModified: new Date("2026-12-12"), changeFrequency: "monthly", priority: 0.8 },
-    { url: base + "/studios-in-alwar", lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: base + "/stays-in-sariska", lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: base + "/serviced-apartments-jaipur", lastModified: new Date("2026-12-16"), changeFrequency: "monthly", priority: 0.8 },
+    { url: base + "/stay-near-jecc-jaipur", lastModified: new Date("2026-12-16"), changeFrequency: "monthly", priority: 0.8 },
+    { url: base + "/studios-in-alwar", lastModified: new Date("2026-12-16"), changeFrequency: "monthly", priority: 0.8 },
+    { url: base + "/stays-in-sariska", lastModified: new Date("2026-12-16"), changeFrequency: "monthly", priority: 0.8 },
     ...destinations.map(function (d) {
       return { url: base + "/destinations/" + d.slug, lastModified: now, changeFrequency: "weekly", priority: 0.8 };
     }),

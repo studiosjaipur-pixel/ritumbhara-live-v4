@@ -21,7 +21,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     return p.slug === params.slug;
   });
   if (!post) return {};
-  const canonicalUrl = "https://www.ritumbhara.com/journal/" + post.slug;
+  const canonicalUrl = "/journal/" + post.slug;
   return {
     title: post.title,
     description: post.metaDescription,

@@ -4,9 +4,11 @@ import Link from "next/link";
 import FaqAccordion from "@/components/FaqAccordion";
 import CheckAvailabilityWidget from "@/components/CheckAvailabilityWidget";
 import { socialMetadata } from "@/lib/seo";
+import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import JsonLd from "@/components/JsonLd";
 
 const pageTitle = "Private Pool Villa Near Sariska | Ritumbhara";
-const pageDescription = "Book Villa 65 near Sariska Tiger Reserve, Alwar: three bedrooms, a private pool and garden for up to six guests. Plan a weekend from Delhi NCR or Jaipur.";
+const pageDescription = "Villa 65 in Dhanwala, 12 km from Alwar city: three bedrooms, a private pool and garden for up to six guests near Sariska Tiger Reserve. Check your dates.";
 
 export const metadata: Metadata = {
     title: { absolute: pageTitle },
@@ -46,20 +48,13 @@ const faqs = [
   },
   ];
 
-// FAQPage structured data generated from the same FAQs shown on this page.
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map(function (f) {
-    return { "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } };
-  }),
-};
 
 export default function SariskaStaysPage() {
     return React.createElement(
           "main",
       { className: "max-w-7xl mx-auto px-6 lg:px-10 pt-28 lg:pt-32 pb-24" },
-    React.createElement("script", { type: "application/ld+json", dangerouslySetInnerHTML: { __html: JSON.stringify(faqSchema) } }),
+    React.createElement(JsonLd, { data: breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Sariska", path: "/destinations/sariska" }, { name: "Private pool villa near Sariska", path: "/stays-in-sariska" }]) }),
+    React.createElement(JsonLd, { data: faqSchema(faqs.map(function (f) { return { question: f.q, answer: f.a }; })) }),
           React.createElement(
                   "section",
             { className: "pt-6 pb-10 md:pb-12 border-b border-line" },
@@ -80,7 +75,9 @@ export default function SariskaStaysPage() {
             React.createElement("p", { className: "text-charcoal-soft leading-relaxed mb-5" }, "For two nights from Delhi NCR or Jaipur, arrive on day one, keep day two for the safari and leave the last morning free. Villa 65 suits a group of up to six that wants all three bedrooms and the private pool to itself. If your priority is the shortest drive to Tehla for an early slot, compare a stay closer to that gate before deciding."),
             React.createElement("p", { className: "text-charcoal-soft leading-relaxed mb-5" }, "Book the safari separately and check the gate on the ", React.createElement("a", { href: "https://forest.rajasthan.gov.in/content/raj/forest/hi/forest-department/fmdss-.html", className: "text-burgundy underline underline-offset-4" }, "Rajasthan Forest Department’s wildlife booking guide"), "."),
             React.createElement(Link, { href: "/properties/villa-65-sariska", className: "inline-flex items-center min-h-[48px] px-6 bg-burgundy text-ivory font-semibold rounded-sm" }, "Explore Villa 65 and check rates"),
-            React.createElement("p", { className: "mt-4" }, React.createElement(Link, { href: "/journal/where-to-stay-near-sariska", className: "text-burgundy underline underline-offset-4" }, "Read our guide to staying near Sariska"))
+            React.createElement("p", { className: "mt-4" }, React.createElement(Link, { href: "/journal/where-to-stay-near-sariska", className: "text-burgundy underline underline-offset-4" }, "Read our guide to staying near Sariska")),
+            React.createElement("p", { className: "mt-3" }, React.createElement(Link, { href: "/studios-in-alwar", className: "text-burgundy underline underline-offset-4" }, "Compare studios and a family apartment in Alwar city")),
+            React.createElement("p", { className: "mt-3" }, React.createElement(Link, { href: "/book", className: "text-burgundy underline underline-offset-4" }, "Check dates across all Ritumbhara stays"))
           ),
           React.createElement(
                   "section",

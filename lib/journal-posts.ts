@@ -835,6 +835,7 @@ export const journalPosts: JournalPost[] = [
     relatedLinks: [
       { href: "/properties/studio-1212", label: "See Studio 1212 in Jeerota" },
       { href: "/serviced-apartments-jaipur", label: "Compare Jaipur serviced apartments" },
+      { href: "/stay-near-jecc-jaipur", label: "Stay near JECC Jaipur" },
     ],
   },
   {
