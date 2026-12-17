@@ -20,6 +20,91 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    "slug": "holiday-rental-photos-room-by-room",
+    "title": "How to Photograph a Holiday Rental Room by Room",
+    "metaDescription": "Help guests understand a holiday rental before booking. Choose room views, label bedrooms and write captions that explain what each photo leaves out.",
+    "excerpt": "A family passing a phone around needs to know which bedroom is which. Give them photos and captions that make the layout easy to follow.",
+    "destinationTag": "Hosting",
+    "publishedAt": "2026-12-17",
+    "readingMinutes": 4,
+    "heroImage": "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u6a51d29f9cdb9/03u6a521621d163f.JPG",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "When an owner asks which photos a holiday rental needs, we suggest starting with the questions a guest must settle before booking. Where will each person sleep? Can someone read after the others go to bed? Which outdoor space comes with the booking? Give each answer a photograph and, where the picture leaves room for doubt, a short caption. Clear communication is part of the Ritumbhara Standard. It starts while someone is still deciding whether the place will suit them."
+      },
+      {
+        "type": "heading",
+        "text": "Stand in the doorway first"
+      },
+      {
+        "type": "paragraph",
+        "text": "Imagine opening the door for someone who has never seen the room. From that position, can you show the bed and the way around it in one frame? Keep the furniture where a guest will find it. If a chair has to be pulled away from the desk to fit a suitcase beside the bed, that is worth showing. A guest travelling with two cases can make their own decision once they see the space."
+      },
+      {
+        "type": "paragraph",
+        "text": "Then turn around. The reverse view can answer a question the first picture leaves open. In a studio, a second angle might show whether the desk and the bed share a room. In an apartment, it might show which door leads back to the sitting area. If both photographs tell the reader exactly the same thing, keep the clearer one and use the other slot for a space they have yet to see."
+      },
+      {
+        "type": "heading",
+        "text": "Give each bedroom an identity"
+      },
+      {
+        "type": "paragraph",
+        "text": "Take our Apartment 813 in Alwar. It is a three-bedroom penthouse for up to six guests, with a terrace and a playroom. A family considering the apartment may want to decide where the grandparents will sleep before anyone books. Three close-ups of pillows give them very little to discuss. A view of each bedroom from its entrance gives them something concrete to point to when they pass the phone around."
+      },
+      {
+        "type": "paragraph",
+        "text": "Use the same room names in the captions and in replies to enquiries. If the photo is labelled Bedroom 2, someone answering a message about Bedroom 2 should know which room to check. Airbnb’s photo tour lets hosts assign images to rooms and add sleeping arrangements. After uploading a new set, open the guest view and make sure two angles of one bed have landed in the same room."
+      },
+      {
+        "type": "heading",
+        "text": "Write the detail the photograph leaves out"
+      },
+      {
+        "type": "paragraph",
+        "text": "A photograph can show a terrace clearly and still leave the guest wondering who else can use it. We suggest reading every caption aloud and asking what the reader learns from the words alone. These are the kinds of details an owner can check on a walk through the property."
+      },
+      {
+        "type": "list",
+        "items": [
+          "For an outdoor space, confirm which door leads to it and who has access. Someone deciding where to have morning tea may care more about that than the colour of the chairs.",
+          "For a workspace, include the chair and desk surface in the frame. If a guest asks about a plug socket and it sits below the desk, check its position before describing it.",
+          "For a playroom, show the floor and furniture together. Parents can see how their children might use the room. Check that the items shown will actually be there during a stay."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Read the gallery with someone who has never visited"
+      },
+      {
+        "type": "paragraph",
+        "text": "Hand the listing to a colleague who has never been inside. Ask them to choose a bedroom for a relative, then find the way from that room to the terrace using the photos. Let them tell you where they lost track. One extra picture taken from a hallway may answer the question more neatly than a paragraph explaining the layout."
+      },
+      {
+        "type": "paragraph",
+        "text": "Keep a note of the images that will need replacing when furniture moves. If an owner changes a bed, check the wide view, the reverse angle and the caption together. Finish by opening the listing on a phone. When the family member making the booking sends one picture to the rest of the group, they should all be looking at the room they can expect to walk into."
+      }
+    ],
+    "relatedDestinationSlugs": [],
+    "relatedLinks": [
+      {
+        "href": "/properties/apartment-813",
+        "label": "View Apartment 813 in Alwar"
+      },
+      {
+        "href": "/about",
+        "label": "Read about the Ritumbhara Standard"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://www.airbnb.com/help/article/477",
+        "label": "Airbnb’s guide to organising a photo tour"
+      }
+    ]
+  },
+  {
     "slug": "jecrc-campus-visit-jaipur-where-to-stay",
     "title": "Where to Stay for a JECRC Campus Visit in Jaipur",
     "metaDescription": "Check which JECRC campus you need, compare two Jagatpura studios and plan room sharing, paperwork and luggage for a campus visit in Jaipur.",
