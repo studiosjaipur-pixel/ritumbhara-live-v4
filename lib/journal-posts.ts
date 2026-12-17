@@ -20,6 +20,97 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    "slug": "sisodia-rani-vidyadhar-gardens-jaipur",
+    "title": "Sisodia Rani and Vidyadhar Gardens in One Morning",
+    "metaDescription": "Pair Sisodia Rani Garden and Vidyadhar Garden in an easy Jaipur morning, with advice on when to go, what to look for and how to arrange your ride.",
+    "excerpt": "Start with the painted pavilions at Sisodia Rani Garden, then head to nearby Vidyadhar Garden for a shorter second stop.",
+    "destinationTag": "Jaipur",
+    "publishedAt": "2026-12-17",
+    "readingMinutes": 4,
+    "heroImage": "/journal/studio-1210-jaipur-gardens.webp",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "Set aside one morning for Sisodia Rani Garden and Vidyadhar Garden when you want a quieter half-day in Jaipur. Rajasthan Tourism places Sisodia Rani on the Agra road and describes Vidyadhar Garden as nearby. Start at Sisodia Rani and give it the longer visit. Then make the short transfer to Vidyadhar and return to Jaipur for lunch. Budget about three hours for both stops and your local rides, with room to adjust for traffic and ticket queues."
+      },
+      {
+        "type": "heading",
+        "text": "Start at Sisodia Rani Garden"
+      },
+      {
+        "type": "paragraph",
+        "text": "Sawai Jai Singh II commissioned this palace and garden for his Sisodia queen. Its terraces, water channels and painted pavilions are the details to look for. Start by standing where you can see more than one level. Follow a channel with your eyes and see how it draws a line through the garden. Then look for the paintings of Radha and Krishna in the pavilions that are open on the day."
+      },
+      {
+        "type": "paragraph",
+        "text": "Allow about an hour here if you enjoy looking at buildings slowly. The garden is laid out on several levels, so ask at the entrance which areas your group can reach comfortably if someone finds steps difficult. You can spend much of the visit looking at how the terraces fit together. If you are travelling with children, give them one thing to spot, such as a repeated detail in the paintings or where the water channels turn."
+      },
+      {
+        "type": "heading",
+        "text": "Make Vidyadhar Garden your second stop"
+      },
+      {
+        "type": "paragraph",
+        "text": "The second garden is named for Vidyadhar Bhattacharya, Jaipur’s chief architect. Give it roughly 30 to 45 minutes. Pick a spot where you can take in the garden against the hills, then walk far enough to see how that view changes. If you have only time for one garden, choose Sisodia Rani for the painted pavilions and save Vidyadhar for a morning with more room in it."
+      },
+      {
+        "type": "paragraph",
+        "text": "If you are fitting the gardens into a longer Jaipur itinerary, give them their own morning. Put an Old City visit on a different day if your time is tight. If you only have one day in Jaipur and already have an afternoon palace visit planned, agree on a time to leave Vidyadhar before you start the morning. That keeps lunch and your next stop from slipping."
+      },
+      {
+        "type": "heading",
+        "text": "Sort out the ride before you leave"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Pin both entrances by name. If you take a taxi or auto, agree on the transfer between the gardens and the ride back before getting out at the first gate.",
+          "Check daytime entry and ticket options before leaving. The state archaeology department lists both gardens in its composite ticket information. Ask what the pass covers on your dates if you are also visiting other monuments.",
+          "Choose an earlier slot in warmer months and bring water. In winter, a light layer makes sense for the start of the morning. Leave a little extra time if your group likes to stop for photographs."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Keep lunch in Jaipur open until you know how long you want at the gardens. If you feel like a sit-down Rajasthani meal, look for dal baati churma. Rajasthan Tourism describes the combination as lentils, baked wheat rounds and sweet churma. Choosing your lunch spot after the second garden gives you time to stay a little longer if the group is enjoying the walk."
+      },
+      {
+        "type": "heading",
+        "text": "Where to stay for the garden morning"
+      },
+      {
+        "type": "paragraph",
+        "text": "For two travellers using a car or taxi, Studio 1210 is a Ritumbhara studio in Jeerota, Jaipur. The booking page shows a Juliet balcony and a workspace. The cover photograph shows the studio. Check the drive from the property to Sisodia Rani Garden at the time you plan to leave, especially if you are fitting the gardens in before another appointment."
+      }
+    ],
+    "relatedDestinationSlugs": [
+      "jaipur"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/properties/studio-1210#book",
+        "label": "Check dates for Studio 1210 in Jaipur"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://www.tourism.rajasthan.gov.in/jaipur.html",
+        "label": "Rajasthan Tourism on Jaipur’s two gardens"
+      },
+      {
+        "href": "https://jkk.artandculture.rajasthan.gov.in/content/ArtandCulture/en/ArchaeologyandMuseum/AboutUs/Activities.html",
+        "label": "Rajasthan’s archaeology department on composite tickets"
+      },
+      {
+        "href": "https://www.tourism.rajasthan.gov.in/best-time-to-visit.html",
+        "label": "Rajasthan Tourism on visiting by season"
+      },
+      {
+        "href": "https://www.tourism.rajasthan.gov.in/rajasthani-cuisine.html",
+        "label": "Rajasthan Tourism on dal baati churma"
+      }
+    ]
+  },
+  {
     "slug": "holiday-rental-photos-room-by-room",
     "title": "How to Photograph a Holiday Rental Room by Room",
     "metaDescription": "Help guests understand a holiday rental before booking. Choose room views, label bedrooms and write captions that explain what each photo leaves out.",
