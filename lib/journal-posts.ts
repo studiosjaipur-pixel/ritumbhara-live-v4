@@ -20,6 +20,7 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    // Cover photo from Apartment 813’s official booking gallery.
     "slug": "world-wetlands-day-alwar-siliserh-lake",
     "title": "World Wetlands Day in Alwar With a Family Photo Album",
     "metaDescription": "Mark World Wetlands Day on 2 February 2027 at Siliserh Lake near Alwar. Bring an old family photo and use the hills to find the same view again.",
@@ -27,7 +28,7 @@ export const journalPosts: JournalPost[] = [
     "destinationTag": "Alwar",
     "publishedAt": "2026-12-18",
     "readingMinutes": 4,
-    "heroImage": "/journal/studio-807-siliserh-guide.webp",
+    "heroImage": "/journal/apartment-813-wetlands-day.webp",
     "body": [
       {
         "type": "paragraph",
@@ -83,7 +84,7 @@ export const journalPosts: JournalPost[] = [
       },
       {
         "type": "paragraph",
-        "text": "Studio 807 at Wonder Megacity is a top-floor Alwar studio for two. For grandparents, parents and children travelling together, Apartment 813 at Wonder Megacity has three bedrooms for up to six guests. Compare the two property pages below, then check current lakeside access for your visit. Pack a paper copy of the old picture so everyone can look at it together in daylight."
+        "text": "For grandparents, parents and children travelling together, Apartment 813 at Wonder Megacity in Alwar has three bedrooms for up to six guests. The cover shows one of its bedrooms. If you are hiring a taxi from Alwar, confirm lakeside access before leaving and agree on a return pickup at the same public entrance. Bring a paper copy of the old picture so everyone can compare it with the view in daylight."
       }
     ],
     "relatedDestinationSlugs": [
@@ -91,12 +92,8 @@ export const journalPosts: JournalPost[] = [
     ],
     "relatedLinks": [
       {
-        "href": "/properties/studio-807-alwar",
-        "label": "See Studio 807 for two in Alwar"
-      },
-      {
-        "href": "/properties/apartment-813",
-        "label": "See Apartment 813 for a family stay"
+        "href": "/properties/apartment-813#book",
+        "label": "Check dates for Apartment 813 in Alwar"
       }
     ],
     "sourceLinks": [
