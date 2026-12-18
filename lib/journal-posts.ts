@@ -20,6 +20,101 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    "slug": "world-wetlands-day-alwar-siliserh-lake",
+    "title": "World Wetlands Day in Alwar With a Family Photo Album",
+    "metaDescription": "Mark World Wetlands Day on 2 February 2027 at Siliserh Lake near Alwar. Bring an old family photo and use the hills to find the same view again.",
+    "excerpt": "An old photograph, a hill and a reservoir built for Alwar. Bring the family album to Siliserh for a different kind of World Wetlands Day outing.",
+    "destinationTag": "Alwar",
+    "publishedAt": "2026-12-18",
+    "readingMinutes": 4,
+    "heroImage": "/journal/studio-807-siliserh-guide.webp",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "World Wetlands Day falls on Tuesday, 2 February 2027. In Alwar, one way to mark it as a family is to take an old photograph of Siliserh Lake back to the place where it was taken. Try to find the same outline of the hills, then make a second picture from a permitted viewpoint. This is an outing you can organise yourselves. If you want to join a hosted activity, check the organiser’s announcement for its meeting point and time before travelling."
+      },
+      {
+        "type": "heading",
+        "text": "Ask someone to bring the old picture"
+      },
+      {
+        "type": "paragraph",
+        "text": "The official theme for 2027 is “Innovation in action for wetlands”. The international campaign includes both satellite observation and ideas led by communities. For a family visit, start with something you may already have in a drawer. Ask a relative who remembers a trip to Siliserh to choose a photograph and tell you who took it. A print with a date written on the back is especially useful. Make a digital copy and leave the original at home."
+      },
+      {
+        "type": "paragraph",
+        "text": "Look at the edges of the picture together. A close portrait against open water may mean a great deal to the family but leave few clues about where the photographer stood. A less polished picture with a hilltop, the palace or a bend in the shore can be easier to place. If nobody has an older photograph, let the youngest person choose the first view for a family member to repeat on a future visit."
+      },
+      {
+        "type": "heading",
+        "text": "Find the waterworks in the view"
+      },
+      {
+        "type": "paragraph",
+        "text": "Siliserh began with a practical problem. Alwar needed drinking water, and nearby communities needed water for irrigation. In 1845, during the reign of Maharaja Vinay Singh, a bund was built across a tributary of the Ruparel River. The palace above the lake is an easy landmark to pick out in a photograph. The embankment tells you how the water came to be there in the first place."
+      },
+      {
+        "type": "paragraph",
+        "text": "Siliserh is now a Ramsar Site, a wetland of international importance, within the buffer zone of Sariska Tiger Reserve. Give a child a copy of the photograph and ask them to trace where rain falling on the hills might go. Then let them turn the picture over and draw the valley as they imagine it before the bund. It is a good question to take home even if the whole family comes up with different drawings."
+      },
+      {
+        "type": "heading",
+        "text": "Make a pair that someone else can compare"
+      },
+      {
+        "type": "paragraph",
+        "text": "At a permitted public viewpoint, hold up the older image and line up a fixed feature in the distance. Stay on the visitor side of any barrier. If you cannot reach the original spot, choose the closest available view and say so in the caption. Someone looking at the pair later will appreciate knowing why the palace appears farther to one side."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Take one wide frame with the ridge visible. Keep an unedited copy, especially if you crop a second version to share with relatives.",
+          "Write down the date, the approximate time and where you stood. Ask the person who supplied the old photograph how certain they are about its date.",
+          "Compare what the two pictures actually show. If there is more exposed bank in one, note that detail. Two photographs from different seasons are too little evidence to explain a change in water level."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Before leaving, invite the person who remembers the earlier visit to dictate a caption. A memory about who held the camera or why the family stopped there belongs beside the image in their own words. Send the finished pair back to whoever opened the album for you."
+      },
+      {
+        "type": "heading",
+        "text": "Where to stay in Alwar"
+      },
+      {
+        "type": "paragraph",
+        "text": "Studio 807 at Wonder Megacity is a top-floor Alwar studio for two. For grandparents, parents and children travelling together, Apartment 813 at Wonder Megacity has three bedrooms for up to six guests. Compare the two property pages below, then check current lakeside access for your visit. Pack a paper copy of the old picture so everyone can look at it together in daylight."
+      }
+    ],
+    "relatedDestinationSlugs": [
+      "alwar"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/properties/studio-807-alwar",
+        "label": "See Studio 807 for two in Alwar"
+      },
+      {
+        "href": "/properties/apartment-813",
+        "label": "See Apartment 813 for a family stay"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://contacts.ramsar.org/notification/view/3835",
+        "label": "Official World Wetlands Day 2027 date and theme"
+      },
+      {
+        "href": "https://wli.wwt.org.uk/wp-content/uploads/2026/03/Cultural-Wonders-of-Ramsar-Sites_compressed.pdf#page=121",
+        "label": "Siliserh’s waterworks and palace in Cultural Wonders of Ramsar Sites"
+      },
+      {
+        "href": "https://www.ramsar.org/news/india-names-two-more-wetlands-international-importance-0",
+        "label": "Convention on Wetlands profile of Siliserh"
+      }
+    ]
+  },
+  {
     "slug": "sisodia-rani-vidyadhar-gardens-jaipur",
     "title": "Sisodia Rani and Vidyadhar Gardens in One Morning",
     "metaDescription": "Pair Sisodia Rani Garden and Vidyadhar Garden in an easy Jaipur morning, with advice on when to go, what to look for and how to arrange your ride.",
