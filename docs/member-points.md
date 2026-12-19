@@ -9,8 +9,11 @@ do not earn points.
 ## How it works
 
 - Wallet identity is the **booking email address**. Login at `/member` with
-  that email; a 6 digit code is sent by email through Resend. No password,
+  that email; a 6 digit code is sent by email (Resend, or Gmail SMTP with an app password). No password,
   no Meta/WhatsApp template.
+- Anyone can join before booking: login creates the member dashboard with a
+  0 point balance and empty history. Points appear after the first paid
+  direct booking with the same email.
 - Guests who book before joining still earn. Points wait against the hash of
   their booking email and are claimed only after that inbox passes OTP
   verification. Knowing a guest's mobile number cannot claim or spend them.
@@ -41,7 +44,16 @@ env. Login therefore stays fail-closed until the steps below are done. Do
 not switch on with an unverified sending domain: OTP mail will land in spam
 or be rejected.
 
-### 1. Resend sending domain
+### 1a. Fastest: Gmail SMTP app password (no DNS)
+
+For the mailbox that will send codes (e.g. `shivam@ritumbhara.com`, Google
+Workspace): Google Account > Security > 2-Step Verification > App passwords,
+create one named "Ritumbhara member OTP". Then set in Vercel Production
+`GMAIL_SMTP_USER` and `GMAIL_SMTP_APP_PASSWORD` (step 2). Sending limits are
+Gmail's daily limits, fine for OTP volume at launch. Move to Resend later
+for deliverability at scale; code prefers Resend when both are set.
+
+### 1b. Resend sending domain
 
 1. Create/open the Resend account for Ritumbhara and add the domain
    `ritumbhara.com` (or a subdomain such as `mail.ritumbhara.com`).
@@ -62,9 +74,9 @@ Add:
 - `MEMBER_SESSION_SECRET=` a fresh random value of at least 32 characters
   (for example generated locally with `openssl rand -hex 32`). Store it only
   in Vercel. Changing it later logs members out and invalidates pending OTPs.
-- `RESEND_API_KEY=` the Resend sending key from step 1.
-- `MEMBER_EMAIL_FROM=Ritumbhara <members@ritumbhara.com>` using an address
-  on the verified domain/subdomain.
+- Either `GMAIL_SMTP_USER=` + `GMAIL_SMTP_APP_PASSWORD=` from step 1a, or
+  `RESEND_API_KEY=` + `MEMBER_EMAIL_FROM=Ritumbhara <members@ritumbhara.com>`
+  from step 1b.
 
 Then redeploy Production. Env changes do not apply to an already-running
 deployment. No Meta WhatsApp token, phone number ID, or template is needed

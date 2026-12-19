@@ -88,7 +88,7 @@ export default function MemberPortal() {
         <div className="rounded-2xl border border-charcoal/10 bg-white p-5 sm:p-6">
           <p className="text-sm text-charcoal-soft">{"Welcome" + (state.member.name ? ", " + state.member.name : "") + " · " + state.member.emailMasked}</p>
           <p className="mt-3 break-words text-4xl text-charcoal font-display sm:text-5xl">{available.toLocaleString("en-IN")} pts</p>
-          <p className="mt-2 text-charcoal-soft">{"That is ₹" + available.toLocaleString("en-IN") + " off your next direct booking. You earn 10% back in points on every paid direct booking."}</p>
+          <p className="mt-2 text-charcoal-soft">{available > 0 ? "That is ₹" + available.toLocaleString("en-IN") + " off your next direct booking. You earn 10% back in points on every paid direct booking." : "Your dashboard is ready. No booking yet, so your balance starts at 0. Book direct and earn 10% back in points on what you pay."}</p>
           {state.points && state.points.reserved > 0 ? <p className="mt-2 text-sm text-charcoal-soft">{state.points.reserved + " points are reserved for a payment in progress."}</p> : null}
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link href="/book" className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-burgundy px-5 py-3 text-center font-semibold text-white sm:px-6">Book and use points</Link>
@@ -111,7 +111,12 @@ export default function MemberPortal() {
               })}
             </ul>
           </div>
-        ) : null}
+        ) : (
+          <div className="rounded-2xl border border-charcoal/10 bg-white p-5 sm:p-6">
+            <h2 className="text-xl text-charcoal font-display mb-2">Points history</h2>
+            <p className="text-charcoal-soft">Nothing here yet. Your first direct booking will appear here with the points you earn.</p>
+          </div>
+        )}
       </div>
     );
   }
@@ -119,7 +124,7 @@ export default function MemberPortal() {
   return (
     <div className="rounded-2xl border border-charcoal/10 bg-white p-5 sm:p-6">
       <h2 className="text-2xl text-charcoal font-display mb-2">Log in with email</h2>
-      <p className="text-charcoal-soft mb-5">Use the same email address you book with. Earn 10% back in points on every paid direct booking. 1 point = ₹1 off your next stay.</p>
+      <p className="text-charcoal-soft mb-5">No booking needed to join. Log in and your dashboard starts at 0 points. Use the same email address you book with, and earn 10% back in points on every paid direct booking. 1 point = ₹1 off your next stay.</p>
       {!sent ? (
         <form onSubmit={requestCode} className="space-y-4">
           <div>
