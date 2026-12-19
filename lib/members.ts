@@ -42,15 +42,20 @@ function env(name: string): string {
   return (process.env[name] || "").trim();
 }
 
+// Names only, never values: safe for logs and the switch-on checklist.
+export function membersConfigMissing(): string[] {
+  const missing: string[] = [];
+  if (env("MEMBERS_ENABLED") !== "true") missing.push("MEMBERS_ENABLED=true");
+  if (env("MEMBER_SESSION_SECRET").length < 32) missing.push("MEMBER_SESSION_SECRET (32+ random characters)");
+  if (!/^[a-z0-9_]{1,512}$/.test(env("MEMBER_OTP_TEMPLATE_NAME"))) missing.push("MEMBER_OTP_TEMPLATE_NAME (approved Meta authentication template)");
+  if (!env("UPSTASH_REDIS_REST_URL")) missing.push("UPSTASH_REDIS_REST_URL");
+  if (!env("UPSTASH_REDIS_REST_TOKEN")) missing.push("UPSTASH_REDIS_REST_TOKEN");
+  if (!getMetaConfig()) missing.push("META_WA_ACCESS_TOKEN and META_WA_PHONE_NUMBER_ID");
+  return missing;
+}
+
 export function membersReady(): boolean {
-  return (
-    env("MEMBERS_ENABLED") === "true" &&
-    env("MEMBER_SESSION_SECRET").length >= 32 &&
-    /^[a-z0-9_]{1,512}$/.test(env("MEMBER_OTP_TEMPLATE_NAME")) &&
-    !!env("UPSTASH_REDIS_REST_URL") &&
-    !!env("UPSTASH_REDIS_REST_TOKEN") &&
-    !!getMetaConfig()
-  );
+  return membersConfigMissing().length === 0;
 }
 
 function redis(): RedisClient {
@@ -106,8 +111,10 @@ export async function requestOtp(rawPhone: string, ip: string): Promise<{ ok: bo
     name: env("MEMBER_OTP_TEMPLATE_NAME"),
     language: env("MEMBER_OTP_TEMPLATE_LANG") || "en",
     params: [code],
+    otpButtonCode: code,
   });
   if (!sent.ok) {
+    console.error("[member] WhatsApp OTP send failed", { status: sent.status || null, code: sent.code || null, reason: sent.reason });
     await r.command(["DEL", "member:otp:" + id]).catch(function () { return null; });
     return { ok: false, error: "We could not send the WhatsApp code. Please check the number and try again." };
   }

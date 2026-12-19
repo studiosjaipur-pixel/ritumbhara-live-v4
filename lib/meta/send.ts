@@ -43,15 +43,21 @@ export interface MetaTemplateMessage {
   name: string; // approved template name
   language: string; // e.g. "en"
   params: string[]; // positional body parameters {{1}}, {{2}}, ...
+  // Meta AUTHENTICATION (copy-code) templates need the same code again as the
+  // OTP button parameter. When set, it is sent as button sub_type "url", index 0.
+  otpButtonCode?: string;
 }
 
 // Sends one approved template. Never throws.
 export async function sendMetaTemplate(cfg: MetaConfig, msg: MetaTemplateMessage, fetchImpl?: typeof fetch): Promise<MetaSendResult> {
-  if (!E164.test(msg.to) || !NAME.test(msg.name) || !LANG.test(msg.language) || msg.params.some((p) => typeof p !== "string" || !p)) {
+  if (!E164.test(msg.to) || !NAME.test(msg.name) || !LANG.test(msg.language) || msg.params.some((p) => typeof p !== "string" || !p) || (msg.otpButtonCode !== undefined && !/^\d{4,15}$/.test(msg.otpButtonCode))) {
     return { ok: false, reason: "invalid_input", systemic: true };
   }
   const template: Record<string, unknown> = { name: msg.name, language: { code: msg.language } };
-  if (msg.params.length) template.components = [{ type: "body", parameters: msg.params.map((p) => ({ type: "text", text: p.slice(0, 1024) })) }];
+  const components: Record<string, unknown>[] = [];
+  if (msg.params.length) components.push({ type: "body", parameters: msg.params.map((p) => ({ type: "text", text: p.slice(0, 1024) })) });
+  if (msg.otpButtonCode) components.push({ type: "button", sub_type: "url", index: "0", parameters: [{ type: "text", text: msg.otpButtonCode }] });
+  if (components.length) template.components = components;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), META_SEND_TIMEOUT_MS);
   let res: Response;
