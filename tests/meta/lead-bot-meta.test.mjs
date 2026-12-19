@@ -144,6 +144,13 @@ test("meta send: Graph API template payload; result shape matches the Twilio sen
   assert.deepEqual(bad, { ok: false, reason: "http_401", status: 401, systemic: true, code: 190 });
   assert.equal((await sendMetaTemplate(cfg, { to: "919", name: "x", language: "en", params: [] })).reason, "invalid_input");
   assert.equal(getMetaConfig({}), null);
+  const otpCalls = [];
+  const otp = await sendMetaTemplate(cfg, { to: "+919000000001", name: "ritumbhara_member_otp", language: "en", params: ["123456"], otpButtonCode: "123456" }, fakeFetch(200, { messages: [{ id: "wamid.OTP" }] }, otpCalls));
+  assert.deepEqual(otp, { ok: true, sid: "wamid.OTP" });
+  assert.deepEqual(JSON.parse(otpCalls[0].init.body).template.components, [
+    { type: "body", parameters: [{ type: "text", text: "123456" }] },
+    { type: "button", sub_type: "url", index: "0", parameters: [{ type: "text", text: "123456" }] },
+  ]);
 });
 
 test("follow-up switch: Twilio unless WHATSAPP_FOLLOW_UP_PROVIDER=meta; Meta uses the configured template and ordered variables", async () => {

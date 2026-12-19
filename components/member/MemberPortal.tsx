@@ -73,10 +73,10 @@ export default function MemberPortal() {
 
   if (!state.ready) {
     return (
-      <div className="rounded-2xl border border-charcoal/10 bg-white p-6 space-y-3">
+      <div className="rounded-2xl border border-charcoal/10 bg-white p-5 sm:p-6 space-y-3">
         <h2 className="text-2xl text-charcoal font-display">Member points are launching soon</h2>
         <p className="text-charcoal-soft">Soon every direct booking will earn points worth 10% of what you pay. 100 points will mean ₹100 off your next stay.</p>
-        <Link href="/book" className="inline-block rounded-full bg-burgundy px-6 py-3 font-semibold text-white">Book a stay</Link>
+        <Link href="/book" className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-burgundy px-5 py-3 text-center font-semibold text-white sm:w-auto sm:px-6">Book a stay</Link>
       </div>
     );
   }
@@ -85,23 +85,23 @@ export default function MemberPortal() {
     const available = state.points ? state.points.available : 0;
     return (
       <div className="space-y-6">
-        <div className="rounded-2xl border border-charcoal/10 bg-white p-6">
+        <div className="rounded-2xl border border-charcoal/10 bg-white p-5 sm:p-6">
           <p className="text-sm text-charcoal-soft">{"Welcome" + (state.member.name ? ", " + state.member.name : "") + " · " + state.member.emailMasked}</p>
-          <p className="mt-3 text-5xl text-charcoal font-display">{available.toLocaleString("en-IN")} pts</p>
+          <p className="mt-3 break-words text-4xl text-charcoal font-display sm:text-5xl">{available.toLocaleString("en-IN")} pts</p>
           <p className="mt-2 text-charcoal-soft">{"That is ₹" + available.toLocaleString("en-IN") + " off your next direct booking. You earn 10% back in points on every paid direct booking."}</p>
           {state.points && state.points.reserved > 0 ? <p className="mt-2 text-sm text-charcoal-soft">{state.points.reserved + " points are reserved for a payment in progress."}</p> : null}
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link href="/book" className="rounded-full bg-burgundy px-6 py-3 font-semibold text-white">Book and use points</Link>
-            <button type="button" onClick={logout} className="rounded-full border border-charcoal/20 px-6 py-3 font-semibold text-charcoal">Log out</button>
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link href="/book" className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-burgundy px-5 py-3 text-center font-semibold text-white sm:px-6">Book and use points</Link>
+            <button type="button" onClick={logout} className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-charcoal/20 px-5 py-3 text-center font-semibold text-charcoal sm:px-6">Log out</button>
           </div>
         </div>
         {state.history && state.history.length ? (
-          <div className="rounded-2xl border border-charcoal/10 bg-white p-6">
+          <div className="rounded-2xl border border-charcoal/10 bg-white p-5 sm:p-6">
             <h2 className="text-xl text-charcoal font-display mb-4">Points history</h2>
             <ul className="divide-y divide-charcoal/10 text-sm">
               {state.history.map(function (h, i) {
                 return (
-                  <li key={i} className="py-3 flex justify-between gap-4">
+                  <li key={i} className="py-3 flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-4">
                     <span className="text-charcoal-soft">{h.type === "claimed" ? "Points claimed from an earlier booking" : "Direct booking" + (h.paidAmount ? " · ₹" + Number(h.paidAmount).toLocaleString("en-IN") + " paid" : "")}</span>
                     <span className="text-charcoal font-medium whitespace-nowrap">
                       {h.redeemed ? "-" + h.redeemed + " pts · " : ""}{h.earned ? "+" + h.earned + " pts" : ""}
@@ -117,7 +117,7 @@ export default function MemberPortal() {
   }
 
   return (
-    <div className="rounded-2xl border border-charcoal/10 bg-white p-6">
+    <div className="rounded-2xl border border-charcoal/10 bg-white p-5 sm:p-6">
       <h2 className="text-2xl text-charcoal font-display mb-2">Log in with email</h2>
       <p className="text-charcoal-soft mb-5">Use the same email address you book with. Earn 10% back in points on every paid direct booking. 1 point = ₹1 off your next stay.</p>
       {!sent ? (
@@ -131,7 +131,7 @@ export default function MemberPortal() {
             <input id="member-email" type="email" className={input} autoComplete="email" inputMode="email" placeholder="you@example.com" required value={email} onChange={function (e) { setEmail(e.target.value); }} />
           </div>
           {error ? <p role="alert" className="text-sm text-burgundy font-medium">{error}</p> : null}
-          <button type="submit" disabled={busy} className="w-full rounded-full bg-burgundy px-6 py-4 font-semibold text-white disabled:opacity-70">{busy ? "Sending code…" : "Send email code"}</button>
+          <button type="submit" disabled={busy} className="min-h-[52px] w-full rounded-full bg-burgundy px-5 py-4 text-center font-semibold text-white disabled:opacity-70 sm:px-6">{busy ? "Sending code…" : "Send email code"}</button>
         </form>
       ) : (
         <form onSubmit={verify} className="space-y-4">
@@ -141,7 +141,7 @@ export default function MemberPortal() {
             <input id="member-code" className={input} autoComplete="one-time-code" inputMode="numeric" maxLength={6} required value={code} onChange={function (e) { setCode(e.target.value.replace(/\D/g, "")); }} />
           </div>
           {error ? <p role="alert" className="text-sm text-burgundy font-medium">{error}</p> : null}
-          <button type="submit" disabled={busy} className="w-full rounded-full bg-burgundy px-6 py-4 font-semibold text-white disabled:opacity-70">{busy ? "Checking…" : "Log in and see my points"}</button>
+          <button type="submit" disabled={busy} className="min-h-[52px] w-full rounded-full bg-burgundy px-5 py-4 text-center font-semibold text-white disabled:opacity-70 sm:px-6">{busy ? "Checking…" : "Log in and see my points"}</button>
           <button type="button" onClick={function () { setSent(false); setCode(""); setError(""); }} className="text-sm underline text-charcoal-soft">Use a different email</button>
         </form>
       )}
