@@ -50,6 +50,32 @@ export async function POST(req: NextRequest) {
   const checkIn = typeof body.checkIn === "string" ? body.checkIn : "";
   const checkOut = typeof body.checkOut === "string" ? body.checkOut : "";
   const guests = Number(body.guests);
+  // Conversational preferences. Name is never sent here; it stays in the widget for the
+  // greeting and WhatsApp fallback only. Budget is per night in rupees, 0 means flexible.
+  const purposes = ["leisure", "work", "family", "wedding", "hospital", "long-stay"];
+  const purpose = typeof body.purpose === "string" && purposes.indexOf(body.purpose) >= 0 ? body.purpose : "";
+  const budgetPerNight = Math.max(0, Math.min(100000, Number(body.budgetPerNight) || 0));
+  const prefKeywords: Record<string, string[]> = {
+    workspace: ["workspace", "work desk", "desk"],
+    kitchen: ["kitchen"],
+    pool: ["pool"],
+    balcony: ["balcony", "terrace", "patio"],
+    parking: ["parking"],
+    wifi: ["wi-fi", "wifi", "internet"],
+    "king-bed": ["king bed"],
+    pets: ["pets allowed"],
+  };
+  const preferences = Array.isArray(body.preferences)
+    ? body.preferences.filter(function (x): x is string { return typeof x === "string" && x in prefKeywords; }).slice(0, 6)
+    : [];
+  const purposeKeywords: Record<string, string[]> = {
+    work: ["workspace", "wi-fi", "wifi", "desk"],
+    family: ["kitchen", "washing machine", "dining"],
+    wedding: ["dining", "garden", "terrace"],
+    hospital: ["kitchenette", "kitchen", "lift", "elevator"],
+    "long-stay": ["kitchen", "washing machine", "washer", "workspace"],
+    leisure: ["pool", "balcony", "garden", "view"],
+  };
 
   if (destination && !destinations.some(function (d) { return d.slug === destination; })) {
     return fail("Please choose Jaipur, Alwar or Sariska.", 400);
@@ -75,7 +101,28 @@ export async function POST(req: NextRequest) {
       const total = Number(String(q.totalStr).replace(/[^0-9.]/g, ""));
       if (!(total > 0)) return null;
       const dest = destinations.find(function (d) { return d.slug === p.destinationSlug; });
+      const perNight = total / nights;
+      const amenityText = (p.amenities || []).join(" | ").toLowerCase() + " " + (p.description || "").toLowerCase();
+      const matched = preferences.filter(function (pref) {
+        return prefKeywords[pref].some(function (k) { return amenityText.indexOf(k) >= 0; });
+      });
+      const purposeHit = purpose
+        ? (purposeKeywords[purpose] || []).some(function (k) { return amenityText.indexOf(k) >= 0; })
+        : false;
+      const withinBudget = budgetPerNight > 0 ? perNight <= budgetPerNight : null;
+      let score = matched.length * 30 + (purposeHit ? 15 : 0) + (p.featured ? 2 : 0) - perNight / 500;
+      if (withinBudget === true) score += 40;
+      if (withinBudget === false) score -= Math.min(40, Math.round(((perNight - budgetPerNight) / budgetPerNight) * 100));
+      const reasons: string[] = [];
+      if (withinBudget === true) reasons.push("Within your budget");
+      if (matched.length) reasons.push("Has " + matched.map(function (m) { return m.replace("-", " "); }).join(", "));
+      if (purposeHit && purpose) reasons.push("Good for " + purpose.replace("-", " "));
+      if (p.maxGuests && p.maxGuests >= guests + 2) reasons.push("Room to spread out, sleeps " + p.maxGuests);
       return {
+        score: score,
+        withinBudget: withinBudget,
+        matchedPreferences: matched,
+        reasons: reasons.slice(0, 3),
         slug: p.slug,
         name: p.name,
         type: p.propertyType,
@@ -96,10 +143,15 @@ export async function POST(req: NextRequest) {
     }
   }));
 
-  const results = checked
-    .filter(function (r): r is NonNullable<typeof r> { return r !== null; })
-    .sort(function (a, b) { return a.total - b.total; })
-    .slice(0, 5);
+  const available = checked.filter(function (r): r is NonNullable<typeof r> { return r !== null; });
+  // Recommend by fit first (budget, preferences, purpose), price as tiebreak. When a budget
+  // is set and something fits it, only show fits; otherwise show closest options honestly.
+  const inBudget = budgetPerNight > 0 ? available.filter(function (r) { return r.withinBudget; }) : [];
+  const pool = inBudget.length ? inBudget : available;
+  const results = pool
+    .sort(function (a, b) { return b.score - a.score || a.total - b.total; })
+    .slice(0, 5)
+    .map(function (r, i) { return Object.assign({}, r, { recommended: i === 0 }); });
 
   return NextResponse.json({
     ok: true,
@@ -109,7 +161,10 @@ export async function POST(req: NextRequest) {
     guests: guests,
     nights: nights,
     checkedCount: candidates.length,
-    availableCount: results.length,
+    availableCount: available.length,
+    purpose: purpose,
+    budgetPerNight: budgetPerNight,
+    preferences: preferences,
     results: results,
   });
 }
