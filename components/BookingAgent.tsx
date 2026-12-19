@@ -184,7 +184,7 @@ export default function BookingAgent() {
         onClick={function () { setOpen(!open); }}
         aria-expanded={open}
         aria-label={open ? "Close booking agent" : "Open booking agent"}
-        className={"fixed z-[60] left-4 inline-flex items-center gap-2 min-h-[48px] px-4 rounded-full bg-sage text-ivory text-sm font-semibold shadow-[0_6px_18px_rgba(38,34,31,0.25)] hover-fine:bg-charcoal active:scale-[0.97] transition-[background-color,transform] duration-200 " +
+        className={"fixed z-[60] left-3 sm:left-4 max-w-[calc(100vw-1.5rem)] inline-flex items-center gap-2 min-h-[48px] px-4 rounded-full bg-sage text-ivory text-sm font-semibold shadow-[0_6px_18px_rgba(38,34,31,0.25)] hover-fine:bg-charcoal active:scale-[0.97] transition-[background-color,transform] duration-200 " +
           (onPropertyPage ? "bottom-[calc(5.5rem+env(safe-area-inset-bottom))] lg:bottom-[calc(1.5rem+env(safe-area-inset-bottom))]" : "bottom-[calc(1rem+env(safe-area-inset-bottom))] sm:bottom-[calc(1.5rem+env(safe-area-inset-bottom))]")}
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -198,7 +198,7 @@ export default function BookingAgent() {
         <div
           role="dialog"
           aria-label="Ritumbhara booking agent"
-          className={"fixed z-[70] left-4 w-[min(92vw,380px)] flex max-h-[80svh] flex-col overflow-hidden rounded-2xl border border-charcoal/15 bg-ivory shadow-[0_18px_50px_rgba(38,34,31,0.3)] " +
+          className={"fixed z-[70] left-3 sm:left-4 w-[min(calc(100vw-1.5rem),380px)] flex max-h-[80svh] flex-col overflow-hidden rounded-2xl border border-charcoal/15 bg-ivory shadow-[0_18px_50px_rgba(38,34,31,0.3)] " +
             (onPropertyPage ? "bottom-[calc(9rem+env(safe-area-inset-bottom))] lg:bottom-[calc(5rem+env(safe-area-inset-bottom))]" : "bottom-[calc(4.5rem+env(safe-area-inset-bottom))] sm:bottom-[calc(5rem+env(safe-area-inset-bottom))]")}
         >
           <div className="bg-burgundy text-ivory px-5 py-4">
