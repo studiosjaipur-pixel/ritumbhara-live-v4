@@ -13,7 +13,7 @@ export default function sitemap() {
     { url: base + "/about", lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: base + "/ai", lastModified: now, changeFrequency: "monthly", priority: 0.4 },
     { url: base + "/contact", lastModified: now, changeFrequency: "yearly", priority: 0.5 },
-    { url: base + "/book", lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    { url: base + "/book", lastModified: new Date("2026-12-19"), changeFrequency: "weekly", priority: 0.8 },
     { url: base + "/privacy-policy", lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: base + "/terms-of-stay", lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: base + "/experiences", lastModified: now, changeFrequency: "monthly", priority: 0.6 },
@@ -23,6 +23,8 @@ export default function sitemap() {
     { url: base + "/journal/short-term-rental-demand-jagatpura", lastModified: new Date("2026-12-04"), changeFrequency: "monthly", priority: 0.6 },
     { url: base + "/serviced-apartments-jaipur", lastModified: new Date("2026-12-16"), changeFrequency: "monthly", priority: 0.8 },
     { url: base + "/stay-near-jecc-jaipur", lastModified: new Date("2026-12-16"), changeFrequency: "monthly", priority: 0.8 },
+    { url: base + "/stay-near-bombay-hospital-jaipur", lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 0.8 },
+    { url: base + "/wedding-guest-stays-jaipur", lastModified: new Date("2026-12-19"), changeFrequency: "monthly", priority: 0.8 },
     { url: base + "/studios-in-alwar", lastModified: new Date("2026-12-16"), changeFrequency: "monthly", priority: 0.8 },
     { url: base + "/stays-in-sariska", lastModified: new Date("2026-12-16"), changeFrequency: "monthly", priority: 0.8 },
     ...destinations.map(function (d) {

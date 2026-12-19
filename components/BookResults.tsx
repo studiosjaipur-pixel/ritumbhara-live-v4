@@ -102,6 +102,10 @@ export default function BookResults({ photos, basePrices }: { photos?: Record<st
   else if (checking) status = "Checking " + plural(fits.length, "stay") + " for your dates…";
   else status = freeCount === 0 ? "No stays are free for these dates. Try other dates or ask us on WhatsApp." : plural(freeCount, "stay") + " available for your dates.";
 
+  const waFallbackMessage = hasRange
+    ? "Hi, I checked ritumbhara.com/book for " + tripSummary(trip) + (dest ? " in " + dest : "") + " and need help finding a stay. Can you suggest options?"
+    : "Hi, I'm looking for a stay for " + plural(trip.guests, "guest") + ". Can you suggest options?";
+
   const btn = "flex items-center justify-center min-h-[48px] w-full text-center font-semibold rounded-sm active:scale-[0.98] transition-[background-color,color,transform] duration-200 ease-snap";
 
   return (
@@ -123,6 +127,16 @@ export default function BookResults({ photos, basePrices }: { photos?: Record<st
       </div>
 
       <p role="status" aria-live="polite" className="text-sm text-charcoal-muted mb-6">{status}</p>
+
+      {hasRange && !checking && freeCount === 0 && results.length > 0 ? (
+        <div className="border-t-2 border-burgundy bg-sand/70 rounded-sm p-6 max-w-xl mb-10">
+          <p className="font-display text-[1.6rem] leading-tight text-charcoal mb-2">Nothing free online for {tripSummary(trip)}</p>
+          <p className="text-charcoal-soft mb-4">Dates move and cancellations happen. Send us your trip on WhatsApp and we will check options, including nearby dates.</p>
+          <a href={buildWhatsAppUrl(waFallbackMessage, "W-PAGE-book-NONEFREE")} data-wa-ref="W-PAGE-book-NONEFREE" data-wa-cta="book-none-free" target="_blank" rel="noopener" className="inline-flex items-center justify-center min-h-[48px] px-6 bg-burgundy text-ivory font-semibold rounded-sm">
+            Send my dates on WhatsApp
+          </a>
+        </div>
+      ) : null}
 
       {results.length > 0 ? (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10 sm:gap-y-12">
@@ -160,7 +174,7 @@ export default function BookResults({ photos, basePrices }: { photos?: Record<st
         <div className="border-t-2 border-burgundy bg-sand/70 rounded-sm p-6 max-w-xl">
           <p className="font-display text-[1.6rem] leading-tight text-charcoal mb-2">No stays fit {plural(trip.guests, "guest")} here</p>
           <p className="text-charcoal-soft mb-4">Tell us what you need and we&rsquo;ll suggest options, including for larger groups.</p>
-          <a href={buildWhatsAppUrl("Hi, I'm looking for a stay for " + plural(trip.guests, "guest") + ". Can you suggest options?", "W-PAGE-book-RESULTS")} data-wa-ref="W-PAGE-book-RESULTS" data-wa-cta="book-results" target="_blank" rel="noopener" className="inline-flex items-center justify-center min-h-[48px] px-6 bg-burgundy text-ivory font-semibold rounded-sm">
+          <a href={buildWhatsAppUrl(waFallbackMessage, "W-PAGE-book-RESULTS")} data-wa-ref="W-PAGE-book-RESULTS" data-wa-cta="book-results" target="_blank" rel="noopener" className="inline-flex items-center justify-center min-h-[48px] px-6 bg-burgundy text-ivory font-semibold rounded-sm">
             Ask us on WhatsApp
           </a>
         </div>

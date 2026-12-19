@@ -3,6 +3,7 @@ import Link from "next/link";
 import FaqAccordion from "@/components/FaqAccordion";
 import CheckAvailabilityWidget from "@/components/CheckAvailabilityWidget";
 import JsonLd from "@/components/JsonLd";
+import TrustStrip from "@/components/TrustStrip";
 import { socialMetadata } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 
@@ -82,6 +83,8 @@ export default function StayNearJeccJaipurPage() {
           <CheckAvailabilityWidget variant="inline" defaultDestination="jaipur" />
         </div>
       </section>
+
+      <TrustStrip waRef="W-PAGE-jecc-TRUST" waMessage="Hi, I need a stay near JECC Jaipur. My exhibition dates, team size and guests are:" />
 
       <section className="py-10 md:py-12 border-b border-line max-w-3xl">
         <h2 className="text-3xl md:text-[2.5rem] text-charcoal mb-5">
