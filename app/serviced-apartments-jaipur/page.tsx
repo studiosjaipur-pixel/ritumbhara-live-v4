@@ -63,6 +63,8 @@ export default function JaipurServicedApartmentsPage() {
             React.createElement("p", { className: "mt-3" }, React.createElement(Link, { href: "/journal/best-time-to-visit-jaipur", className: "text-burgundy underline underline-offset-4" }, "Plan your visit: best time to visit Jaipur")),
             React.createElement("p", { className: "mt-3" }, React.createElement(Link, { href: "/stay-near-jecc-jaipur", className: "text-burgundy underline underline-offset-4" }, "Staying near JECC for an exhibition or work trip?")),
             React.createElement("p", { className: "mt-3" }, React.createElement(Link, { href: "/journal/jaipur-stays-jecc-work-trip", className: "text-burgundy underline underline-offset-4" }, "Read our guide to a Jaipur work trip to JECC")),
+            React.createElement("p", { className: "mt-3" }, React.createElement(Link, { href: "/stay-near-bombay-hospital-jaipur", className: "text-burgundy underline underline-offset-4" }, "Staying near Bombay Hospital with family?")),
+            React.createElement("p", { className: "mt-3" }, React.createElement(Link, { href: "/wedding-guest-stays-jaipur", className: "text-burgundy underline underline-offset-4" }, "Need wedding guest studios in Jaipur?")),
             React.createElement("p", { className: "mt-3" }, React.createElement(Link, { href: "/book", className: "text-burgundy underline underline-offset-4" }, "Check dates across all Ritumbhara stays"))
           ),
           React.createElement(
