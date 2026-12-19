@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     authors: [{ name: "Ritumbhara" }],
     creator: "Ritumbhara",
     publisher: "Ritumbhara",
-    alternates: { canonical: "/" },
+    alternates: { canonical: "/", types: { "text/plain": "/llms.txt", "application/json": "/.well-known/agent-card.json" } },
     openGraph: {
           type: "website",
           locale: "en_IN",
@@ -123,6 +123,11 @@ const websiteSchema = {
     url: siteUrl,
     inLanguage: "en-IN",
     publisher: { "@id": siteUrl + "/#organization" },
+    potentialAction: {
+      "@type": "SearchAction",
+      target: { "@type": "EntryPoint", urlTemplate: siteUrl + "/book" },
+      "query-input": "required name=search_term_string",
+    },
 };
 
 // Slim, server-built indexes for the quick search and the shortlist, so the browser never downloads the full

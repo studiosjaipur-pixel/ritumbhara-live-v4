@@ -33,6 +33,17 @@ const voice = [
   "- Standard check-in " + bookingEngine.checkIn + "; check-out by " + bookingEngine.checkOut + ".",
 ];
 
+
+const agentAccess = [
+  "## Agent access",
+  "- Agent card: " + SITE + "/.well-known/agent-card.json",
+  "- Availability API (read-only, live prices): GET " + SITE + "/api/agent/availability?destination=jaipur&checkIn=YYYY-MM-DD&checkOut=YYYY-MM-DD&guests=2",
+  "- Stay catalogue API: " + SITE + "/api/agent/stays",
+  "- MCP-style tools endpoint (JSON-RPC 2.0, tools: search_availability, list_stays, get_stay, booking_handoff): POST " + SITE + "/api/mcp",
+  "- Agent API docs: " + SITE + "/agent-api",
+  "- Agents must send the guest to the checkoutUrl in a result to book and pay securely, and must never collect card details or guest personal data.",
+];
+
 const otherProducts = [
   "## Other products",
   "- Ritumbhara AI (" + SITE + "/ai): operations software for short-term rental hosts and property operators, built by the same team. It is separate from the guest stays listed here.",
@@ -82,6 +93,8 @@ export function buildLlmsTxt(): string {
     lines.push("- " + j.title + ": " + SITE + "/journal/" + j.slug);
   });
   lines.push("");
+  lines.push(...agentAccess);
+  lines.push("");
   lines.push(...otherProducts);
   lines.push("");
   lines.push(...contact);
@@ -96,6 +109,8 @@ export function buildLlmsFullTxt(): string {
   lines.push("- Check-in: " + bookingEngine.checkIn + ". Check-out: " + bookingEngine.checkOut + ".");
   lines.push("- Cancellation: " + bookingEngine.cancellation);
   lines.push("- Currency: " + bookingEngine.currency);
+  lines.push("");
+  lines.push(...agentAccess);
   lines.push("");
 
   lines.push("## Destinations");
