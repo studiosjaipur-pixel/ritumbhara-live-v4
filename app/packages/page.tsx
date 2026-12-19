@@ -226,6 +226,15 @@ export default function PackagesPage() {
           <p className="text-[15px] text-charcoal-soft max-w-2xl leading-relaxed mb-5">
             Long stays for visiting teams are available in Alwar. Monthly GST invoicing is available.
           </p>
+          <div id="partner-stay-guide" className="max-w-2xl mb-6 scroll-mt-24 text-[15px] leading-relaxed text-charcoal-soft">
+            <h3 className="font-semibold text-charcoal mb-2">Accommodation guide for travel agents and corporate planners</h3>
+            <ul className="space-y-3 mb-4">
+              <li><Link href="/properties/studio-1212" className="text-burgundy underline underline-offset-4">Jaipur: Studio 1212</Link> — up to two guests, kitchenette and work desk at Ashadeep Rainbow Studios.</li>
+              <li><Link href="/studios-in-alwar" className="text-burgundy underline underline-offset-4">Alwar: studios and serviced apartments</Link> — compare individual property amenities and guest capacity before requesting a quote.</li>
+              <li><Link href="/properties/villa-65-sariska" className="text-burgundy underline underline-offset-4">Sariska: Villa 65</Link> — three bedrooms, private pool and a strict maximum of six guests.</li>
+            </ul>
+            <p>For a partner quote, share the destination, travel dates, guest count, room requirements and any invoicing or meal requirements. Confirm the exact property, availability, total price, inclusions and cancellation terms before committing to your clients.</p>
+          </div>
           <a
             href={WA + encodeURIComponent("Hi, I'd like corporate / group rates for Ritumbhara stays.")}
             target="_blank"
