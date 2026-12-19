@@ -17,7 +17,7 @@ const ask = (q, ctx = MAPPED) => answerFaq(classifyGuestMessage(q), ctx);
 test("known questions are answered from configured facts", () => {
   assert.deepEqual(ask("What time is check-in?"), { kind: "answer", intent: "check_in_time", text: "Check-in at Studio 925 is from 13:00 – 23:00." });
   assert.deepEqual(ask("by when do we need to checkout"), { kind: "answer", intent: "check_out_time", text: "Checkout at Studio 925 is by 10:00." });
-  assert.equal(ask("How can I contact you?", UNMAPPED).text, "You can reach us on +91 95030 02629 or studios.jaipur@gmail.com.");
+  assert.equal(ask("How can I contact you?", UNMAPPED).text, "You can reach us on +91 95030 02629 or shivam@ritumbhara.com.");
   const loc = ask("How do I get there from the airport?");
   assert.equal(loc.kind, "answer");
   assert.equal(loc.text, "Studio 925 is in Urban Suites by BluSalzz Jaipur, Mahal Road, Jagatpura, Jaipur.", "owner-confirmed location, nothing added");

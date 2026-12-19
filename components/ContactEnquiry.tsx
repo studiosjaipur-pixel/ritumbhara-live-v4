@@ -41,7 +41,7 @@ export default function ContactEnquiry() {
   const message = lines.join("\n");
 
   const waHref = buildWhatsAppUrl(message, REF);
-  const mailHref = "mailto:studios.jaipur@gmail.com?subject=" + encodeURIComponent("Stay enquiry" + (destName ? " – " + destName : "")) + "&body=" + encodeURIComponent(message);
+  const mailHref = "mailto:shivam@ritumbhara.com?subject=" + encodeURIComponent("Stay enquiry" + (destName ? " – " + destName : "")) + "&body=" + encodeURIComponent(message);
 
   const primary = "flex items-center justify-center min-h-[48px] w-full text-center font-semibold py-3 px-4 rounded-sm active:scale-[0.98] transition-[background-color,transform] duration-200 ease-snap";
 

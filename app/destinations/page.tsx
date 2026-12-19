@@ -11,7 +11,7 @@ import type { Faq } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import FaqSection from "@/components/FaqSection";
 import StayFinder from "@/components/StayFinder";
-import { getHostexPhotos } from "@/lib/hostex-server";
+import { getHostexCardExtras } from "@/lib/hostex-server";
 
 const destinationsTitle = "Stays in Jaipur, Alwar & Sariska";
 const destinationsDescription = "Studios, serviced apartments and a villa managed by Ritumbhara in Jaipur, Alwar and Sariska, Rajasthan.";
@@ -68,7 +68,8 @@ function destinationBlock(key: string, name: string, href: string, paragraphs: R
 
 export default async function DestinationsPage() {
     // Same Hostex photos as the /book page; each destination tile shows its first stay's photo.
-    const photos = await getHostexPhotos(properties);
+    const extras = await getHostexCardExtras(properties);
+    const photos = extras.photos;
     const tilePhoto = function (slug: string, fallback: string) {
         const p = properties.find(function (x) { return x.destinationSlug === slug && photos[x.slug]; });
         return p ? photos[p.slug] : fallback;
@@ -94,7 +95,7 @@ export default async function DestinationsPage() {
                                                                                                           );
                                                              })
                                                            ),
-                                   React.createElement(StayFinder, { photos: photos }),
+                                   React.createElement(StayFinder, { photos: photos, basePrices: extras.basePrices }),
                                    React.createElement("section", { className: "mt-14 lg:mt-20 pt-10 border-t border-line" },
                                                              React.createElement("h2", { className: "text-[1.75rem] leading-tight text-charcoal mb-2" }, "Choosing where to stay"),
                                                              React.createElement("p", { className: "text-charcoal-soft max-w-2xl mb-8 leading-relaxed" }, "Each destination suits a different kind of trip. Distances are approximate and match what is published on our destination and property pages."),

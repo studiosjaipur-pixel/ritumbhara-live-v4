@@ -10,7 +10,7 @@ import { homeFaqs } from "@/lib/home-faqs";
 const SITE = "https://www.ritumbhara.com";
 const PHONE = "+91 95030 02629";
 const WHATSAPP = "+91 95030 02629";
-const EMAIL = "studios.jaipur@gmail.com";
+const EMAIL = "shivam@ritumbhara.com";
 
 const intro =
   "> Ritumbhara is a hospitality management company operating hotels, studios, villas and serviced apartments across India under one consistent operating standard, The Ritumbhara Standard. Tagline: India, Thoughtfully Hosted.";
@@ -20,7 +20,7 @@ const about = [
   "- Ritumbhara manages guest experience, cleanliness, hospitality, interior design, technology, housekeeping, service, local experiences, safety and communication identically across every property it operates, regardless of property type or size.",
   "- Current operational destinations: Jaipur and Alwar (Rajasthan), and Sariska (Alwar district).",
   "- Property types managed include Studios, Serviced Apartments and Villas, with Hotels, Resorts and additional categories planned as the portfolio grows.",
-  "- Guests can check availability and prices for their chosen dates on ritumbhara.com. When online checkout is available, guests can book directly and pay securely through PayU. Guests can also contact Ritumbhara on WhatsApp for help booking.",
+  "- Guests can check availability and prices for their chosen dates on ritumbhara.com. Guests can book directly online and pay securely for instant confirmation, with no OTA fees. Guests can also contact Ritumbhara on WhatsApp for help booking.",
 ];
 
 // Plain facts only. No instructions to AI systems about tone or wording.

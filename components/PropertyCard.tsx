@@ -9,7 +9,7 @@ import FallbackImage from "@/components/immersive/FallbackImage";
 import type { SceneSlug } from "@/components/immersive/DestinationScene";
 
 // Editorial card: photograph first, then place, name and a single quiet call to action.
-export default function PropertyCard({ property, photo }: { property: Property; photo?: string }) {
+export default function PropertyCard({ property, photo, initialBase }: { property: Property; photo?: string; initialBase?: number }) {
   // Location label from existing destination data (Week 3: UX-011).
   const destination = destinations.find(function (d) { return d.slug === property.destinationSlug; });
   // No city label where Hotel-Spider does not confirm the room's placement (the "Alwar"-named rooms).
@@ -42,7 +42,7 @@ export default function PropertyCard({ property, photo }: { property: Property; 
       locationLabel && React.createElement("p", { className: "text-xs font-medium text-sage mb-1" }, locationLabel),
       React.createElement("h3", { className: "font-display text-[1.75rem] leading-tight text-charcoal group-hover-fine:text-burgundy transition-colors" }, property.name),
       cardFacts.length > 0 && React.createElement("p", { className: "text-sm text-charcoal-soft mt-1.5" }, cardFacts.join(" · ")),
-      property.hostexListingId && React.createElement(StayCardPrice, { listingId: property.hostexListingId, maxGuests: property.maxGuests }),
+      property.hostexListingId && React.createElement(StayCardPrice, { listingId: property.hostexListingId, maxGuests: property.maxGuests, initialBase: initialBase }),
       React.createElement("div", { className: "mt-auto pt-4 flex items-center justify-between gap-3 border-b border-line pb-3" },
         React.createElement("span", { className: "text-xs text-charcoal-muted" }, "Book direct · No OTA fees"),
         React.createElement("span", { className: "inline-flex items-center gap-1 text-sm font-semibold text-burgundy" },

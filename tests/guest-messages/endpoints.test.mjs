@@ -190,7 +190,7 @@ function ask(x, body) { return call(createGuestAskHandler(x.d), body); }
 test("ask: a known question is answered (contact needs no booking lookup)", async () => {
   const x = deps();
   const r = await ask(x, { question: "How can I contact you?" });
-  assert.deepEqual(r.body, { ok: true, outcome: "answered", intent: "contact", reply: "You can reach us on +91 95030 02629 or studios.jaipur@gmail.com." });
+  assert.deepEqual(r.body, { ok: true, outcome: "answered", intent: "contact", reply: "You can reach us on +91 95030 02629 or shivam@ritumbhara.com." });
   assert.equal(x.calls.length, 0, "no Intellistay call");
   assert.equal(x.sink.envelopes.length, 0);
 });

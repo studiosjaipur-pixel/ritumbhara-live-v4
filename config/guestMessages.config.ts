@@ -86,7 +86,7 @@ export const INTELLISTAY_ROOM_MAPPINGS: IntellistayRoomMapping[] = [
 // The published Ritumbhara contact details (footer, contact page and structured data use the same values).
 export const GUEST_CONTACT = {
   phoneDisplay: "+91 95030 02629",
-  email: "studios.jaipur@gmail.com",
+  email: "shivam@ritumbhara.com",
 };
 
 // ---------- Escalation ----------

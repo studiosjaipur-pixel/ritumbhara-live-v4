@@ -107,9 +107,9 @@ export default function ContactPage() {
                                               ),
                                     React.createElement(
                                                 "a",
-                                                { href: "mailto:studios.jaipur@gmail.com", className: cardClass + " sm:col-span-2" },
+                                                { href: "mailto:shivam@ritumbhara.com", className: cardClass + " sm:col-span-2" },
                                                 React.createElement("p", { className: labelClass }, "Email"),
-                                                React.createElement("span", { className: valueClass }, "studios.jaipur@gmail.com")
+                                                React.createElement("span", { className: valueClass }, "shivam@ritumbhara.com")
                                               ),
                                     // Business location as listed on the Hotel-Spider booking engine (UX-004). It has no street
                                     // line, so the map link searches the listed postcode area only. Property locations stay on
