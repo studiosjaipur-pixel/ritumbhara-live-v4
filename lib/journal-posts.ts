@@ -19,6 +19,106 @@ export interface JournalPost {
 }
 
 export const journalPosts: JournalPost[] = [
+  // Studio 1212 cover from the live /book card and the property's booking gallery.
+  {
+    "slug": "amrapali-museum-johari-bazaar-jaipur",
+    "title": "Amrapali Museum and Johari Bazaar in Half a Day",
+    "metaDescription": "Plan a half-day in Jaipur around Amrapali Museum and Johari Bazaar, with museum hours, a lunch stop, transport tips and a stay option in Jeerota.",
+    "excerpt": "Look closely at an anklet at Amrapali Museum, then see what details you recognise in the jewellers’ windows of Johari Bazaar.",
+    "destinationTag": "Jaipur",
+    "publishedAt": "2026-12-19",
+    "readingMinutes": 4,
+    "heroImage": "/journal/studio-1212-amrapali-guide.webp",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "Start at Amrapali Museum in C-Scheme, then spend the afternoon in Johari Bazaar. Allow about an hour at the museum and leave another hour for the market, with time for lunch and the ride between them. The two stops make a good half-day if you like jewellery, textiles or simply finding out how things are made. Pick a day from Monday to Saturday. The museum is closed on Sundays."
+      },
+      {
+        "type": "heading",
+        "text": "Start with an anklet at Amrapali Museum"
+      },
+      {
+        "type": "paragraph",
+        "text": "The museum is at K-14/B, Ashok Marg, near Panch Batti. Its posted hours are 11 am to 6 pm, Monday to Saturday. Buy your ticket at the counter. The ticket includes a 45-minute audio guide in English or Hindi. Check the museum’s visitor page before setting out on a public holiday, and ask ahead about step-free access if anyone in your group needs it."
+      },
+      {
+        "type": "paragraph",
+        "text": "Give yourself one thing to look for. Start with an anklet and see how it bends, closes or makes room for the foot to move. Then look for a bracelet or armlet and compare the way it fastens. The museum’s collection includes ornaments from different parts of India, so read the labels for where each piece comes from and how it was worn. The museum asks visitors to keep cameras away inside. Pick one detail to describe to your travelling companion when you get outside."
+      },
+      {
+        "type": "heading",
+        "text": "Go to Johari Bazaar for lunch and a look around If you are travelling with children, give them a few minutes to choose their favourite piece before you leave."
+      },
+      {
+        "type": "paragraph",
+        "text": "Take an auto-rickshaw or cab to Badi Chaupar, then continue on foot into Johari Bazaar. This is a jewellery market in Jaipur’s walled city. For a meal, stop at the Johari Bazaar branch of Laxmi Misthan Bhandar. Rajasthan Tourism singles out its green pea kachori and ghewar, a crisp, syrupy disc. Ask what is available that day and split a sweet if you’ve already had lunch."
+      },
+      {
+        "type": "paragraph",
+        "text": "On the market walk, look for one fastening or pattern you remember from the museum. That small errand gives you a reason to pause at a window even if you’re browsing. If you’re carrying purchases or someone in your group tires easily, finish the visit on the main bazaar road and pick a clear landmark for the ride back. Badi Chaupar is also a Jaipur Metro station. If you’re heading to Jaipur Junction, the metro line serves Railway Station as well."
+      },
+      {
+        "type": "heading",
+        "text": "Adjust the order for heat or rain"
+      },
+      {
+        "type": "list",
+        "items": [
+          "On a cooler winter day, start at the museum when it opens and give yourself time to browse the bazaar after lunch.",
+          "In the hotter months, aim for the museum and a seated lunch around midday. Leave the outdoor browsing for later, or shorten it if the heat makes the walk uncomfortable.",
+          "During the monsoon, keep the museum as your fixed stop. If it’s raining hard at lunch, make the bazaar optional and leave time to arrange a ride."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "If Sunday is your only day in Jaipur, keep the bazaar and check the hours of any shop you especially want to visit. If you have a second day, hold the museum for Monday and use Sunday for another outing."
+      },
+      {
+        "type": "heading",
+        "text": "Choose a Jaipur base around the rest of your trip"
+      },
+      {
+        "type": "paragraph",
+        "text": "For several days of walled-city sightseeing, a central base can make it easier to return to your room between outings. If your plans also take you to south Jaipur, Studio 1212 in Jeerota is a studio for two with a kitchenette. The cover photo shows the studio’s bed and kitchenette. Before choosing it for this itinerary, check the drive to Ashok Marg around your intended departure time and allow some margin for city traffic."
+      }
+    ],
+    "relatedDestinationSlugs": [
+      "jaipur"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/properties/studio-1212#book",
+        "label": "Check dates and book Studio 1212 in Jaipur"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://www.amrapalimuseum.com/visit-us/",
+        "label": "Amrapali Museum address and visitor hours"
+      },
+      {
+        "href": "https://www.amrapalimuseum.com/faq/",
+        "label": "Amrapali Museum tickets, audio guide and photography rules"
+      },
+      {
+        "href": "https://www.amrapalimuseum.com/collection-listing/",
+        "label": "Amrapali Museum collection"
+      },
+      {
+        "href": "https://www.tourism.rajasthan.gov.in/content/dam/rajasthan-tourism/english/pdf/GITB-2024.pdf#page=16",
+        "label": "Rajasthan Tourism on Johari Bazaar and local food"
+      },
+      {
+        "href": "https://transport.rajasthan.gov.in/content/transportportal/en/metro/PassengerInformation/MetroStations.html",
+        "label": "Jaipur Metro station list"
+      },
+      {
+        "href": "https://www.tourism.rajasthan.gov.in/best-time-to-visit.html",
+        "label": "Rajasthan Tourism seasons guide"
+      }
+    ]
+  },
   {
     "slug": "holiday-rental-laundry-guide-for-hosts",
     "title": "What Guests Need to Know About Laundry",
