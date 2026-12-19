@@ -24,7 +24,7 @@ if (typeof window !== "undefined") {
 
 import { createHmac, randomBytes, randomInt, timingSafeEqual } from "crypto";
 import { cookies } from "next/headers";
-import { createUpstashClient, RedisClient } from "@/lib/whatsapp-bot/upstash";
+import { createUpstashClient, normalizeUpstashRestUrl, RedisClient } from "@/lib/whatsapp-bot/upstash";
 import { memberEmailConfigMissing, sendMemberOtpEmail } from "@/lib/member-email";
 import { memberIdForEmail, normaliseEmail } from "@/lib/member-identity";
 
@@ -51,7 +51,7 @@ export function membersConfigMissing(): string[] {
   const missing: string[] = [];
   if (env("MEMBERS_ENABLED") !== "true") missing.push("MEMBERS_ENABLED=true");
   if (env("MEMBER_SESSION_SECRET").length < 32) missing.push("MEMBER_SESSION_SECRET (32+ random characters)");
-  if (!env("UPSTASH_REDIS_REST_URL")) missing.push("UPSTASH_REDIS_REST_URL");
+  if (!normalizeUpstashRestUrl(env("UPSTASH_REDIS_REST_URL"))) missing.push("UPSTASH_REDIS_REST_URL (https REST URL)");
   if (!env("UPSTASH_REDIS_REST_TOKEN")) missing.push("UPSTASH_REDIS_REST_TOKEN");
   for (const item of memberEmailConfigMissing()) missing.push(item);
   return missing;

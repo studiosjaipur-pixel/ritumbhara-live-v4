@@ -33,8 +33,37 @@ export interface UpstashClientOptions {
 
 const DEFAULT_TIMEOUT_MS = 2500;
 
+// Env values are often pasted in the wrong shape: the redis:// connection
+// string instead of the REST URL, a bare host, surrounding quotes, or http.
+// Normalise all of those to the https REST origin. Returns "" when the value
+// cannot be a REST endpoint at all, so callers can fail closed.
+export function normalizeUpstashRestUrl(raw: string): string {
+  const v = String(raw || "").trim().replace(/^["']+|["']+$/g, "").trim();
+  if (!v) return "";
+  try {
+    const u = new URL(v);
+    if (u.protocol === "redis:" || u.protocol === "rediss:") {
+      return u.hostname ? "https://" + u.hostname : "";
+    }
+    if (u.protocol === "https:" || u.protocol === "http:") {
+      return u.hostname ? "https://" + u.host : "";
+    }
+    return "";
+  } catch {
+    return /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(v) ? "https://" + v : "";
+  }
+}
+
+function fetchFailureReason(err: unknown): string {
+  if (err instanceof Error && err.name === "AbortError") return "timeout";
+  const cause = (err as { cause?: { code?: unknown } } | null)?.cause;
+  const code = cause && typeof cause.code === "string" ? cause.code : "";
+  // Short codes only (ENOTFOUND, ECONNRESET, ...): never the URL or token.
+  return code && /^[A-Z_]+$/.test(code) ? "network_" + code : "network";
+}
+
 export function createUpstashClient(options: UpstashClientOptions): RedisClient {
-  const base = options.url.replace(/\/+$/, "");
+  const base = normalizeUpstashRestUrl(options.url);
   const token = options.token;
   const timeoutMs = options.timeoutMs || DEFAULT_TIMEOUT_MS;
   const doFetch = options.fetchImpl || fetch;
@@ -42,6 +71,7 @@ export function createUpstashClient(options: UpstashClientOptions): RedisClient 
   async function post(path: string, body: unknown): Promise<unknown> {
     const controller = new AbortController();
     const timer = setTimeout(function () { controller.abort(); }, timeoutMs);
+    if (!base) throw new RedisUnavailableError("bad_url");
     let res: Response;
     try {
       res = await doFetch(base + path, {
@@ -52,7 +82,7 @@ export function createUpstashClient(options: UpstashClientOptions): RedisClient 
         cache: "no-store",
       });
     } catch (err) {
-      throw new RedisUnavailableError(err instanceof Error && err.name === "AbortError" ? "timeout" : "network");
+      throw new RedisUnavailableError(fetchFailureReason(err));
     } finally {
       clearTimeout(timer);
     }
