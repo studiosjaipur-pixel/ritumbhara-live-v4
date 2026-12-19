@@ -22,6 +22,7 @@ const navLinks: { href: string; label: string; wideOnly?: boolean }[] = [
   { href: "/about", label: "Our Story" },
   { href: "/ai", label: "Ritumbhara AI" },
   { href: "/contact", label: "Contact" },
+  { href: "/member", label: "Member Points", wideOnly: true },
 ];
 
 export default function Navbar() {

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { quoteForCheckout, payuEnabled } from "@/lib/checkout";
 import { payuConfig, requestHash, newTxnId, sign, PayuRequest } from "@/lib/payu";
 import { cleanGuests, isCheckoutId, uploadGuestFile } from "@/lib/guest-ids";
+import { currentMember, membersReady, memberIdForPhone, normalisePhone, releasePoints, reservePoints } from "@/lib/members";
 
 export const dynamic = "force-dynamic";
 
@@ -32,12 +33,35 @@ export async function POST(req: Request) {
 
   const origin = (process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin).replace(/\/$/, "");
   const txnid = newTxnId();
-  const amount = q.total.toFixed(2);
+  // Member points: the discount is decided here, never by the browser. The
+  // member must be logged in and the checkout phone must be their number.
+  let redeem = Math.max(0, Math.floor(Number(b.redeemPoints) || 0));
+  let memberId = "";
+  if (membersReady()) {
+    const sessionMember = await currentMember();
+    const phoneNormalised = normalisePhone(phone);
+    if (sessionMember && phoneNormalised && sessionMember.id === memberIdForPhone(phoneNormalised)) memberId = sessionMember.id;
+  }
+  if (redeem > 0) {
+    if (!membersReady()) return NextResponse.json({ error: "Member points are not switched on yet." }, { status: 503 });
+    const member = await currentMember();
+    const checkoutPhone = normalisePhone(phone);
+    if (!member || !checkoutPhone || member.id !== memberIdForPhone(checkoutPhone)) {
+      return NextResponse.json({ error: "Please log in as a member with this mobile number to use points." }, { status: 401 });
+    }
+    redeem = Math.min(redeem, Math.floor(q.total) - 1);
+    if (redeem <= 0) return NextResponse.json({ error: "Points cannot cover the full amount. At least ₹1 must be paid online." }, { status: 400 });
+    memberId = member.id;
+    const reserved = await reservePoints(memberId, txnid, redeem).catch(function () { return false; });
+    if (!reserved) return NextResponse.json({ error: "Those points are not available. Please reload checkout and try again." }, { status: 409 });
+  }
+  const payable = q.total - redeem;
+  const amount = payable.toFixed(2);
   const pr: PayuRequest = {
     txnid: txnid,
     amount: amount,
     // "<slug>:<checkoutId>" so the return step can link the booking to its guest IDs.
-    productinfo: q.property.slug + ":" + checkoutId,
+    productinfo: q.property.slug + ":" + checkoutId + (memberId ? ":" + redeem + ":" + memberId : ""),
     firstname: name,
     email: email,
     phone: phone,
@@ -45,7 +69,7 @@ export async function POST(req: Request) {
     udf2: q.checkIn,
     udf3: q.checkOut,
     udf4: String(q.adults),
-    udf5: sign([txnid, amount, q.listingId, q.checkIn, q.checkOut, q.adults].join("|")),
+    udf5: sign([txnid, amount, q.listingId, q.checkIn, q.checkOut, q.adults, redeem, memberId].join("|")),
   };
   const fields: Record<string, string> = {
     key: cfg.key,
@@ -76,6 +100,8 @@ export async function POST(req: Request) {
       checkOut: q.checkOut,
       guestsCount: q.adults,
       amount: amount,
+      stayTotal: q.total,
+      pointsRedeemed: redeem,
       bookedBy: { name: name, email: email, phone: phone },
       acceptedTermsOfStay: true,
       idConsent: true,
@@ -83,6 +109,7 @@ export async function POST(req: Request) {
     };
     await uploadGuestFile("web/" + checkoutId + "/booking-" + txnid + ".json", JSON.stringify(record, null, 2), "application/json");
   } catch (e) {
+    if (memberId && redeem > 0) await releasePoints(memberId, txnid);
     console.error("[payu] guest record not saved", txnid, checkoutId, e);
     return NextResponse.json({ error: "We couldn't save the guest IDs. Please try again." }, { status: 502 });
   }

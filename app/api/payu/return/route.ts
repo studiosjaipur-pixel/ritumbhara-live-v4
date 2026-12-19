@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { payuConfig, responseHashOk, verifyWithPayu, sign } from "@/lib/payu";
 import { createPaidReservation, hostexApiReady } from "@/lib/hostex-api";
 import { properties } from "@/config/properties.config";
+import { earnPendingPoints, finaliseBookingPoints, membersReady, releasePoints } from "@/lib/members";
 
 export const dynamic = "force-dynamic";
 
@@ -20,8 +21,11 @@ export async function POST(req: Request) {
   form.forEach(function (v, k) { p[k] = String(v); });
   const txnid = p.txnid || "";
   // productinfo is "<slug>:<checkoutId>" (older payments: just the slug).
-  const slug = (p.productinfo || "").split(":")[0];
-  const checkoutId = (p.productinfo || "").split(":")[1] || "";
+  const infoParts = (p.productinfo || "").split(":");
+  const slug = infoParts[0];
+  const checkoutId = infoParts[1] || "";
+  const redeem = Math.max(0, Math.floor(Number(infoParts[2]) || 0));
+  const memberId = /^[a-f0-9]{32}$/.test(infoParts[3] || "") ? infoParts[3] : "";
   const back = { stay: slug, in: p.udf2 || "", out: p.udf3 || "", g: p.udf4 || "" };
 
   if (!cfg.ready || !responseHashOk(p, cfg.key, cfg.salt)) {
@@ -29,10 +33,13 @@ export async function POST(req: Request) {
     return go(req, "/booking/failed", { ...back, r: "verify" });
   }
   if (p.status !== "success") {
+    if (memberId && redeem > 0) await releasePoints(memberId, txnid);
     console.log("[payu] not paid", txnid, p.status, p.error_Message || p.field9 || "");
     return go(req, "/booking/failed", { ...back, r: p.status === "userCancelled" ? "cancelled" : "failed" });
   }
-  const signed = sign([txnid, p.amount, p.udf1, p.udf2, p.udf3, p.udf4].join("|"));
+  const signedNew = sign([txnid, p.amount, p.udf1, p.udf2, p.udf3, p.udf4, redeem, memberId].join("|"));
+  const signedOld = sign([txnid, p.amount, p.udf1, p.udf2, p.udf3, p.udf4].join("|"));
+  const signed = redeem > 0 ? signedNew : (signedNew === p.udf5 ? signedNew : signedOld);
   const v = await verifyWithPayu(txnid);
   if (signed !== p.udf5 || !v.ok || Number(v.amount) !== Number(p.amount)) {
     console.error("[payu] verify failed", txnid, { sigOk: signed === p.udf5, v: v });
@@ -40,6 +47,19 @@ export async function POST(req: Request) {
   }
 
   const amount = Number(p.amount);
+  // Points settle only now: PayU hash, PayU verify API and our signature have
+  // all passed. Idempotent by txnid, so a repeated return cannot double count.
+  if (membersReady()) {
+    try {
+      if (memberId) {
+        await finaliseBookingPoints({ memberId: memberId, txnid: txnid, paidAmount: amount, redeemedPoints: redeem, stay: slug });
+      } else {
+        await earnPendingPoints(p.phone || "", txnid, amount, slug);
+      }
+    } catch (e) {
+      console.error("[member] points settle failed", txnid, e instanceof Error ? e.message : "unknown");
+    }
+  }
   const done: Record<string, string> = { stay: slug, in: p.udf2, out: p.udf3, g: p.udf4, a: p.amount, t: txnid };
   const property = properties.find(function (x) { return x.slug === slug; });
   try {
@@ -54,7 +74,7 @@ export async function POST(req: Request) {
       email: p.email,
       phone: p.phone,
       amount: amount,
-      remarks: "Website booking (" + (property ? property.name : slug) + "). Paid in full online via PayU. txnid " + txnid + ", PayU id " + (v.mihpayid || p.mihpayid || "") + (checkoutId ? ". Guest IDs + accepted Terms of Stay: Supabase guest-ids/web/" + checkoutId : ""),
+      remarks: "Website booking (" + (property ? property.name : slug) + "). Paid online via PayU" + (redeem > 0 ? " after " + redeem + " member points (Rs " + redeem + " off)" : "") + ". txnid " + txnid + ", PayU id " + (v.mihpayid || p.mihpayid || "") + (checkoutId ? ". Guest IDs + accepted Terms of Stay: Supabase guest-ids/web/" + checkoutId : ""),
     });
     done.c = r.code;
     console.log("[payu] booked", txnid, r.code, r.status);

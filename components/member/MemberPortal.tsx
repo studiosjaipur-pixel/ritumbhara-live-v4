@@ -1,0 +1,150 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+interface MemberState {
+  ready: boolean;
+  member: { name: string; phoneLast4: string } | null;
+  points?: { balance: number; reserved: number; available: number };
+  history?: Array<{ earned?: number; redeemed?: number; paidAmount?: number; stay?: string; at?: string; type?: string }>;
+}
+
+export default function MemberPortal() {
+  const [state, setState] = useState<MemberState | null>(null);
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [code, setCode] = useState("");
+  const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+
+  useEffect(function () {
+    fetch("/api/member", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(setState)
+      .catch(function () { setState({ ready: false, member: null }); });
+  }, []);
+
+  async function post(body: Record<string, string>) {
+    const res = await fetch("/api/member", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const j = await res.json();
+    if (!res.ok) throw new Error(j.error || "Something went wrong. Please try again.");
+    return j;
+  }
+
+  async function requestCode(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true); setError(""); setNotice("");
+    try {
+      await post({ action: "request-otp", phone: phone });
+      setSent(true);
+      setNotice("We sent a 6 digit code on WhatsApp.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not send the code.");
+    } finally { setBusy(false); }
+  }
+
+  async function verify(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true); setError("");
+    try {
+      const j = await post({ action: "verify-otp", phone: phone, code: code, name: name });
+      setState({ ready: true, member: j.member, points: j.points, history: j.history });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not log in.");
+    } finally { setBusy(false); }
+  }
+
+  async function logout() {
+    await post({ action: "logout" }).catch(function () { return null; });
+    setState({ ready: true, member: null });
+    setSent(false); setCode("");
+  }
+
+  const input = "w-full rounded-lg border border-charcoal/20 bg-white px-4 py-3 text-base text-charcoal focus:outline-none focus:ring-2 focus:ring-burgundy/40";
+
+  if (!state) return <p className="text-charcoal-soft">Loading your member account…</p>;
+
+  if (!state.ready) {
+    return (
+      <div className="rounded-2xl border border-charcoal/10 bg-white p-6 space-y-3">
+        <h2 className="text-2xl text-charcoal font-display">Member points are launching soon</h2>
+        <p className="text-charcoal-soft">Soon every direct booking will earn points worth 10% of what you pay. 100 points will mean ₹100 off your next stay.</p>
+        <Link href="/book" className="inline-block rounded-full bg-burgundy px-6 py-3 font-semibold text-white">Book a stay</Link>
+      </div>
+    );
+  }
+
+  if (state.member) {
+    const available = state.points ? state.points.available : 0;
+    return (
+      <div className="space-y-6">
+        <div className="rounded-2xl border border-charcoal/10 bg-white p-6">
+          <p className="text-sm text-charcoal-soft">{"Welcome" + (state.member.name ? ", " + state.member.name : "") + " · mobile ending " + state.member.phoneLast4}</p>
+          <p className="mt-3 text-5xl text-charcoal font-display">{available.toLocaleString("en-IN")} pts</p>
+          <p className="mt-2 text-charcoal-soft">{"That is ₹" + available.toLocaleString("en-IN") + " off your next direct booking. You earn 10% back in points on every paid direct booking."}</p>
+          {state.points && state.points.reserved > 0 ? <p className="mt-2 text-sm text-charcoal-soft">{state.points.reserved + " points are reserved for a payment in progress."}</p> : null}
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link href="/book" className="rounded-full bg-burgundy px-6 py-3 font-semibold text-white">Book and use points</Link>
+            <button type="button" onClick={logout} className="rounded-full border border-charcoal/20 px-6 py-3 font-semibold text-charcoal">Log out</button>
+          </div>
+        </div>
+        {state.history && state.history.length ? (
+          <div className="rounded-2xl border border-charcoal/10 bg-white p-6">
+            <h2 className="text-xl text-charcoal font-display mb-4">Points history</h2>
+            <ul className="divide-y divide-charcoal/10 text-sm">
+              {state.history.map(function (h, i) {
+                return (
+                  <li key={i} className="py-3 flex justify-between gap-4">
+                    <span className="text-charcoal-soft">{h.type === "claimed" ? "Points claimed from an earlier booking" : "Direct booking" + (h.paidAmount ? " · ₹" + Number(h.paidAmount).toLocaleString("en-IN") + " paid" : "")}</span>
+                    <span className="text-charcoal font-medium whitespace-nowrap">
+                      {h.redeemed ? "-" + h.redeemed + " pts · " : ""}{h.earned ? "+" + h.earned + " pts" : ""}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+
+  return (
+    <div className="rounded-2xl border border-charcoal/10 bg-white p-6">
+      <h2 className="text-2xl text-charcoal font-display mb-2">Log in with WhatsApp</h2>
+      <p className="text-charcoal-soft mb-5">Use the same mobile number you book with. Earn 10% back in points on every paid direct booking. 1 point = ₹1 off your next stay.</p>
+      {!sent ? (
+        <form onSubmit={requestCode} className="space-y-4">
+          <div>
+            <label htmlFor="member-name" className="block text-sm font-medium text-charcoal mb-1">Your name</label>
+            <input id="member-name" className={input} autoComplete="name" value={name} onChange={function (e) { setName(e.target.value); }} />
+          </div>
+          <div>
+            <label htmlFor="member-phone" className="block text-sm font-medium text-charcoal mb-1">Mobile (WhatsApp)</label>
+            <input id="member-phone" className={input} autoComplete="tel" inputMode="numeric" placeholder="10 digit number" required value={phone} onChange={function (e) { setPhone(e.target.value); }} />
+          </div>
+          {error ? <p role="alert" className="text-sm text-burgundy font-medium">{error}</p> : null}
+          <button type="submit" disabled={busy} className="w-full rounded-full bg-burgundy px-6 py-4 font-semibold text-white disabled:opacity-70">{busy ? "Sending code…" : "Send WhatsApp code"}</button>
+        </form>
+      ) : (
+        <form onSubmit={verify} className="space-y-4">
+          {notice ? <p className="text-sm text-charcoal-soft">{notice}</p> : null}
+          <div>
+            <label htmlFor="member-code" className="block text-sm font-medium text-charcoal mb-1">6 digit code</label>
+            <input id="member-code" className={input} autoComplete="one-time-code" inputMode="numeric" maxLength={6} required value={code} onChange={function (e) { setCode(e.target.value.replace(/\D/g, "")); }} />
+          </div>
+          {error ? <p role="alert" className="text-sm text-burgundy font-medium">{error}</p> : null}
+          <button type="submit" disabled={busy} className="w-full rounded-full bg-burgundy px-6 py-4 font-semibold text-white disabled:opacity-70">{busy ? "Checking…" : "Log in and see my points"}</button>
+          <button type="button" onClick={function () { setSent(false); setCode(""); setError(""); }} className="text-sm underline text-charcoal-soft">Use a different number</button>
+        </form>
+      )}
+    </div>
+  );
+}
