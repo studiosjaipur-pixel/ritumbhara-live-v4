@@ -8,56 +8,53 @@ do not earn points.
 
 ## How it works
 
-- Login at `/member` with the mobile number used for booking. A 6 digit code
-  is sent on WhatsApp through an approved Meta template. No password.
-- Guests who book before joining still earn. Points wait against their mobile
-  number and are claimed only after that number passes OTP verification.
-- At checkout a logged in member can redeem points. The server checks the
-  live balance and reserves points atomically in Upstash Redis when payment
+- Wallet identity is the **booking email address**. Login at `/member` with
+  that email; a 6 digit code is sent by email through Resend. No password,
+  no Meta/WhatsApp template.
+- Guests who book before joining still earn. Points wait against the hash of
+  their booking email and are claimed only after that inbox passes OTP
+  verification. Knowing a guest's mobile number cannot claim or spend them.
+- At payment start the server signs the earn target (email hash) and mode
+  into the PayU booking details: `m` for a logged in member with the same
+  email, `p` for pending points to be claimed by email OTP later. The return
+  step trusts that mode only when our signature covering it verifies.
+- At checkout a logged in member can redeem points only when the checkout
+  email matches their verified member email. The server checks the live
+  balance and reserves points atomically in Upstash Redis when payment
   starts, so the same points cannot be spent twice.
 - Points are debited and new points credited only after the PayU return hash,
   PayU verify API, and our signed booking details all pass. Settlement is
   idempotent by transaction id.
 - Verified payment failure releases the reservation. Abandoned reservations
   expire after 2 hours. At least ₹1 must still be paid online.
-- Balances and history are server side only. The browser never sets a balance
-  or discount amount.
+- OTPs expire in 10 minutes, allow 5 tries, and are rate limited per email
+  and per IP. Only the code hash is stored. Balances and history are server
+  side only; the browser never sets a balance or discount amount.
+- Member profiles store a masked email only. Redis keys use the email hash,
+  never the raw address.
 
 ## Switch on (exact steps)
 
-Login cannot be switched on from code alone. It needs one approved Meta
-template plus Vercel Production env. Until every item below is set and the
-site is redeployed, `/member` shows launching soon, checkout shows no points
-controls, and the existing PayU flow is unchanged. That fail-closed state is
-intentional: never fake a balance or accept an unverified login.
+Checked 19 Dec 2026: Vercel Production for `ritumbhara-live-v4` has Upstash
+Redis env, but **no email sender env** (no Resend/SMTP keys) and no member
+env. Login therefore stays fail-closed until the steps below are done. Do
+not switch on with an unverified sending domain: OTP mail will land in spam
+or be rejected.
 
-### 1. Meta WhatsApp authentication template
+### 1. Resend sending domain
 
-In Meta Business Suite / WhatsApp Manager for the Ritumbhara WhatsApp
-Business Account:
-
-1. Open **WhatsApp Manager > Message templates > Create template**.
-2. Category: **Authentication**. Button: **Copy code** (not one-tap or
-   zero-tap; those need an Android app handshake).
-3. Name: `ritumbhara_member_otp`. Language: English (`en`), or note the exact
-   language code you choose for `MEMBER_OTP_TEMPLATE_LANG`.
-4. Turn on the security recommendation. Set code expiry to **10 minutes**
-   to match the server OTP lifetime.
-5. Submit and wait until the template status is **Approved**. A utility or
-   marketing template with the code in the body is not a substitute: Meta
-   requires authentication templates for one-time passcodes, and this code
-   sends the code in both the body and the copy-code button parameter.
-
-The sending number also needs a permanent/system-user token with WhatsApp
-messaging permission for that phone number ID. Do not paste the token into
-chat, git, or this document.
+1. Create/open the Resend account for Ritumbhara and add the domain
+   `ritumbhara.com` (or a subdomain such as `mail.ritumbhara.com`).
+2. Add the DNS records Resend shows (SPF/DKIM, and DMARC if not present) at
+   the domain's DNS host and wait until Resend shows the domain **Verified**.
+3. Create a Resend API key with sending permission. Do not paste it into
+   chat, git, or this document.
 
 ### 2. Vercel Production environment
 
-In Vercel: **ritumbhara project > Settings > Environment Variables >
-Production**. Confirm these existing values are present (names only here):
-`UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`,
-`META_WA_ACCESS_TOKEN`, `META_WA_PHONE_NUMBER_ID`.
+In Vercel: **ritumbhara-live-v4 > Settings > Environment Variables >
+Production**. Confirm `UPSTASH_REDIS_REST_URL` and
+`UPSTASH_REDIS_REST_TOKEN` are present (they were on 19 Dec 2026).
 
 Add:
 
@@ -65,45 +62,38 @@ Add:
 - `MEMBER_SESSION_SECRET=` a fresh random value of at least 32 characters
   (for example generated locally with `openssl rand -hex 32`). Store it only
   in Vercel. Changing it later logs members out and invalidates pending OTPs.
-- `MEMBER_OTP_TEMPLATE_NAME=ritumbhara_member_otp` (or the exact approved
-  template name from step 1)
-- `MEMBER_OTP_TEMPLATE_LANG=en` (or the exact approved language code)
+- `RESEND_API_KEY=` the Resend sending key from step 1.
+- `MEMBER_EMAIL_FROM=Ritumbhara <members@ritumbhara.com>` using an address
+  on the verified domain/subdomain.
 
 Then redeploy Production. Env changes do not apply to an already-running
-deployment.
+deployment. No Meta WhatsApp token, phone number ID, or template is needed
+for member login.
 
 ### 3. Verify before announcing
 
 1. Open `https://www.ritumbhara.com/api/member`. It must return
    `{"ready":true,"member":null}` before login. If `ready` is false, one of
    the env items above is missing or malformed in Production.
-2. Log in at `/member` with a team mobile number. Confirm the WhatsApp code
-   arrives, the copy-code button works, and login shows a balance.
+2. Log in at `/member` with a team email. Confirm the code arrives quickly,
+   is not in spam, and login shows a balance.
 3. If sending fails, check Vercel runtime logs for
-   `[member] WhatsApp OTP send failed` with Meta status/code only. Common
-   causes: template not approved, wrong template name/language, token lacks
-   permission for the phone number ID, or the number is not on WhatsApp.
-4. Do the test booking and redemption check under Before launch.
-
-### Why there is no email OTP fallback yet
-
-Points are earned against the booking mobile number, so an email code alone
-must never claim them: anyone who knew a guest's number could bind their own
-email and take the points. The repo also has no transactional email sender
-for guest OTPs (Apps Script mail is for team/lead notifications). A safe
-email option needs a separate design first: either bind an email only after
-WhatsApp verification, or move the wallet identity to the booking email with
-its own earn/redeem checks, plus a verified sending domain/provider in
-Vercel env. Do not add email login as a shortcut around the Meta template.
+   `[member] email OTP send failed` with provider status/reason only. Common
+   causes: domain not verified, from address not on the verified domain, or
+   a revoked API key.
+4. Do the test booking and redemption check under Before launch, using the
+   same email at checkout and member login. Also test that a different
+   checkout email cannot redeem the member's points.
 
 ## Before launch
 
 1. Complete Switch on steps 1 and 2 above.
 2. Verify `/api/member` returns ready true.
-3. Log in at `/member` with a test number and confirm the code arrives.
-4. Do the end to end test booking with real payment and refund. Confirm points
-   appear, then redeem a small number on a second test booking and confirm the
-   PayU amount, Hostex reservation remarks, and balance all match.
+3. Log in at `/member` with a test email and confirm the code arrives.
+4. Do the end to end test booking with real payment and refund. Confirm
+   points appear after email login, then redeem a small number on a second
+   test booking with the same email and confirm the PayU amount, Hostex
+   reservation remarks, and balance all match.
 5. Refunds and cancellations do not yet reverse points automatically. Until a
    refund webhook or admin adjustment exists, reverse points manually in Redis
    for a refunded booking, using the transaction id in the member history.

@@ -1,16 +1,17 @@
 // Ritumbhara member points. SERVER ONLY.
 //
-// Identity is the guest mobile number, verified by a WhatsApp OTP template.
+// Identity is the guest booking email, verified by an email OTP. Points are
+// earned against that same email, so proving control of the inbox is what
+// claims them. A mobile number alone never claims or spends points.
 // Points live in the existing Upstash Redis (server env only). Nothing here
 // trusts the browser for a balance, a discount, or an earn amount.
 //
 // Env gate (all required, otherwise members are off and checkout is unchanged):
 //   MEMBERS_ENABLED=true
 //   MEMBER_SESSION_SECRET=<at least 32 random characters>
-//   MEMBER_OTP_TEMPLATE_NAME=<approved Meta WhatsApp authentication/utility template, {{1}} = code>
-//   MEMBER_OTP_TEMPLATE_LANG=en (optional)
+//   RESEND_API_KEY=<Resend API key>
+//   MEMBER_EMAIL_FROM=Ritumbhara <members@ritumbhara.com> (verified domain)
 //   UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN (already used by the WhatsApp bot)
-//   META_WA_ACCESS_TOKEN / META_WA_PHONE_NUMBER_ID (already used for WhatsApp templates)
 //
 // Rules: earn floor(10% of amount actually paid) points after verified PayU
 // success. 1 point = Rs 1 off a future direct booking. Points are reserved
@@ -21,10 +22,13 @@ if (typeof window !== "undefined") {
   throw new Error("lib/members is server-only and must not be imported in browser code.");
 }
 
-import { createHash, createHmac, randomBytes, randomInt, timingSafeEqual } from "crypto";
+import { createHmac, randomBytes, randomInt, timingSafeEqual } from "crypto";
 import { cookies } from "next/headers";
 import { createUpstashClient, RedisClient } from "@/lib/whatsapp-bot/upstash";
-import { getMetaConfig, sendMetaTemplate } from "@/lib/meta/send";
+import { memberEmailConfigMissing, sendMemberOtpEmail } from "@/lib/member-email";
+import { memberIdForEmail, normaliseEmail } from "@/lib/member-identity";
+
+export { memberIdForEmail, normaliseEmail };
 
 export const MEMBER_COOKIE = "rb_member";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 30;
@@ -32,8 +36,8 @@ const OTP_TTL_SECONDS = 600;
 const RESERVATION_TTL_MS = 2 * 60 * 60 * 1000;
 
 export interface Member {
-  id: string; // sha256 of normalised phone, never the raw number as a key suffix in logs
-  phoneLast4: string;
+  id: string; // sha256 of normalised email, never the raw address as a key suffix in logs
+  emailMasked: string;
   name: string;
   createdAt: string;
 }
@@ -47,10 +51,9 @@ export function membersConfigMissing(): string[] {
   const missing: string[] = [];
   if (env("MEMBERS_ENABLED") !== "true") missing.push("MEMBERS_ENABLED=true");
   if (env("MEMBER_SESSION_SECRET").length < 32) missing.push("MEMBER_SESSION_SECRET (32+ random characters)");
-  if (!/^[a-z0-9_]{1,512}$/.test(env("MEMBER_OTP_TEMPLATE_NAME"))) missing.push("MEMBER_OTP_TEMPLATE_NAME (approved Meta authentication template)");
   if (!env("UPSTASH_REDIS_REST_URL")) missing.push("UPSTASH_REDIS_REST_URL");
   if (!env("UPSTASH_REDIS_REST_TOKEN")) missing.push("UPSTASH_REDIS_REST_TOKEN");
-  if (!getMetaConfig()) missing.push("META_WA_ACCESS_TOKEN and META_WA_PHONE_NUMBER_ID");
+  for (const item of memberEmailConfigMissing()) missing.push(item);
   return missing;
 }
 
@@ -66,15 +69,10 @@ function redis(): RedisClient {
   });
 }
 
-export function normalisePhone(raw: string): string {
-  const digits = String(raw || "").replace(/\D/g, "");
-  if (digits.length === 10) return "91" + digits;
-  if (digits.length === 12 && digits.startsWith("91")) return digits;
-  return "";
-}
-
-export function memberIdForPhone(phone: string): string {
-  return createHash("sha256").update("ritumbhara-member:" + phone).digest("hex").slice(0, 32);
+function maskEmail(email: string): string {
+  const at = email.indexOf("@");
+  if (at < 1) return "";
+  return email.slice(0, 1) + "***" + email.slice(at);
 }
 
 function hashSecret(value: string): string {
@@ -94,38 +92,34 @@ async function rateLimit(key: string, limit: number, windowSeconds: number): Pro
   return n <= limit;
 }
 
-export async function requestOtp(rawPhone: string, ip: string): Promise<{ ok: boolean; error?: string }> {
+export async function requestOtp(rawEmail: string, ip: string): Promise<{ ok: boolean; error?: string }> {
   if (!membersReady()) return { ok: false, error: "Member login is not switched on yet." };
-  const phone = normalisePhone(rawPhone);
-  if (!phone) return { ok: false, error: "Please enter a valid 10 digit mobile number." };
-  const id = memberIdForPhone(phone);
-  if (!(await rateLimit("member:otp:phone:" + id, 3, 3600))) return { ok: false, error: "Too many codes requested. Please try again in an hour." };
+  const email = normaliseEmail(rawEmail);
+  if (!email) return { ok: false, error: "Please enter a valid email address." };
+  const id = memberIdForEmail(email);
+  if (!(await rateLimit("member:otp:email:" + id, 3, 3600))) return { ok: false, error: "Too many codes requested. Please try again in an hour." };
   if (!(await rateLimit("member:otp:ip:" + hashSecret(ip).slice(0, 24), 10, 3600))) return { ok: false, error: "Too many codes requested. Please try again in an hour." };
   const code = String(randomInt(100000, 1000000));
   const r = redis();
-  await r.command(["SET", "member:otp:" + id, JSON.stringify({ hash: hashSecret(phone + ":" + code), attempts: 0 }), "EX", OTP_TTL_SECONDS]);
-  const cfg = getMetaConfig();
-  if (!cfg) return { ok: false, error: "Member login is not switched on yet." };
-  const sent = await sendMetaTemplate(cfg, {
-    to: "+" + phone,
-    name: env("MEMBER_OTP_TEMPLATE_NAME"),
-    language: env("MEMBER_OTP_TEMPLATE_LANG") || "en",
-    params: [code],
-    otpButtonCode: code,
+  await r.command(["SET", "member:otp:" + id, JSON.stringify({ hash: hashSecret(email + ":" + code), attempts: 0 }), "EX", OTP_TTL_SECONDS]);
+  const sent = await sendMemberOtpEmail({
+    to: email,
+    code: code,
+    idempotencyKey: "member-otp-" + hashSecret(email + ":" + code).slice(0, 40),
   });
   if (!sent.ok) {
-    console.error("[member] WhatsApp OTP send failed", { status: sent.status || null, code: sent.code || null, reason: sent.reason });
+    console.error("[member] email OTP send failed", { status: sent.status || null, reason: sent.reason });
     await r.command(["DEL", "member:otp:" + id]).catch(function () { return null; });
-    return { ok: false, error: "We could not send the WhatsApp code. Please check the number and try again." };
+    return { ok: false, error: "We could not send the email code. Please check the address and try again." };
   }
   return { ok: true };
 }
 
-export async function verifyOtp(rawPhone: string, code: string, name: string): Promise<{ ok: boolean; error?: string; member?: Member; session?: string }> {
+export async function verifyOtp(rawEmail: string, code: string, name: string): Promise<{ ok: boolean; error?: string; member?: Member; session?: string }> {
   if (!membersReady()) return { ok: false, error: "Member login is not switched on yet." };
-  const phone = normalisePhone(rawPhone);
-  if (!phone || !/^\d{6}$/.test(String(code || "").trim())) return { ok: false, error: "Please enter the 6 digit code." };
-  const id = memberIdForPhone(phone);
+  const email = normaliseEmail(rawEmail);
+  if (!email || !/^\d{6}$/.test(String(code || "").trim())) return { ok: false, error: "Please enter the 6 digit code." };
+  const id = memberIdForEmail(email);
   const r = redis();
   const raw = await r.command(["GET", "member:otp:" + id]);
   if (!raw) return { ok: false, error: "That code has expired. Please request a new one." };
@@ -135,7 +129,7 @@ export async function verifyOtp(rawPhone: string, code: string, name: string): P
     await r.command(["DEL", "member:otp:" + id]);
     return { ok: false, error: "Too many tries. Please request a new code." };
   }
-  if (!safeEqual(rec.hash, hashSecret(phone + ":" + String(code).trim()))) {
+  if (!safeEqual(rec.hash, hashSecret(email + ":" + String(code).trim()))) {
     rec.attempts += 1;
     await r.command(["SET", "member:otp:" + id, JSON.stringify(rec), "KEEPTTL"]);
     return { ok: false, error: "That code does not match. Please try again." };
@@ -154,7 +148,7 @@ export async function verifyOtp(rawPhone: string, code: string, name: string): P
   } else {
     member = {
       id: id,
-      phoneLast4: phone.slice(-4),
+      emailMasked: maskEmail(email),
       name: String(name || "").replace(/[<>\"&|]/g, "").trim().slice(0, 60),
       createdAt: new Date().toISOString(),
     };
@@ -329,8 +323,8 @@ export async function finaliseBookingPoints(args: {
   return { ok: Number(out[0]) >= 0, earned: earned, balance: Number(out[1] || 0) };
 }
 
-// Guests who book before joining still earn: points wait against their phone
-// hash and are claimed only after that number passes OTP verification.
+// Guests who book before joining still earn: points wait against their
+// booking email hash and are claimed only after that inbox passes OTP.
 const PENDING_LUA = `
 if redis.call('EXISTS', KEYS[2]) == 1 then return 0 end
 local earn = tonumber(ARGV[1])
@@ -339,12 +333,10 @@ redis.call('SET', KEYS[2], ARGV[2])
 return earn
 `;
 
-export async function earnPendingPoints(rawPhone: string, txnid: string, paidAmount: number, stay: string): Promise<number> {
+export async function earnPendingPointsForMember(memberId: string, txnid: string, paidAmount: number, stay: string): Promise<number> {
   const earned = Math.floor(Math.max(0, paidAmount) * 0.1);
-  if (!membersReady() || earned <= 0) return 0;
-  const phone = normalisePhone(rawPhone);
-  if (!phone) return 0;
-  const id = memberIdForPhone(phone);
+  if (!membersReady() || earned <= 0 || !/^[a-f0-9]{32}$/.test(memberId)) return 0;
+  const id = memberId;
   const record = JSON.stringify({ txnid: txnid, stay: stay, paidAmount: Math.round(paidAmount), redeemed: 0, earned: earned, at: new Date().toISOString() });
   const out = await redis().command([
     "EVAL", PENDING_LUA, 2,
@@ -377,3 +369,11 @@ async function claimPendingPoints(memberId: string): Promise<number> {
   return Number(out || 0);
 }
 
+
+// Legacy PayU returns (started before email identity) carry no signed member
+// id. Their pending points key off the booking email on the verified return.
+export async function earnPendingPoints(rawEmail: string, txnid: string, paidAmount: number, stay: string): Promise<number> {
+  const email = normaliseEmail(rawEmail);
+  if (!email) return 0;
+  return earnPendingPointsForMember(memberIdForEmail(email), txnid, paidAmount, stay);
+}

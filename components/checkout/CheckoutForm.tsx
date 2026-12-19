@@ -146,7 +146,7 @@ export default function CheckoutForm(props: Props) {
       {props.membersReady ? (
         <div className="rounded-xl border border-charcoal/10 bg-ivory/60 p-4">
           {props.memberPoints === null ? (
-            <p className="text-sm text-charcoal-soft">Member points: earn 10% back on this booking. <a href="/member" target="_blank" rel="noopener" className="underline font-semibold text-burgundy">Log in</a> before paying to use points you already have.</p>
+            <p className="text-sm text-charcoal-soft">Member points: earn 10% back on this booking with this email. <a href="/member" target="_blank" rel="noopener" className="underline font-semibold text-burgundy">Log in</a> with the same email before paying to use points you already have.</p>
           ) : maxRedeem > 0 ? (
             <div>
               <label htmlFor="co-redeem" className="block text-sm font-medium text-charcoal mb-1">Use member points (you have {props.memberPoints.toLocaleString("en-IN")} pts)</label>
