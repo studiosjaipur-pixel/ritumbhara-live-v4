@@ -41,11 +41,11 @@ export async function POST(req: Request) {
   try {
     if (action === "request-otp") {
       const ip = (req.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
-      const r = await requestOtp(String(b.phone || ""), ip);
+      const r = await requestOtp(String(b.email || ""), ip);
       return NextResponse.json(r, { status: r.ok ? 200 : 400 });
     }
     if (action === "verify-otp") {
-      const r = await verifyOtp(String(b.phone || ""), String(b.code || ""), String(b.name || ""));
+      const r = await verifyOtp(String(b.email || ""), String(b.code || ""), String(b.name || ""));
       if (!r.ok || !r.session || !r.member) return NextResponse.json({ ok: false, error: r.error || "Could not log in." }, { status: 400 });
       const summary = await pointsSummary(r.member.id);
       const history = await pointsHistory(r.member.id);
