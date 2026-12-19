@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 
 interface MemberState {
   ready: boolean;
-  member: { name: string; phoneLast4: string } | null;
+  member: { name: string; emailMasked: string } | null;
   points?: { balance: number; reserved: number; available: number };
   history?: Array<{ earned?: number; redeemed?: number; paidAmount?: number; stay?: string; at?: string; type?: string }>;
 }
@@ -13,7 +13,7 @@ interface MemberState {
 export default function MemberPortal() {
   const [state, setState] = useState<MemberState | null>(null);
   const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -42,9 +42,9 @@ export default function MemberPortal() {
     e.preventDefault();
     setBusy(true); setError(""); setNotice("");
     try {
-      await post({ action: "request-otp", phone: phone });
+      await post({ action: "request-otp", email: email });
       setSent(true);
-      setNotice("We sent a 6 digit code on WhatsApp.");
+      setNotice("We sent a 6 digit code to your email.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not send the code.");
     } finally { setBusy(false); }
@@ -54,7 +54,7 @@ export default function MemberPortal() {
     e.preventDefault();
     setBusy(true); setError("");
     try {
-      const j = await post({ action: "verify-otp", phone: phone, code: code, name: name });
+      const j = await post({ action: "verify-otp", email: email, code: code, name: name });
       setState({ ready: true, member: j.member, points: j.points, history: j.history });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not log in.");
@@ -86,7 +86,7 @@ export default function MemberPortal() {
     return (
       <div className="space-y-6">
         <div className="rounded-2xl border border-charcoal/10 bg-white p-5 sm:p-6">
-          <p className="text-sm text-charcoal-soft">{"Welcome" + (state.member.name ? ", " + state.member.name : "") + " · mobile ending " + state.member.phoneLast4}</p>
+          <p className="text-sm text-charcoal-soft">{"Welcome" + (state.member.name ? ", " + state.member.name : "") + " · " + state.member.emailMasked}</p>
           <p className="mt-3 break-words text-4xl text-charcoal font-display sm:text-5xl">{available.toLocaleString("en-IN")} pts</p>
           <p className="mt-2 text-charcoal-soft">{"That is ₹" + available.toLocaleString("en-IN") + " off your next direct booking. You earn 10% back in points on every paid direct booking."}</p>
           {state.points && state.points.reserved > 0 ? <p className="mt-2 text-sm text-charcoal-soft">{state.points.reserved + " points are reserved for a payment in progress."}</p> : null}
@@ -118,8 +118,8 @@ export default function MemberPortal() {
 
   return (
     <div className="rounded-2xl border border-charcoal/10 bg-white p-5 sm:p-6">
-      <h2 className="text-2xl text-charcoal font-display mb-2">Log in with WhatsApp</h2>
-      <p className="text-charcoal-soft mb-5">Use the same mobile number you book with. Earn 10% back in points on every paid direct booking. 1 point = ₹1 off your next stay.</p>
+      <h2 className="text-2xl text-charcoal font-display mb-2">Log in with email</h2>
+      <p className="text-charcoal-soft mb-5">Use the same email address you book with. Earn 10% back in points on every paid direct booking. 1 point = ₹1 off your next stay.</p>
       {!sent ? (
         <form onSubmit={requestCode} className="space-y-4">
           <div>
@@ -127,11 +127,11 @@ export default function MemberPortal() {
             <input id="member-name" className={input} autoComplete="name" value={name} onChange={function (e) { setName(e.target.value); }} />
           </div>
           <div>
-            <label htmlFor="member-phone" className="block text-sm font-medium text-charcoal mb-1">Mobile (WhatsApp)</label>
-            <input id="member-phone" className={input} autoComplete="tel" inputMode="numeric" placeholder="10 digit number" required value={phone} onChange={function (e) { setPhone(e.target.value); }} />
+            <label htmlFor="member-email" className="block text-sm font-medium text-charcoal mb-1">Email address</label>
+            <input id="member-email" type="email" className={input} autoComplete="email" inputMode="email" placeholder="you@example.com" required value={email} onChange={function (e) { setEmail(e.target.value); }} />
           </div>
           {error ? <p role="alert" className="text-sm text-burgundy font-medium">{error}</p> : null}
-          <button type="submit" disabled={busy} className="min-h-[52px] w-full rounded-full bg-burgundy px-5 py-4 text-center font-semibold text-white disabled:opacity-70 sm:px-6">{busy ? "Sending code…" : "Send WhatsApp code"}</button>
+          <button type="submit" disabled={busy} className="min-h-[52px] w-full rounded-full bg-burgundy px-5 py-4 text-center font-semibold text-white disabled:opacity-70 sm:px-6">{busy ? "Sending code…" : "Send email code"}</button>
         </form>
       ) : (
         <form onSubmit={verify} className="space-y-4">
@@ -142,7 +142,7 @@ export default function MemberPortal() {
           </div>
           {error ? <p role="alert" className="text-sm text-burgundy font-medium">{error}</p> : null}
           <button type="submit" disabled={busy} className="min-h-[52px] w-full rounded-full bg-burgundy px-5 py-4 text-center font-semibold text-white disabled:opacity-70 sm:px-6">{busy ? "Checking…" : "Log in and see my points"}</button>
-          <button type="button" onClick={function () { setSent(false); setCode(""); setError(""); }} className="text-sm underline text-charcoal-soft">Use a different number</button>
+          <button type="button" onClick={function () { setSent(false); setCode(""); setError(""); }} className="text-sm underline text-charcoal-soft">Use a different email</button>
         </form>
       )}
     </div>

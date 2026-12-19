@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { payuConfig, responseHashOk, verifyWithPayu, sign } from "@/lib/payu";
 import { createPaidReservation, hostexApiReady } from "@/lib/hostex-api";
 import { properties } from "@/config/properties.config";
-import { earnPendingPoints, finaliseBookingPoints, membersReady, releasePoints } from "@/lib/members";
+import { earnPendingPoints, earnPendingPointsForMember, finaliseBookingPoints, membersReady, releasePoints } from "@/lib/members";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +26,7 @@ export async function POST(req: Request) {
   const checkoutId = infoParts[1] || "";
   const redeem = Math.max(0, Math.floor(Number(infoParts[2]) || 0));
   const memberId = /^[a-f0-9]{32}$/.test(infoParts[3] || "") ? infoParts[3] : "";
+  const memberMode = infoParts[4] === "m" || infoParts[4] === "p" ? infoParts[4] : "";
   const back = { stay: slug, in: p.udf2 || "", out: p.udf3 || "", g: p.udf4 || "" };
 
   if (!cfg.ready || !responseHashOk(p, cfg.key, cfg.salt)) {
@@ -37,9 +38,15 @@ export async function POST(req: Request) {
     console.log("[payu] not paid", txnid, p.status, p.error_Message || p.field9 || "");
     return go(req, "/booking/failed", { ...back, r: p.status === "userCancelled" ? "cancelled" : "failed" });
   }
-  const signedNew = sign([txnid, p.amount, p.udf1, p.udf2, p.udf3, p.udf4, redeem, memberId].join("|"));
+  const signedNew = sign([txnid, p.amount, p.udf1, p.udf2, p.udf3, p.udf4, redeem, memberId, memberMode].join("|"));
+  const signedPrev = sign([txnid, p.amount, p.udf1, p.udf2, p.udf3, p.udf4, redeem, memberId].join("|"));
   const signedOld = sign([txnid, p.amount, p.udf1, p.udf2, p.udf3, p.udf4].join("|"));
-  const signed = redeem > 0 ? signedNew : (signedNew === p.udf5 ? signedNew : signedOld);
+  // A mode in productinfo is trusted only when the new signature covers it.
+  // Payments without a mode (members off, or legacy) accept their own
+  // signature formats; adding or removing a mode breaks every candidate.
+  const signed = memberMode
+    ? signedNew
+    : ([signedNew, signedPrev, signedOld].includes(p.udf5) ? p.udf5 : signedOld);
   const v = await verifyWithPayu(txnid);
   if (signed !== p.udf5 || !v.ok || Number(v.amount) !== Number(p.amount)) {
     console.error("[payu] verify failed", txnid, { sigOk: signed === p.udf5, v: v });
@@ -51,10 +58,12 @@ export async function POST(req: Request) {
   // all passed. Idempotent by txnid, so a repeated return cannot double count.
   if (membersReady()) {
     try {
-      if (memberId) {
+      if (memberId && memberMode === "p") {
+        await earnPendingPointsForMember(memberId, txnid, amount, slug);
+      } else if (memberId) {
         await finaliseBookingPoints({ memberId: memberId, txnid: txnid, paidAmount: amount, redeemedPoints: redeem, stay: slug });
       } else {
-        await earnPendingPoints(p.phone || "", txnid, amount, slug);
+        await earnPendingPoints(p.email || "", txnid, amount, slug);
       }
     } catch (e) {
       console.error("[member] points settle failed", txnid, e instanceof Error ? e.message : "unknown");

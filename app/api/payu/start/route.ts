@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { quoteForCheckout, payuEnabled } from "@/lib/checkout";
 import { payuConfig, requestHash, newTxnId, sign, PayuRequest } from "@/lib/payu";
 import { cleanGuests, isCheckoutId, uploadGuestFile } from "@/lib/guest-ids";
-import { currentMember, membersReady, memberIdForPhone, normalisePhone, releasePoints, reservePoints } from "@/lib/members";
+import { currentMember, membersReady, memberIdForEmail, normaliseEmail, releasePoints, reservePoints } from "@/lib/members";
 
 export const dynamic = "force-dynamic";
 
@@ -33,25 +33,24 @@ export async function POST(req: Request) {
 
   const origin = (process.env.NEXT_PUBLIC_SITE_URL || new URL(req.url).origin).replace(/\/$/, "");
   const txnid = newTxnId();
-  // Member points: the discount is decided here, never by the browser. The
-  // member must be logged in and the checkout phone must be their number.
+  // Member points: the discount is decided here, never by the browser.
+  // Wallet identity is the checkout email. Earn is signed to that email hash
+  // for every booking; redeem also requires a session for the same email.
   let redeem = Math.max(0, Math.floor(Number(b.redeemPoints) || 0));
-  let memberId = "";
-  if (membersReady()) {
+  const checkoutEmail = normaliseEmail(email);
+  let memberId = membersReady() && checkoutEmail ? memberIdForEmail(checkoutEmail) : "";
+  let memberMode = memberId ? "p" : ""; // p = pending claim by email OTP, m = logged in member
+  if (memberId) {
     const sessionMember = await currentMember();
-    const phoneNormalised = normalisePhone(phone);
-    if (sessionMember && phoneNormalised && sessionMember.id === memberIdForPhone(phoneNormalised)) memberId = sessionMember.id;
+    if (sessionMember && sessionMember.id === memberId) memberMode = "m";
   }
   if (redeem > 0) {
     if (!membersReady()) return NextResponse.json({ error: "Member points are not switched on yet." }, { status: 503 });
-    const member = await currentMember();
-    const checkoutPhone = normalisePhone(phone);
-    if (!member || !checkoutPhone || member.id !== memberIdForPhone(checkoutPhone)) {
-      return NextResponse.json({ error: "Please log in as a member with this mobile number to use points." }, { status: 401 });
+    if (!memberId || memberMode !== "m") {
+      return NextResponse.json({ error: "Please log in as a member with this email address to use points." }, { status: 401 });
     }
     redeem = Math.min(redeem, Math.floor(q.total) - 1);
     if (redeem <= 0) return NextResponse.json({ error: "Points cannot cover the full amount. At least ₹1 must be paid online." }, { status: 400 });
-    memberId = member.id;
     const reserved = await reservePoints(memberId, txnid, redeem).catch(function () { return false; });
     if (!reserved) return NextResponse.json({ error: "Those points are not available. Please reload checkout and try again." }, { status: 409 });
   }
@@ -61,7 +60,7 @@ export async function POST(req: Request) {
     txnid: txnid,
     amount: amount,
     // "<slug>:<checkoutId>" so the return step can link the booking to its guest IDs.
-    productinfo: q.property.slug + ":" + checkoutId + (memberId ? ":" + redeem + ":" + memberId : ""),
+    productinfo: q.property.slug + ":" + checkoutId + (memberId ? ":" + redeem + ":" + memberId + ":" + memberMode : ""),
     firstname: name,
     email: email,
     phone: phone,
@@ -69,7 +68,7 @@ export async function POST(req: Request) {
     udf2: q.checkIn,
     udf3: q.checkOut,
     udf4: String(q.adults),
-    udf5: sign([txnid, amount, q.listingId, q.checkIn, q.checkOut, q.adults, redeem, memberId].join("|")),
+    udf5: sign([txnid, amount, q.listingId, q.checkIn, q.checkOut, q.adults, redeem, memberId, memberMode].join("|")),
   };
   const fields: Record<string, string> = {
     key: cfg.key,
