@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 const { normaliseEmail, memberIdForEmail } = await import("../../lib/member-identity.ts");
-const { memberEmailConfigMissing, sendMemberOtpEmail } = await import("../../lib/member-email.ts");
+const { memberEmailConfigMissing, sendMemberOtpEmail, buildOtpMessage } = await import("../../lib/member-email.ts");
 
 test("identity: booking email and login email derive the same wallet id", () => {
   const booked = normaliseEmail("  Guest@Example.COM ");
@@ -23,12 +23,21 @@ test("sender config: fail closed without key and verified from address", () => {
   try {
     delete process.env.RESEND_API_KEY;
     delete process.env.MEMBER_EMAIL_FROM;
-    assert.equal(memberEmailConfigMissing().length, 2);
+    delete process.env.GMAIL_SMTP_USER;
+    delete process.env.GMAIL_SMTP_APP_PASSWORD;
+    assert.equal(memberEmailConfigMissing().length, 1);
     process.env.RESEND_API_KEY = "re_test_fake_key_123456";
     process.env.MEMBER_EMAIL_FROM = "Ritumbhara <members@ritumbhara.com>";
     assert.deepEqual(memberEmailConfigMissing(), []);
     process.env.MEMBER_EMAIL_FROM = "not an address";
     assert.equal(memberEmailConfigMissing().length, 1);
+    // Gmail SMTP alone is a complete sender (app password, spaces allowed).
+    delete process.env.RESEND_API_KEY;
+    delete process.env.MEMBER_EMAIL_FROM;
+    process.env.GMAIL_SMTP_USER = "shivam@ritumbhara.com";
+    process.env.GMAIL_SMTP_APP_PASSWORD = "abcd efgh ijkl mnop";
+    assert.deepEqual(memberEmailConfigMissing(), []);
+    assert.match(buildOtpMessage("guest@example.com", "123456").subject, /123456/);
   } finally {
     process.env = saved;
   }
@@ -41,6 +50,8 @@ test("sender: posts OTP to Resend with idempotency key, never logs the code", as
   try {
     process.env.RESEND_API_KEY = "re_test_fake_key_123456";
     process.env.MEMBER_EMAIL_FROM = "Ritumbhara <members@ritumbhara.com>";
+    delete process.env.GMAIL_SMTP_USER;
+    delete process.env.GMAIL_SMTP_APP_PASSWORD;
     globalThis.fetch = async (url, init) => {
       seen = { url, init, body: JSON.parse(init.body) };
       return new Response(JSON.stringify({ id: "email_test" }), { status: 200 });
