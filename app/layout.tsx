@@ -5,6 +5,7 @@ import localFont from "next/font/local";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import BookingAgent from "@/components/BookingAgent";
 import WhatsAppClickTracker from "@/components/WhatsAppClickTracker";
 import AvailabilityDialog from "@/components/AvailabilityDialog";
 import PageEnhancer from "@/components/PageEnhancer";
@@ -156,6 +157,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                                                              children,
                                                              React.createElement(Footer, null),
                                                              React.createElement(FloatingWhatsApp, null),
+                                                             React.createElement(BookingAgent, null),
                                                              React.createElement(WhatsAppClickTracker, null),
                                                              React.createElement(AvailabilityDialog, null),
                                                              React.createElement(ShortlistDrawer, { stays: shortlistStays }),
