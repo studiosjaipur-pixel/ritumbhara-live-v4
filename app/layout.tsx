@@ -100,7 +100,7 @@ const organizationSchema = {
     // Corporate address, owner-confirmed (Nov 2026), as shown on the Contact page.
     address: { "@type": "PostalAddress", streetAddress: "Ashadeep Rainbow Studios, Karolan Ka Barh, Jeerota", addressLocality: "Jaipur", addressRegion: "Rajasthan", postalCode: "302022", addressCountry: "IN" },
     contactPoint: [
-      { "@type": "ContactPoint", telephone: "+91-9503002629", email: "studios.jaipur@gmail.com", contactType: "customer service" },
+      { "@type": "ContactPoint", telephone: "+91-9503002629", email: "shivam@ritumbhara.com", contactType: "customer service" },
         ],
     telephone: "+91-9503002629",
     // Owner-confirmed profiles only (Nov 2026): Instagram and the three Google Business Profiles

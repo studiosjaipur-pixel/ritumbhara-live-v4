@@ -12,7 +12,7 @@ import { WHATSAPP_DISPLAY_NUMBER } from "@/lib/whatsapp";
 
 const LAST_UPDATED = "29 November 2026";
 const EMAIL_PRIMARY = "reservations@ritumbhara.com";
-const EMAIL_SECONDARY = "studios.jaipur@gmail.com";
+const EMAIL_SECONDARY = "shivam@ritumbhara.com";
 const PHONE_DISPLAY = "+91 95030 02629";
 const PHONE_TEL = "tel:+919503002629";
 

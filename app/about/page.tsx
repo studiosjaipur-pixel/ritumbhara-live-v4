@@ -84,7 +84,7 @@ export default function AboutPage() {
                                                                                ),
                                                              React.createElement("section", null,
                                                                                  React.createElement("h2", { className: "text-[1.6rem] leading-tight text-charcoal mb-2" }, "Bookings and company details"),
-                                                                                 React.createElement("p", { className: "text-[15px] text-charcoal-soft leading-relaxed" }, "Ritumbhara is a brand of LilacMosaic Technologies Private Limited. Check availability on the property page for your dates and guest count. When online checkout is available, you can book directly and pay securely through PayU. Our team can also help you book on WhatsApp.")
+                                                                                 React.createElement("p", { className: "text-[15px] text-charcoal-soft leading-relaxed" }, "Ritumbhara is a brand of LilacMosaic Technologies Private Limited. Check availability on the property page for your dates and guest count. You can book directly online and pay securely for instant confirmation, with no OTA fees. Our team can also help you book on WhatsApp.")
                                                                                ),
                                                              React.createElement("section", null,
                                                                                  React.createElement("h2", { className: "text-[1.6rem] leading-tight text-charcoal mb-2" }, "Experiences around our stays"),

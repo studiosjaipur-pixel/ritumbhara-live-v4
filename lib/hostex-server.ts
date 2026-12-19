@@ -43,13 +43,22 @@ export async function getHostexCardData(listingId: string): Promise<HostexCardDa
   }
 }
 
-// Hostex cover photo for each stay, keyed by our property slug (stays without one are left out).
-export async function getHostexPhotos(list: { slug: string; hostexListingId?: string }[]): Promise<Record<string, string>> {
-  const out: Record<string, string> = {};
+// Hostex cover photo and base nightly price for each stay, keyed by our property slug, in one
+// fetch per stay. Prices are server rendered on cards so guests see a from price before picking
+// dates, instead of a blank line while the browser fetches it.
+export async function getHostexCardExtras(list: { slug: string; hostexListingId?: string }[]): Promise<{ photos: Record<string, string>; basePrices: Record<string, number> }> {
+  const photos: Record<string, string> = {};
+  const basePrices: Record<string, number> = {};
   await Promise.all(list.map(async function (p) {
     if (!p.hostexListingId) return;
     const d = await getHostexCardData(p.hostexListingId);
-    if (d && d.photo) out[p.slug] = d.photo;
+    if (d && d.photo) photos[p.slug] = d.photo;
+    if (d && d.basePrice) basePrices[p.slug] = d.basePrice;
   }));
-  return out;
+  return { photos: photos, basePrices: basePrices };
+}
+
+// Hostex cover photo for each stay, keyed by our property slug (stays without one are left out).
+export async function getHostexPhotos(list: { slug: string; hostexListingId?: string }[]): Promise<Record<string, string>> {
+  return (await getHostexCardExtras(list)).photos;
 }

@@ -23,7 +23,7 @@ function guestsFor(p: Property, guests: number) {
 // The /book results: every bookable stay as a card that opens its page (dates and guests carry over), with a
 // direct "Book now" button when the stay is free for the chosen dates. Dates arrive in the URL from the site's
 // search forms (?check_in=&check_out=&adults=) and are kept in the URL as the visitor changes them.
-export default function BookResults({ photos }: { photos?: Record<string, string> }) {
+export default function BookResults({ photos, basePrices }: { photos?: Record<string, string>; basePrices?: Record<string, number> }) {
   const [trip, update, ready] = useTrip();
   const [today, setToday] = useState("");
   const [dest, setDest] = useState("");
@@ -98,7 +98,7 @@ export default function BookResults({ photos }: { photos?: Record<string, string
   const checking = hasRange && fits.some(function (p) { const q = quotes[p.slug]; return !q || q.status === "loading"; });
 
   let status = "";
-  if (!hasRange) status = "Showing " + plural(fits.length, "stay") + ". Add your dates to see which are free and the total price.";
+  if (!hasRange) status = "Showing " + plural(fits.length, "stay") + " with from prices per night. Add your dates to see which are free and the total price.";
   else if (checking) status = "Checking " + plural(fits.length, "stay") + " for your dates…";
   else status = freeCount === 0 ? "No stays are free for these dates. Try other dates or ask us on WhatsApp." : plural(freeCount, "stay") + " available for your dates.";
 
@@ -150,7 +150,7 @@ export default function BookResults({ photos }: { photos?: Record<string, string
             }
             return (
               <div key={p.slug} className={"flex flex-col " + (isBooked(p) ? "opacity-60" : "")}>
-                <div className="flex-1"><PropertyCard property={p} photo={photos ? photos[p.slug] : undefined} /></div>
+                <div className="flex-1"><PropertyCard property={p} photo={photos ? photos[p.slug] : undefined} initialBase={basePrices ? basePrices[p.slug] : undefined} /></div>
                 {action ? <div className="mt-3">{action}</div> : null}
               </div>
             );

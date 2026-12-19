@@ -45,6 +45,8 @@ export default function StayCardPrice({
       compact = <span className="text-charcoal-muted text-xs">Checking…</span>;
     } else if (base) {
       compact = <><span className="font-semibold text-charcoal">{"₹" + formatINR(base)}</span><span className="text-charcoal-soft text-xs"> /night</span></>;
+    } else {
+      compact = <span className="text-charcoal-muted text-xs">Price for your dates</span>;
     }
     return <p className="text-base text-right whitespace-nowrap" aria-live="polite">{compact}</p>;
   }
@@ -69,8 +71,11 @@ export default function StayCardPrice({
         <span className="text-charcoal-soft">From </span>
         <span className="font-semibold text-charcoal">{"₹" + formatINR(base)}</span>
         <span className="text-charcoal-soft"> / night</span>
+        <span className="text-charcoal-muted"> · no OTA fees</span>
       </>
     );
+  } else {
+    content = <span className="text-charcoal-soft">Add dates to see the price · no OTA fees</span>;
   }
 
   return <p className="text-sm mt-2 min-h-[1.25rem]" aria-live="polite">{content}</p>;

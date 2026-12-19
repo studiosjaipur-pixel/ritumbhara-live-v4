@@ -7,7 +7,7 @@ import { destinations } from "@/config/destinations.config";
 import { publicProperties as properties } from "@/config/properties.config";
 import { testimonials } from "@/config/testimonials.config";
 import PropertyCard from "@/components/PropertyCard";
-import { getHostexPhotos } from "@/lib/hostex-server";
+import { getHostexCardExtras } from "@/lib/hostex-server";
 import CheckAvailabilityWidget from "@/components/CheckAvailabilityWidget";
 import LeadCaptureForm from "@/components/LeadCaptureForm";
 import { notFound } from "next/navigation";
@@ -63,7 +63,8 @@ export default async function DestinationPage(props: { params: Promise<{ slug: s
   const destination = destinations.find(function (d) { return d.slug === params.slug; });
   if (!destination) return notFound();
   const destinationProperties = properties.filter(function (p) { return p.destinationSlug === destination.slug; });
-  const photos = await getHostexPhotos(destinationProperties);
+  const extras = await getHostexCardExtras(destinationProperties);
+  const photos = extras.photos;
   const matchingTestimonial = testimonials.find(function (t) { return t.location.toLowerCase() === destination.name.toLowerCase(); });
   const guideHref = travelGuides[destination.slug];
   // Existing journal posts that reference this destination (internal linking: destination -> journal).
@@ -131,7 +132,7 @@ export default async function DestinationPage(props: { params: Promise<{ slug: s
       React.createElement("h2", { className: "text-3xl lg:text-[2.5rem] text-charcoal mb-8" }, "Stays in " + destination.name),
       React.createElement("div", { className: "grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8 sm:gap-y-12 mb-12" },
         destinationProperties.map(function (p) {
-          return React.createElement(PropertyCard, { key: p.slug, property: p, photo: photos[p.slug] });
+          return React.createElement(PropertyCard, { key: p.slug, property: p, photo: photos[p.slug], initialBase: extras.basePrices[p.slug] });
         })
       ),
       React.createElement("div", { className: "overflow-x-auto border-y border-line" },
