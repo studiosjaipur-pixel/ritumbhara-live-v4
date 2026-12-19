@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-const { normalizeUpstashRestUrl, createUpstashClient } = await import("../../lib/whatsapp-bot/upstash.ts");
+const { normalizeUpstashRestUrl, normalizeUpstashToken, createUpstashClient } = await import("../../lib/whatsapp-bot/upstash.ts");
 
 test("normalise: https, http, redis, bare host and quoted values", () => {
   assert.equal(normalizeUpstashRestUrl("https://eu1-example-12345.upstash.io"), "https://eu1-example-12345.upstash.io");
@@ -40,4 +40,21 @@ test("client: posts to the normalised origin and reports cause codes", async () 
     },
   });
   await assert.rejects(() => down.command(["PING"]), /Redis unavailable: network_ENOTFOUND/);
+});
+
+test("token: quotes, Bearer prefix and whitespace are stripped; 401 hint is sanitised", async () => {
+  assert.equal(normalizeUpstashToken("  abc123\n"), "abc123");
+  assert.equal(normalizeUpstashToken('"abc123"'), "abc123");
+  assert.equal(normalizeUpstashToken("Bearer abc123"), "abc123");
+  let seenAuth = "";
+  const client = createUpstashClient({
+    url: "https://eu1-example-12345.upstash.io",
+    token: " Bearer abc123 ",
+    fetchImpl: async (url, init) => {
+      seenAuth = init.headers.Authorization;
+      return new Response(JSON.stringify({ error: "Readonly token is not allowed" }), { status: 401 });
+    },
+  });
+  await assert.rejects(() => client.command(["INCR", "k"]), /Redis unavailable: http_401_readonly/);
+  assert.equal(seenAuth, "Bearer abc123");
 });
