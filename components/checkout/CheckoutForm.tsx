@@ -9,7 +9,10 @@ interface Props {
   checkOut: string;
   adults: number;
   totalStr: string;
+  total: number;
   policy: string;
+  membersReady: boolean;
+  memberPoints: number | null;
 }
 
 interface GuestForm {
@@ -41,6 +44,9 @@ export default function CheckoutForm(props: Props) {
     return Array.from({ length: props.adults }, function () { return { name: "", idType: "", idRef: "", front: null, back: null }; });
   });
   const [agree, setAgree] = useState(false);
+  const maxRedeem = props.memberPoints === null ? 0 : Math.max(0, Math.min(props.memberPoints, Math.floor(props.total) - 1));
+  const [redeem, setRedeem] = useState(0);
+  const payable = Math.max(1, props.total - redeem);
   const [idConsent, setIdConsent] = useState(false);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
@@ -94,7 +100,7 @@ export default function CheckoutForm(props: Props) {
       const res = await fetch("/api/payu/start", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ stay: props.stay, checkIn: props.checkIn, checkOut: props.checkOut, adults: props.adults, name: name, email: email, phone: phone, agree: agree, idConsent: idConsent, checkoutId: checkoutId, guests: payload }),
+        body: JSON.stringify({ stay: props.stay, checkIn: props.checkIn, checkOut: props.checkOut, adults: props.adults, name: name, email: email, phone: phone, agree: agree, idConsent: idConsent, checkoutId: checkoutId, guests: payload, redeemPoints: redeem }),
       });
       const j = await res.json();
       if (!res.ok || !j.action) throw new Error(j.error || "Something went wrong. Please try again.");
@@ -136,6 +142,22 @@ export default function CheckoutForm(props: Props) {
         <input id="co-phone" type="tel" className={input} autoComplete="tel" inputMode="numeric" placeholder="10-digit number" required value={phone} onChange={function (e) { setPhone(e.target.value); }} />
         <p className="text-xs text-charcoal-soft mt-1">We share check-in details here.</p>
       </div>
+
+      {props.membersReady ? (
+        <div className="rounded-xl border border-charcoal/10 bg-ivory/60 p-4">
+          {props.memberPoints === null ? (
+            <p className="text-sm text-charcoal-soft">Member points: earn 10% back on this booking. <a href="/member" target="_blank" rel="noopener" className="underline font-semibold text-burgundy">Log in</a> before paying to use points you already have.</p>
+          ) : maxRedeem > 0 ? (
+            <div>
+              <label htmlFor="co-redeem" className="block text-sm font-medium text-charcoal mb-1">Use member points (you have {props.memberPoints.toLocaleString("en-IN")} pts)</label>
+              <input id="co-redeem" type="number" min={0} max={maxRedeem} step={1} className={input} value={redeem} onChange={function (e) { setRedeem(Math.max(0, Math.min(maxRedeem, Math.floor(Number(e.target.value) || 0)))); }} />
+              <p className="text-xs text-charcoal-soft mt-1">1 point = ₹1 off. Points are held when payment starts and used only if payment succeeds. You still earn 10% back on the amount you pay.</p>
+            </div>
+          ) : (
+            <p className="text-sm text-charcoal-soft">Member points: you will earn {Math.floor(props.total * 0.1).toLocaleString("en-IN")} points from this booking.</p>
+          )}
+        </div>
+      ) : null}
 
       <fieldset className="pt-4 border-t border-charcoal/10">
         <legend className="text-lg text-charcoal font-display mb-1">Guest IDs</legend>
@@ -207,7 +229,7 @@ export default function CheckoutForm(props: Props) {
       </label>
       {error ? <p role="alert" className="text-sm text-burgundy font-medium">{error}</p> : null}
       <button type="submit" disabled={!!busy} data-book-cta="payu-pay" className="w-full rounded-full bg-burgundy px-6 py-4 text-base font-semibold text-white hover:bg-burgundy/90 disabled:opacity-70 disabled:cursor-wait">
-        {busy || "Pay ₹" + props.totalStr + " securely"}
+        {busy || "Pay ₹" + payable.toLocaleString("en-IN") + " securely"}
       </button>
       <p className="text-xs text-center text-charcoal-soft">🔒 Payments are processed by PayU. We never see your card details. IDs are stored privately and seen only by our team.</p>
     </form>

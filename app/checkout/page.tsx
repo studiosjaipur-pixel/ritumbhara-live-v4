@@ -7,6 +7,7 @@ import { getHostexCardData } from "@/lib/hostex-server";
 import { bookingEngine } from "@/config/booking.config";
 import { onlinePaymentPolicy } from "@/config/payments.config";
 import { WHATSAPP_BASE_URL } from "@/lib/whatsapp";
+import { currentMember, membersReady, pointsSummary } from "@/lib/members";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Checkout", robots: { index: false, follow: false } };
@@ -38,6 +39,8 @@ export default async function CheckoutPage(props: { searchParams: Promise<Record
 
   const q = r.quote;
   const card = await getHostexCardData(q.listingId).catch(function () { return null; });
+  const member = membersReady() ? await currentMember() : null;
+  const memberPoints = member ? await pointsSummary(member.id).catch(function () { return null; }) : null;
   const photo = (card && card.photos && card.photos[0]) || q.property.heroImage;
   return (
     <main className="min-h-[100svh] pt-32 lg:pt-36 pb-16 px-6 lg:px-10 max-w-5xl mx-auto w-full">
@@ -46,7 +49,7 @@ export default async function CheckoutPage(props: { searchParams: Promise<Record
       <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
         <section className="order-2 lg:order-1 rounded-2xl border border-charcoal/10 bg-white p-6">
           <h2 className="text-xl text-charcoal mb-4">Your details</h2>
-          <CheckoutForm stay={q.property.slug} checkIn={q.checkIn} checkOut={q.checkOut} adults={q.adults} totalStr={q.totalStr} policy={onlinePaymentPolicy.cancellation} />
+          <CheckoutForm stay={q.property.slug} checkIn={q.checkIn} checkOut={q.checkOut} adults={q.adults} totalStr={q.totalStr} total={q.total} policy={onlinePaymentPolicy.cancellation} membersReady={membersReady()} memberPoints={memberPoints ? memberPoints.available : null} />
         </section>
         <aside className="order-1 lg:order-2 rounded-2xl border border-charcoal/10 bg-white overflow-hidden h-fit">
           <div className="relative aspect-[16/10]">
