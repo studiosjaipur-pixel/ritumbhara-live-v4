@@ -98,7 +98,7 @@ const organizationSchema = {
     description: "Ritumbhara is a hospitality management company operating hotels, studios, villas and serviced apartments across India under one consistent standard of guest experience.",
     areaServed: { "@type": "Country", name: "India" },
     // Corporate address, owner-confirmed (Nov 2026), as shown on the Contact page.
-    address: { "@type": "PostalAddress", streetAddress: "Ashadeep Studios, Jagatpura", addressLocality: "Jaipur", addressRegion: "Rajasthan", addressCountry: "IN" },
+    address: { "@type": "PostalAddress", streetAddress: "Ashadeep Rainbow Studios, Karolan Ka Barh, Jeerota", addressLocality: "Jaipur", addressRegion: "Rajasthan", postalCode: "302022", addressCountry: "IN" },
     contactPoint: [
       { "@type": "ContactPoint", telephone: "+91-9503002629", email: "studios.jaipur@gmail.com", contactType: "customer service" },
         ],

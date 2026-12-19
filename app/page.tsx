@@ -144,9 +144,9 @@ return React.createElement("main", null,
                                  React.createElement("address", { className: "not-italic text-lg text-charcoal mb-1" }, "Ritumbhara, " + bookingEngine.address),
                                  React.createElement("p", { className: "text-sm text-charcoal-soft mb-5" }, "Our corporate address. Each property page has that stay\u2019s own location details."),
                                  React.createElement("div", { className: "relative aspect-[4/3] sm:aspect-[16/9] w-full overflow-hidden rounded-sm bg-sand mb-3" },
-                                   React.createElement("iframe", { src: "https://www.google.com/maps?q=" + encodeURIComponent(bookingEngine.address) + "&output=embed", title: "Map of " + bookingEngine.address, loading: "lazy", referrerPolicy: "no-referrer-when-downgrade", className: "absolute inset-0 w-full h-full border-0" })
+                                   React.createElement("iframe", { src: "https://www.google.com/maps?q=" + encodeURIComponent(bookingEngine.mapsQuery) + "&output=embed", title: "Map of " + bookingEngine.address, loading: "lazy", referrerPolicy: "no-referrer-when-downgrade", className: "absolute inset-0 w-full h-full border-0" })
                                  ),
-                                 React.createElement("a", { href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(bookingEngine.address), target: "_blank", rel: "noopener", className: "inline-flex items-center min-h-[44px] text-sm font-semibold text-burgundy underline decoration-burgundy/30 underline-offset-4 hover-fine:decoration-burgundy" }, "Open in Google Maps")
+                                 React.createElement("a", { href: bookingEngine.mapsUrl, target: "_blank", rel: "noopener", className: "inline-flex items-center min-h-[44px] text-sm font-semibold text-burgundy underline decoration-burgundy/30 underline-offset-4 hover-fine:decoration-burgundy" }, "Open in Google Maps")
                                ),
                                React.createElement("div", { id: "policies", className: "scroll-mt-28 min-w-0" },
                                  React.createElement("h2", { className: "text-4xl lg:text-5xl text-charcoal mb-5" }, "Booking Policies"),
