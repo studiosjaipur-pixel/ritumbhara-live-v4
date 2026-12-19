@@ -62,9 +62,15 @@ function fetchFailureReason(err: unknown): string {
   return code && /^[A-Z_]+$/.test(code) ? "network_" + code : "network";
 }
 
+// Tokens are also pasted in the wrong shape: surrounding quotes, a leading
+// "Bearer ", or stray whitespace/newlines from the console copy button.
+export function normalizeUpstashToken(raw: string): string {
+  return String(raw || "").trim().replace(/^["']+|["']+$/g, "").trim().replace(/^Bearer\s+/i, "").trim();
+}
+
 export function createUpstashClient(options: UpstashClientOptions): RedisClient {
   const base = normalizeUpstashRestUrl(options.url);
-  const token = options.token;
+  const token = normalizeUpstashToken(options.token);
   const timeoutMs = options.timeoutMs || DEFAULT_TIMEOUT_MS;
   const doFetch = options.fetchImpl || fetch;
 
@@ -86,7 +92,19 @@ export function createUpstashClient(options: UpstashClientOptions): RedisClient 
     } finally {
       clearTimeout(timer);
     }
-    if (!res.ok) throw new RedisUnavailableError("http_" + res.status);
+    if (!res.ok) {
+      // Sanitised Upstash error hint only (e.g. readonly vs unauthorized):
+      // short lowercase words, never the URL, token, keys or values.
+      let hint = "";
+      try {
+        const errBody = (await res.json()) as { error?: unknown };
+        const msg = typeof errBody?.error === "string" ? errBody.error.toLowerCase() : "";
+        if (msg.includes("readonly") || msg.includes("read-only") || msg.includes("read only")) hint = "_readonly";
+        else if (msg.includes("unauthorized") || msg.includes("invalid token") || msg.includes("authentication")) hint = "_unauthorized";
+        else if (msg.includes("not found")) hint = "_notfound";
+      } catch { /* keep plain http status */ }
+      throw new RedisUnavailableError("http_" + res.status + hint);
+    }
     try {
       return await res.json();
     } catch {
