@@ -20,6 +20,91 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    "slug": "holiday-rental-laundry-guide-for-hosts",
+    "title": "What Guests Need to Know About Laundry",
+    "metaDescription": "Help guests pack for a longer stay with clear laundry details. A guide for rental owners on shared machines, drying space, supplies and repairs.",
+    "excerpt": "A guest packing for a week wants to know where tomorrow’s shirt will dry. Follow a load through your rental to find the details worth sharing.",
+    "destinationTag": "Hosting",
+    "publishedAt": "2026-12-19",
+    "readingMinutes": 4,
+    "heroImage": "/journal/studio-212-jaipur-albert-hall.webp",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "A guest packing for a week may decide how many shirts to bring on the strength of one word in a listing: washer. We suggest giving them enough information to picture doing a load from start to finish. Say where they can wash their clothes, how they can dry them and whether they need to bring anything. At Ritumbhara, communication is part of our Standard. Laundry is a useful test because a missing detail tends to surface just when someone needs a clean shirt."
+      },
+      {
+        "type": "heading",
+        "text": "Answer the packing question before booking"
+      },
+      {
+        "type": "paragraph",
+        "text": "Take our Studio 212 in Jaipur. The listing places the washer and dryer in the building and also lists a clothes drying rack and an iron. The words “in the building” matter to someone weighing up whether they can put a wash on while a child naps. An owner can check that small detail in person. Stand inside the booked unit with a laundry bag in hand. Which doors would you have to go through to reach the machine?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Check what a guest can use with an ordinary booking. A machine used by housekeeping for bed linen serves a different purpose from one a guest can use for personal clothes. If a building manages the laundry room, ask whoever runs it about access, payment and opening hours. Put any condition that could change someone’s packing decision beside the amenity in the public description. A guest who needs that information should be able to find it while choosing a room."
+      },
+      {
+        "type": "heading",
+        "text": "Write the instructions beside the machine"
+      },
+      {
+        "type": "paragraph",
+        "text": "Take your phone to the laundry room and write the directions while you can see the controls. Copy the words printed on the dial. If the manufacturer’s guide refers to a drawer or symbol that is hard to identify, a close photograph of that particular control can help. Give guests a contact for questions about the appliance. Someone standing there with wet clothes should know whom to ask."
+      },
+      {
+        "type": "paragraph",
+        "text": "A house manual is a good place for this level of detail. On Airbnb, the manual is available to guests with a confirmed reservation. For the person looking it up on a phone, give the entry a plain heading such as “Washing and drying clothes”. Ask a colleague to start from the apartment door and follow it with a basket. The first turn where they stop to ask you a question is the line to rewrite."
+      },
+      {
+        "type": "heading",
+        "text": "Follow the clothes through to drying"
+      },
+      {
+        "type": "paragraph",
+        "text": "Walk through a second, less obvious question. If someone washes a shirt this evening, where can it go afterwards? A rack folded behind a door may be easy to miss. A dryer in a different room may have its own instructions. Before publishing a note, have the owner and the person who looks after the unit settle three details together."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Supplies. If guests need their own detergent, tell them before they unpack. If you supply it, check where a guest can find it and who replenishes it.",
+          "Drying space. Open the rack in the spot intended for it. Check that a guest can still open the door and walk through the room with the rack in use.",
+          "Shared machines. Confirm how a guest can tell whether a machine is available and whom to contact if a finished load is waiting inside. Use the building’s actual procedure."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Keep the next guest’s information current"
+      },
+      {
+        "type": "paragraph",
+        "text": "If a dryer stops working, a guest arriving with a suitcase full of washing needs to hear about it before arrival. Tell them which part of the laundry setup they can still use. Offer an alternative only after someone has checked it. Keep a note of every place you changed the description so that, once the machine works again, the person who confirms the repair can restore the details."
+      },
+      {
+        "type": "paragraph",
+        "text": "We would finish the check with a question for the owner: could you pack for your own stay from what you have written? If you still need to call someone to find out where your shirt will dry, your guest probably will too."
+      }
+    ],
+    "relatedDestinationSlugs": [],
+    "relatedLinks": [
+      {
+        "href": "/properties/studio-212",
+        "label": "See the amenities at Studio 212"
+      },
+      {
+        "href": "/about",
+        "label": "Read about the Ritumbhara Standard"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://www.airbnb.com/help/article/1255",
+        "label": "Airbnb’s guide to the house manual"
+      }
+    ]
+  },
+  {
     // Cover photo from Apartment 813’s official booking gallery.
     "slug": "world-wetlands-day-alwar-siliserh-lake",
     "title": "World Wetlands Day in Alwar With a Family Photo Album",
