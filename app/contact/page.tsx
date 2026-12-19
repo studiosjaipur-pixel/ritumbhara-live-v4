@@ -37,7 +37,7 @@ const faqs: Faq[] = [
   },
   {
     question: "Where is Ritumbhara located?",
-    answer: "Our corporate address is Ashadeep Studios, Jagatpura, Jaipur, Rajasthan, India. Our stays are in Jaipur, Alwar and near Sariska, and each property page shows that stay's own location details.",
+    answer: "Our corporate address is Ashadeep Rainbow Studios, Karolan Ka Barh, Jeerota, Jaipur, Rajasthan 302022, India. Our stays are in Jaipur, Alwar and near Sariska, and each property page shows that stay's own location details.",
   },
   {
     question: "I own a property. How do I work with Ritumbhara?",
@@ -116,7 +116,7 @@ export default function ContactPage() {
                                     // each property page and are not replaced by this address.
                                     React.createElement(
                                                 "a",
-                                                { href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(bookingEngine.address), target: "_blank", rel: "noopener", className: cardClass + " sm:col-span-2" },
+                                                { href: bookingEngine.mapsUrl, target: "_blank", rel: "noopener", className: cardClass + " sm:col-span-2" },
                                                 React.createElement("p", { className: labelClass }, "Business address"),
                                                 React.createElement("address", { className: "not-italic " + valueClass }, "Ritumbhara, " + bookingEngine.address),
                                                 React.createElement("span", { className: "mt-1 text-sm font-semibold text-burgundy underline decoration-burgundy/30 underline-offset-4" }, "View on Google Maps")
