@@ -19,6 +19,93 @@ export interface JournalPost {
 }
 
 export const journalPosts: JournalPost[] = [
+  {
+    "slug": "alwar-wedding-guest-stays",
+    "title": "Where to Stay as a Wedding Guest in Alwar",
+    "metaDescription": "Plan an Alwar wedding stay around getting ready, family photos and the ride home. Compare a three-bedroom apartment and a studio at Wonder Megacity.",
+    "excerpt": "The family photograph may be earlier than the ceremony. Choose an Alwar stay and plan the two rides that matter on a wedding day.",
+    "destinationTag": "Alwar",
+    "publishedAt": "2026-12-20",
+    "readingMinutes": 4,
+    "heroImage": "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u6a51d29f9cdb9/03u6a521621d163f.JPG",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "For a wedding in Alwar, choose your stay around the first time you need to be dressed and the last ride home. A three-bedroom apartment can suit relatives who want to get ready together. A studio can suit a couple leaving the reception earlier than the rest. Before anyone pays for a room, put the ceremony address, the reception address and the proposed stay on the same map. The invitation may give you two different journeys to plan."
+      },
+      {
+        "type": "heading",
+        "text": "Work backwards from the family photograph"
+      },
+      {
+        "type": "paragraph",
+        "text": "If the invitation says the ceremony begins at six, find out when your hosts want you in the family photograph. That earlier time is the one to give your driver. Allow room in the afternoon for someone to change a blouse, find a missing cufflink or help a parent with a sari. If you will arrive in Alwar that day, check the property’s check-in arrangements before counting on the room as a place to change."
+      },
+      {
+        "type": "paragraph",
+        "text": "For relatives arriving on different trains, give each household the address of the stay and the venue separately. Decide who will receive the first arrival and who will head straight to the function. A garment bag travelling in one car and its owner in another is a small mix-up until the two cars go to different places."
+      },
+      {
+        "type": "heading",
+        "text": "Choose the room for the hour everyone gets ready"
+      },
+      {
+        "type": "paragraph",
+        "text": "Apartment 813 at Wonder Megacity in Alwar has three bedrooms for up to six guests. It also has closets, a sitting area and a kitchenette. One practical arrangement is to keep the sitting area clear for the person doing the sari pleats and leave each household’s clothes in its bedroom. Before assigning rooms, look at the gallery together and ask the host about bathroom access if several people need showers at the same time."
+      },
+      {
+        "type": "paragraph",
+        "text": "A couple with an early train may prefer Studio 807, a top-floor studio for two at Wonder Megacity. They can pack before the reception and make a separate plan for their return. If you are considering both properties for an extended family, check availability for each set of dates. Ask about access for anyone coming over to help with hair or makeup before inviting them to the accommodation."
+      },
+      {
+        "type": "heading",
+        "text": "Arrange a ride for the first people ready to leave"
+      },
+      {
+        "type": "paragraph",
+        "text": "The relative who needs to go back after dinner should have a way home even if everyone else wants to stay for the dancing. Ask that person what would feel comfortable. It may be enough to share the driver’s number and agree on a familiar face to walk out with them. Put the details in one short message they can find again."
+      },
+      {
+        "type": "list",
+        "items": [
+          "For the outward journey, ask the wedding hosts which gate guests should use. Send the answer to the person booking the car along with the venue name.",
+          "For the return, agree where the car can wait. Choose a landmark visible from the guest exit and save the accommodation address on the returning guest’s phone.",
+          "For the following morning, check who has the luggage, who has the room access details and when each household must check out. Keep travel clothes apart from the outfits going back into garment bags."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Leave the gap between functions open until you know how everyone feels. If there is a free half-day, the Alwar Museum’s manuscript and armour collections give relatives with different interests something to explore together. Check opening arrangements for your date. Anyone who wants a quiet afternoon back at the apartment can join the group again when it is time to dress."
+      },
+      {
+        "type": "heading",
+        "text": "Where to stay in Alwar"
+      },
+      {
+        "type": "paragraph",
+        "text": "Start with the Apartment 813 page if your group wants three bedrooms and a shared sitting area. For two guests keeping their own hours, look at Studio 807. Compare the photos, ask about the practical details your family needs and book for the people sleeping there. Once the rides are settled, send each household its own arrival details so the wedding hosts can enjoy the occasion too."
+      }
+    ],
+    "relatedDestinationSlugs": [
+      "alwar"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/properties/apartment-813",
+        "label": "See Apartment 813 for a family stay"
+      },
+      {
+        "href": "/properties/studio-807-alwar",
+        "label": "See Studio 807 for two"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://www.tourism.rajasthan.gov.in/content/dam/rajasthan-tourism/english/pdf/GITB-2024.pdf#page=8",
+        "label": "Rajasthan Tourism on the Alwar Museum collections"
+      }
+    ]
+  },
   // Studio 1212 cover from the live /book card and the property's booking gallery.
   {
     "slug": "amrapali-museum-johari-bazaar-jaipur",
