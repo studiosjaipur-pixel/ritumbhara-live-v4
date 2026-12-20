@@ -236,7 +236,7 @@ export default function PackagesPage() {
             <p>For a partner quote, share the destination, travel dates, guest count, room requirements and any invoicing or meal requirements. Confirm the exact property, availability, total price, inclusions and cancellation terms before committing to your clients.</p>
           </div>
           <a
-            href={WA + encodeURIComponent("Hi, I'd like corporate / group rates for Ritumbhara stays.")}
+            href={WA + encodeURIComponent("Hi Ritumbhara, could you quote for a group stay?\nDestination: \nCheck-in and check-out: \nRooms per night and total guests: \nVenue or office (if relevant): \nGST invoice or meals needed: ")}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center min-h-[44px] text-sm font-semibold text-burgundy underline decoration-burgundy/30 underline-offset-4"
