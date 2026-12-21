@@ -6,7 +6,6 @@ import type { Faq } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import AiFeatureTabs from "@/components/AiFeatureTabs";
 import Reveal from "@/components/Reveal";
-import CountUp from "@/components/CountUp";
 import HeroChat from "@/components/HeroChat";
 import DemoVideo from "@/components/DemoVideo";
 import AiStickyBar from "@/components/AiStickyBar";
@@ -23,7 +22,7 @@ export const metadata = {
 };
 
 const stats = [
-  { value: "90%", label: "of guest messages answered by AI across our own stays" },
+  { value: "Guest AI", label: "guest messaging and team escalation" },
   { value: "3", label: "destinations running on it: Jaipur, Sariska, Alwar" },
   { value: "Hindi + English", label: "staff agent understands Hindi and Hinglish" },
   { value: "₹499", label: "per unit per month to start" },
@@ -104,8 +103,8 @@ const plans = [
 
 const results = [
   { value: "12 months", label: "Airbnb Superhost status across our stays" },
-  { value: "90%", label: "of guest messages answered by AI" },
-  { value: "6+", label: "asset owners on the platform" },
+  { value: "Operations", label: "guest messaging, staff tasks and housekeeping in one system" },
+  { value: "Managed stays", label: "asset-owner partnerships are separate from software subscriptions" },
 ];
 
 const faqs: Faq[] = [
@@ -183,7 +182,7 @@ export default function AiPage() {
             {stats.map((s, i) => (
               <Reveal key={s.label} delay={i * 90}>
               <div>
-                <dt className="text-[2.3rem] font-bold leading-none text-gold mb-2"><CountUp value={s.value} /></dt>
+                <dt className="text-[2.3rem] font-bold leading-none text-gold mb-2">{s.value}</dt>
                 <dd className="text-sm text-ivory/70 leading-relaxed">{s.label}</dd>
               </div>
               </Reveal>
