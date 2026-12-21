@@ -20,6 +20,97 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    "slug": "jaipur-marathon-2027-bib-pickup-start",
+    "title": "AU Jaipur Marathon 2027: Bib Pickup and the 3 am Start",
+    "metaDescription": "Plan your full Jaipur Marathon weekend for 14 February 2027, from collecting your bib at the expo to reaching Albert Hall before the 3 am start.",
+    "excerpt": "The full marathon starts before dawn, and bib collection closes the day before. Plan both journeys before you book your Jaipur stay.",
+    "destinationTag": "Jaipur",
+    "publishedAt": "2026-12-21",
+    "readingMinutes": 4,
+    "heroImage": "/journal/studio-1211-gaitore.webp",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "If you are travelling to run the full AU Jaipur Marathon on Sunday, 14 February 2027, plan the weekend around two appointments. The first is collecting your bib on Friday or Saturday. The second is reporting at Albert Hall’s South Gate at 2:40 am on Sunday for the 3 am start. Getting to Jaipur on Saturday night could leave you with a room and a pair of running shoes but no bib."
+      },
+      {
+        "type": "heading",
+        "text": "Choose your arrival around bib collection"
+      },
+      {
+        "type": "paragraph",
+        "text": "The organiser lists Friday, 12 February and Saturday, 13 February for race-kit collection at the Health & Lifestyle Expo. Its full-marathon instructions ask runners to collect their kits in person with their registration confirmation and government-issued photo ID. Choose a train or flight after checking the expo address and collection hours for your day. Keep the confirmation and ID in the bag that travels with you."
+      },
+      {
+        "type": "paragraph",
+        "text": "If you arrive on Friday, collecting the kit that day leaves Saturday free for a meal with family or an early night. A Saturday arrival can also work if there is room between your expected arrival and the end of collection. Allow for the journey from the station or airport to the expo as well as the journey to your stay. The organiser rules out kit collection on race day."
+      },
+      {
+        "type": "heading",
+        "text": "Put the date on the cab booking"
+      },
+      {
+        "type": "paragraph",
+        "text": "The race-day schedule gives the full marathon a 3 am start at Albert Hall’s South Gate on JLN Road. The ride there belongs on Sunday’s calendar, even though you will probably arrange it over dinner on Saturday. Write out “early on Sunday, 14 February” when you confirm the pickup. Give the driver the address of your stay and the entrance named in your latest runner instructions."
+      },
+      {
+        "type": "paragraph",
+        "text": "Work backwards from reporting time. Ask the driver which drop-off point will be accessible under the race-day arrangements and how much walking that leaves. If a friend is running the half marathon, check their instructions separately. The organiser lists their start at 5 am. You can share a room without asking the later runner to spend the extra hours waiting at the gate."
+      },
+      {
+        "type": "heading",
+        "text": "Give the people coming to cheer their own plan"
+      },
+      {
+        "type": "paragraph",
+        "text": "Before you put your phone away for the night, agree how you will find each other after the run. A finish-line photograph is a lovely idea, but “by the finish” is a difficult meeting point for someone who has never been there. Use the latest organiser map to pick a place spectators can reach. Save a second meeting point in case access changes."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Send your companion your bib number and race category. Keep a copy on both phones so nobody has to search a busy family message thread in the morning.",
+          "Decide who will have the room key, the return address and a change of clothes. If your companion plans to come out later, make sure each of you can leave and return independently.",
+          "If you are travelling home on Sunday, compare checkout with your own expected finish and the return journey. Ask the host about luggage or a later checkout before counting on either."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "Leave a little space in the plan for the moment you do meet. Someone who has just run across a city might want breakfast, a quiet ride back or ten minutes to tell you about a particular stretch of road. A return journey you have already agreed on leaves room for all three."
+      },
+      {
+        "type": "heading",
+        "text": "Where to stay in Jaipur"
+      },
+      {
+        "type": "paragraph",
+        "text": "For two people looking at Jagatpura, Ritumbhara’s Studio 1211 has a queen bed and a kitchenette. Check the route from the studio to your confirmed drop-off before booking, particularly if the runner and spectator will travel separately. The property page below shows the room layout. Use the Jaipur serviced apartments guide to compare other options against the same two journeys: getting to the expo and reaching the start before dawn."
+      }
+    ],
+    "relatedDestinationSlugs": [
+      "jaipur"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/properties/studio-1211",
+        "label": "See Studio 1211 in Jagatpura"
+      },
+      {
+        "href": "/serviced-apartments-jaipur",
+        "label": "Compare serviced apartments in Jaipur"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://www.marathonjaipur.com/42k-run/",
+        "label": "Official full-marathon and bib collection instructions"
+      },
+      {
+        "href": "https://marathonjaipur.com/race-day-information",
+        "label": "Official race-day reporting and start times"
+      }
+    ]
+  },
+  {
     "slug": "alwar-wedding-guest-stays",
     "title": "Where to Stay as a Wedding Guest in Alwar",
     "metaDescription": "Plan an Alwar wedding stay around getting ready, family photos and the ride home. Compare a three-bedroom apartment and a studio at Wonder Megacity.",
