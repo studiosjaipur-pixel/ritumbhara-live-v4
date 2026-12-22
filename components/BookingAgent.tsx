@@ -1,4 +1,5 @@
 "use client";
+import TextConcierge from "@/components/TextConcierge";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { destinations } from "@/config/destinations.config";
@@ -64,6 +65,7 @@ const labelClass = "block text-xs font-semibold uppercase tracking-wide text-cha
 export default function BookingAgent() {
   const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
+  const [mode,setMode] = useState<"chat"|"guided">("chat");
   const [step, setStep] = useState<Step>("name");
   const [today, setToday] = useState("");
   const [name, setName] = useState("");
@@ -191,7 +193,7 @@ export default function BookingAgent() {
           <path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z" />
           <path d="M8.5 11h.01M12 11h.01M15.5 11h.01" strokeWidth="2.6" />
         </svg>
-        {open ? "Close" : "Book with agent"}
+        {open ? "Close" : "Ask our concierge"}
       </button>
 
       {open ? (
@@ -202,12 +204,12 @@ export default function BookingAgent() {
             (onPropertyPage ? "bottom-[calc(9rem+env(safe-area-inset-bottom))] lg:bottom-[calc(5rem+env(safe-area-inset-bottom))]" : "bottom-[calc(4.5rem+env(safe-area-inset-bottom))] sm:bottom-[calc(5rem+env(safe-area-inset-bottom))]")}
         >
           <div className="bg-burgundy text-ivory px-5 py-4">
-            <p className="font-display text-xl leading-tight">Namaste{firstName ? ", " + firstName : ""}. I can book your stay</p>
+            <p className="font-display text-xl leading-tight">Namaste{mode==="guided"&&firstName ? ", " + firstName : ""}. Your stay concierge</p>
             <p className="text-sm text-ivory/85 mt-1">Chat with me for a minute. I check live availability, recommend the best fit for your trip, then take you to secure checkout. I never ask for card details here.</p>
-            <p className="text-xs text-ivory/70 mt-2">Step {STEPS.indexOf(step) + 1} of {STEPS.length}</p>
+            <div className="flex gap-2 mt-3"><button type="button" aria-pressed={mode==="chat"} onClick={()=>setMode("chat")} className="min-h-[44px] px-3 border border-ivory/60 rounded-sm text-sm">Chat concierge</button><button type="button" aria-pressed={mode==="guided"} onClick={()=>setMode("guided")} className="min-h-[44px] px-3 border border-ivory/60 rounded-sm text-sm">Guided booking</button></div>
           </div>
 
-          <div ref={scrollRef} className="overflow-y-auto px-5 py-4 space-y-4">
+          <div ref={scrollRef} className="overflow-y-auto px-5 py-4 space-y-4">{mode==="chat"?<TextConcierge/>:<>
             {step === "name" ? (
               <>
                 <AgentSays>First, what should I call you?</AgentSays>
@@ -413,7 +415,7 @@ export default function BookingAgent() {
             <a href={waUrl} target="_blank" rel="noopener" data-wa-ref="W-AGENT" data-wa-cta="booking-agent"
               className="flex items-center justify-center min-h-[44px] w-full rounded-sm border border-sage text-sage text-sm font-semibold">
               Prefer a human? WhatsApp us
-            </a>
+            </a></>}
           </div>
         </div>
       ) : null}
