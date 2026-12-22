@@ -1,15 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { emptyTrip, interpret, promptTrip, readyTrip, todayIST } from "@/lib/voice-booking.mjs";
+import { microphoneCapability, createRecognitionSession } from "@/lib/voice-recognition.mjs";
 
-type Recognition = {
-  lang: string; continuous: boolean; interimResults: boolean;
-  onstart: (() => void) | null; onend: (() => void) | null;
-  onerror: ((event: {error: string}) => void) | null;
-  onresult: ((event: {results: ArrayLike<ArrayLike<{transcript: string}>>}) => void) | null;
-  start(): void; stop(): void; abort(): void;
-};
-type VoiceWindow = Window & {SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition};
+type VoiceWindow = Window & {SpeechRecognition?: new () => object; webkitSpeechRecognition?: new () => object};
 type Stay = {slug:string; name:string; type:string; destination:string; total:number; nights:number; matchedPreferences?:string[]; stayUrl:string; checkoutUrl:string; currency:string; maxGuests:number|null};
 const control = "w-full min-w-0 min-h-[44px] border border-charcoal/25 rounded-sm bg-white px-2 text-sm text-charcoal";
 const button = "min-h-[44px] px-3 rounded-sm border border-charcoal/25 text-sm font-medium disabled:opacity-50";
@@ -25,6 +19,9 @@ export default function VoiceBookingAssistant(){
   const [input,setInput]=useState("");
   const [language,setLanguage]=useState("en-IN");
   const [supported,setSupported]=useState(false);
+  const [capability,setCapability]=useState("");
+  const [attempted,setAttempted]=useState(false);
+  const [finishing,setFinishing]=useState(false);
   const [listening,setListening]=useState(false);
   const [speaking,setSpeaking]=useState(false);
   const [speechSupported,setSpeechSupported]=useState(false);
@@ -32,15 +29,13 @@ export default function VoiceBookingAssistant(){
   const [reply,setReply]=useState("Where would you like to stay: Jaipur, Alwar or Sariska?");
   const [status,setStatus]=useState<"idle"|"checking"|"done"|"error">("idle");
   const [results,setResults]=useState<Stay[]>([]);
-  const recognition=useRef<Recognition|null>(null);
-  const listenTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
+  const recognition=useRef<ReturnType<typeof createRecognitionSession>|null>(null);
   const request=useRef<AbortController|null>(null);
   const version=useRef(0);
   const playback=useRef<SpeechSynthesisUtterance|null>(null);
-  function clearTimer(){if(listenTimer.current){clearTimeout(listenTimer.current);listenTimer.current=null;}}
-  function abortRecognition(){clearTimer();const r=recognition.current;recognition.current=null;if(r){r.onend=null;r.onerror=null;r.onresult=null;r.onstart=null;try{r.abort();}catch{}}}
+  function abortRecognition(){const session=recognition.current;recognition.current=null;session?.cancel();}
   useEffect(()=>{
-    const w=window as VoiceWindow;setToday(todayIST());setSupported(!!(w.SpeechRecognition||w.webkitSpeechRecognition));setSpeechSupported("speechSynthesis" in window);
+    const w=window as VoiceWindow;setToday(todayIST());const reason=microphoneCapability(w);setCapability(reason);setSupported(!reason);setSpeechSupported("speechSynthesis" in window);
     const cancel=()=>{abortRecognition();setListening(false);if(playback.current){window.speechSynthesis.cancel();playback.current=null;setSpeaking(false);}};
     window.addEventListener("pagehide",cancel);
     return ()=>{window.removeEventListener("pagehide",cancel);abortRecognition();request.current?.abort();if(playback.current)window.speechSynthesis.cancel();};
@@ -51,17 +46,13 @@ export default function VoiceBookingAssistant(){
   function startVoice(){
     if(recognition.current||speaking)return;
     const w=window as VoiceWindow;const C=w.SpeechRecognition||w.webkitSpeechRecognition;
-    if(!C){setNote("Microphone input is not supported here. Type your request below.");return;}
-    setNote("Requesting microphone permission…");setListening(true);
-    const r=new C();recognition.current=r;r.lang=language;r.continuous=false;r.interimResults=false;
-    r.onstart=()=>{if(recognition.current===r)setNote("Listening… Speak now.");};
-    r.onresult=(e)=>{if(recognition.current!==r)return;const text=e.results[0]?.[0]?.transcript;if(text){setInput(text.slice(0,500));setNote("Review the transcription, then choose Apply request.");}};
-    r.onerror=()=>{if(recognition.current!==r)return;setNote("Could not recognise speech or access the microphone. Type your request instead.");abortRecognition();setListening(false);};
-    r.onend=()=>{if(recognition.current!==r)return;recognition.current=null;clearTimer();setListening(false);setNote(n=>n.startsWith("Listening")||n.startsWith("Requesting")?"No speech was recognised. Try again or type.":n);};
-    try{r.start();listenTimer.current=setTimeout(()=>{if(recognition.current===r){abortRecognition();setListening(false);setNote("Microphone stopped after 20 seconds. Try again or type.");}},20000);}
-    catch{abortRecognition();setListening(false);setNote("Couldn't start microphone. Please type instead.");}
+    const unsupported=microphoneCapability(w);if(!C||unsupported){setNote(unsupported||"Speech recognition is unavailable.");return;}
+    setAttempted(true);setListening(true);setFinishing(false);
+    const session=createRecognitionSession(C,language,(message:string)=>setNote(message),(text:string)=>setInput(text),()=>{recognition.current=null;setListening(false);setFinishing(false);});
+    recognition.current=session;session.start();
   }
-  function stopVoice(){abortRecognition();setListening(false);setNote("Microphone stopped. You can type your request.");}
+  function finishVoice(){if(recognition.current&&!finishing){setFinishing(true);recognition.current.finish();}}
+  function stopVoice(){abortRecognition();setListening(false);setFinishing(false);}
   function readReply(){
     if(!speechSupported||listening)return;
     if(speaking){window.speechSynthesis.cancel();playback.current=null;setSpeaking(false);return;}
@@ -85,15 +76,16 @@ export default function VoiceBookingAssistant(){
   }
   const ready=!!today&&readyTrip(trip,today);
   return <section aria-label="Voice booking assistant" className="space-y-3">
-    <p className="text-sm text-charcoal">Speak or type your new-stay request. This assistant understands common English and Hinglish booking phrases, not general questions.</p>
+    <p className="text-sm text-charcoal">1. Start the mic and speak when Listening appears, or type. 2. Review the text and select Apply request. 3. Confirm dates and guests, then check live stays. Common English and Hinglish booking phrases are supported, not general questions.</p>
     <p className="text-xs text-charcoal-soft">Microphone use is optional. Your browser may send audio to its speech recognition service. Ritumbhara does not record or store audio or transcripts. Please do not share names, phone numbers, payment details or booking IDs.</p>
     <form onSubmit={submit} className="space-y-2">
       <label htmlFor="voice-language" className="text-xs font-semibold">Speech language</label>
       <select id="voice-language" className={control} value={language} disabled={listening} onChange={e=>setLanguage(e.target.value)}><option value="en-IN">English / Hinglish</option><option value="hi-IN">Hindi / Hinglish</option></select>
       <div className="flex flex-wrap gap-2">
-        {supported?<button type="button" className={button} onClick={listening?stopVoice:startVoice} aria-pressed={listening} disabled={speaking}>{listening?"Stop microphone":"Start microphone"}</button>:<p className="text-xs">Microphone may not be supported here. Type below.</p>}
+        {supported?listening?<><button type="button" className={button} onClick={finishVoice} disabled={finishing}>{finishing?"Processing…":"Finish speaking"}</button><button type="button" className={button} onClick={stopVoice}>Cancel mic</button></>:<button type="button" className={button} onClick={startVoice} disabled={speaking}>{attempted?"Retry microphone":"Start microphone"}</button>:<p role="status" className="text-xs">{capability||"Checking browser microphone support…"}</p>}
       </div>
       <p role="status" aria-live="polite" className="text-xs text-charcoal-soft">{note}</p>
+      <details className="text-xs text-charcoal-soft"><summary className="cursor-pointer font-semibold min-h-[36px]">Microphone help / device dictation</summary><p>Open this HTTPS page directly in Chrome or Safari, not an embedded app. In Chrome allow the site’s microphone prompt; on Mac, also allow your browser under System Settings &gt; Privacy &amp; Security &gt; Microphone, then restart it if requested. If the browser speech service still fails, click the request field and use Mac Edit &gt; Start Dictation (enable Dictation in Keyboard settings if needed), or the microphone on your mobile keyboard. Review the words and select Apply request.</p></details>
       <label htmlFor="voice-query" className="text-xs font-semibold">Your request</label>
       <textarea id="voice-query" rows={3} maxLength={500} value={input} onChange={e=>setInput(e.target.value)} className={control+" py-2"} placeholder="Jaipur tomorrow, with my wife, need kitchenette." autoComplete="off"/>
       <button type="submit" className={primary+" w-full"} disabled={!input.trim()||listening}>Apply request</button>
@@ -109,7 +101,7 @@ export default function VoiceBookingAssistant(){
       <label className="block text-xs">Stay type<select className={control} value={trip.type} onChange={e=>update({...trip,type:e.target.value})}><option value="">Any type</option><option value="studio">Studio</option><option value="villa">Villa</option><option value="serviced apartment">Serviced apartment</option></select></label>
       <div className="flex flex-wrap gap-2">{Object.entries(labels).map(([id,label])=><button type="button" key={id} aria-pressed={trip.preferences.includes(id)} className={button+(trip.preferences.includes(id)?" bg-sage text-ivory":"")} onClick={()=>update({...trip,preferences:trip.preferences.includes(id)?trip.preferences.filter(p=>p!==id):[...trip.preferences,id]})}>{label}</button>)}</div>
     </fieldset>
-    <div className="flex gap-2"><button className={primary+" flex-1"} type="button" disabled={!ready||status==="checking"||listening} onClick={search}>{status==="checking"?"Checking…":"Check live stays"}</button><button className={button} type="button" onClick={()=>{stopVoice();update(emptyTrip());setInput("");setNote("");}}>Reset</button></div>
+    <div className="flex gap-2"><button className={primary+" flex-1"} type="button" disabled={!ready||status==="checking"||listening} onClick={search}>{status==="checking"?"Checking…":"Check live stays"}</button><button className={button} type="button" onClick={()=>{stopVoice();update(emptyTrip());setInput("");setNote("");setAttempted(false);}}>Reset</button></div>
     {results.map(r=><div key={r.slug} className="border border-charcoal/15 rounded-sm bg-white p-3 space-y-2"><p className="font-semibold">{r.name}</p><p className="text-xs">{r.type} · {r.destination}</p><p className="font-semibold">₹{r.total.toLocaleString("en-IN")} total · {r.nights} nights</p><div className="flex flex-wrap gap-2"><a className={button+" inline-flex items-center"} href={"/properties/"+r.slug}>View stay</a><a className={primary+" inline-flex items-center"} href={safeCheckout(r.checkoutUrl)||"/book"}>Continue to checkout</a></div></div>)}
     <p className="text-xs text-charcoal-soft">No booking or payment takes place here. You can also <a href="/book" className="underline">browse stays</a> or <a href="/contact" className="underline">contact our team</a>.</p>
   </section>;
