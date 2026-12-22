@@ -5,6 +5,7 @@ import { breadcrumbSchema, faqSchema, pageSchema } from "@/lib/schema";
 import type { Faq } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import FaqSection from "@/components/FaqSection";
+import { WHATSAPP_BASE_URL } from "@/lib/whatsapp";
 
 const aboutTitle = "About Us: Hosted Stays Across Rajasthan";
 const aboutDescription = "Ritumbhara is a hospitality management company built to bring one consistent standard to hotels, studios, villas and serviced apartments across India.";
@@ -78,7 +79,7 @@ export default function AboutPage() {
                                                                                  React.createElement("h2", { className: "text-[1.6rem] leading-tight text-charcoal mb-2" }, "For property owners"),
                                                                                  React.createElement("p", { className: "text-[15px] text-charcoal-soft leading-relaxed mb-2" }, "Own a villa or other hospitality property in Jaipur, Alwar or near Sariska? Tell us where it is, how many bedrooms it has, and whether it’s ready for guests. In a Franchise-Owned, Company-Operated partnership, you retain ownership while Ritumbhara runs the agreed operations."),
                                                                                  React.createElement("div", { className: "flex flex-wrap gap-x-6" },
-                                                                                                     React.createElement("a", { href: "https://wa.me/919503002629?text=Hi%20Ritumbhara%2C%20I%E2%80%99d%20like%20to%20discuss%20a%20property%20partnership.%0AProperty%20location%3A%0ABedrooms%3A%0AGuest-ready%20or%20under%20development%3A%0ARef%3A%20WEBSITE-OWNER-ABOUT", className: linkClass + " inline-flex items-center min-h-[44px] font-semibold" }, "Discuss your property on WhatsApp"),
+                                                                                                     React.createElement("a", { href: WHATSAPP_BASE_URL + "?text=Hi%20Ritumbhara%2C%20I%E2%80%99d%20like%20to%20discuss%20a%20property%20partnership.%0AProperty%20location%3A%0ABedrooms%3A%0AGuest-ready%20or%20under%20development%3A%0ARef%3A%20WEBSITE-OWNER-ABOUT", className: linkClass + " inline-flex items-center min-h-[44px] font-semibold" }, "Discuss your property on WhatsApp"),
                                                                                                      React.createElement("a", { href: "/partner-onboarding.html", className: linkClass + " inline-flex items-center min-h-[44px]" }, "Already in touch? Start owner onboarding")
                                                                                                    )
                                                                                ),
