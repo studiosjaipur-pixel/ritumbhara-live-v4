@@ -20,6 +20,130 @@ export interface JournalPost {
 
 export const journalPosts: JournalPost[] = [
   {
+    "slug": "live-theatre-in-jaipur",
+    "title": "Live Theatre in Jaipur: A Guide to the Pink City’s Stage",
+    "metaDescription": "Discover where to watch live plays in Jaipur, how to plan a theatre evening, and how visiting performers and festival teams can arrange a stay.",
+    "excerpt": "Explore a different side of Jaipur after the forts and bazaars: live theatre, local storytelling and an evening shared with the city.",
+    "destinationTag": "Jaipur",
+    "publishedAt": "2026-12-22",
+    "readingMinutes": 4,
+    "heroImage": "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u69eb3760dfbec/03u69f0554772bec.jpg",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "If you are visiting Jaipur, leave one evening for a live play. Jawahar Kala Kendra, Ravindra Manch and Rajasthan International Centre are three places to begin looking for theatre and cultural programmes. A performance can introduce you to the city in a way that a monument cannot: through the stories, languages and conversations of the people who live here."
+      },
+      {
+        "type": "paragraph",
+        "text": "Cover photo: Ritumbhara’s Studio 1212 in Jeerota, Jaipur, a stay option for your visit, not a theatre venue."
+      },
+      {
+        "type": "heading",
+        "text": "Why Jaipur’s theatre scene deserves your attention"
+      },
+      {
+        "type": "paragraph",
+        "text": "Aarya Shetty’s December 2026 report for Business Standard shares data from BookMyShow: sales of theatre tickets through the platform rose almost 70% in three years, and around 60% of people making play bookings were attending theatre for the first time. Jaipur recorded eight times its earlier sales on the platform. That is a promising signal, not a measure of total theatre attendance in Jaipur. The report does not establish why Jaipur grew in particular or how large its starting audience was."
+      },
+      {
+        "type": "paragraph",
+        "text": "For a traveller, the interesting shift is that live performances can become part of a city break. You might spend the afternoon discovering an old building, then hear a contemporary story onstage. A small play in Hindi or a bilingual production can reveal another side of Rajasthan without requiring a long itinerary."
+      },
+      {
+        "type": "heading",
+        "text": "Three places to look for a Jaipur performance"
+      },
+      {
+        "type": "paragraph",
+        "text": "Jawahar Kala Kendra (JKK), JLN Road. This multidisciplinary arts centre hosts theatre, exhibitions, music and dance. Start with its official events calendar, which names the programme and performance space. Check whether the show is in Rangayan or another venue within the complex."
+      },
+      {
+        "type": "paragraph",
+        "text": "Ravindra Manch, Ram Niwas Garden. Rajasthan’s government established this cultural venue to support drama, dance and music. It is a useful option to investigate when you are spending the day around Albert Hall Museum. Check the programme announced by the individual organiser, rather than assuming there is a performance every evening."
+      },
+      {
+        "type": "paragraph",
+        "text": "Rajasthan International Centre, Sansthan Path, JLN Marg. This centre has auditoriums for cultural programmes and other events. Check the centre’s programme notices and the organiser’s listing for the specific hall and admission arrangements. The theatre links at the end of this guide are a starting point, not a promise of a show on your dates."
+      },
+      {
+        "type": "heading",
+        "text": "Make a theatre evening part of your itinerary"
+      },
+      {
+        "type": "paragraph",
+        "text": "Build your sightseeing around the performance you choose. If you are around Ram Niwas Garden, an afternoon at Albert Hall can pair well with a nearby evening programme. For JKK or Rajasthan International Centre, leave time to travel from the old city. Have an early meal or agree where you will eat afterwards, rather than squeezing dinner into the half-hour before a performance."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Check the performance language, duration, age guidance and accessibility before buying tickets, especially if travelling with children or someone who has limited mobility.",
+          "Use the venue’s official programme and the organiser’s ticketing instructions. Some productions may be ticketed elsewhere; not seeing a listing on BookMyShow does not mean there is no theatre.",
+          "Allow time for the entry queue and seating. Silence your phone and follow the organiser’s rules on photography, recording and late entry.",
+          "Save the correct venue address and arrange the return journey to your accommodation, checking traffic for your date and show time."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Supporting Jaipur’s artists and theatre teams"
+      },
+      {
+        "type": "paragraph",
+        "text": "At Ritumbhara Hospitality, we believe a good stay should help people connect with the destination, not simply sleep there. We would like to help visitors discover local performances and make Jaipur a more welcoming stop for touring artists. We welcome conversations with theatre groups, festival organisers, performers and production crews about becoming an accommodation partner."
+      },
+      {
+        "type": "paragraph",
+        "text": "A touring team often needs more than a room list: different arrival times, rehearsal and performance schedules, and a reliable way to return from the venue afterwards. For a possible partnership, tell us your dates, venue, team size, preferred room arrangements and any invoicing needs. We can discuss the accommodation options that fit your production schedule. This is an invitation to collaborate, not an announcement of an existing venue partnership or confirmed festival accommodation."
+      },
+      {
+        "type": "heading",
+        "text": "Where to stay in Jaipur"
+      },
+      {
+        "type": "paragraph",
+        "text": "Ritumbhara’s Jaipur studios are at Ashadeep Rainbow Studios in Jagatpura. Studio 1212 in Jeerota has a queen bed, work desk and kitchenette for up to two guests. If you are visiting for a performance, check the route between your venue and the studio before choosing your dates. Browse the serviced apartments guide for other layouts, or use our contact page to enquire about accommodation for an entire theatre team. Availability and arrangements are confirmed separately."
+      }
+    ],
+    "relatedDestinationSlugs": [
+      "jaipur"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/properties/studio-1212",
+        "label": "See Studio 1212 in Jagatpura"
+      },
+      {
+        "href": "/serviced-apartments-jaipur",
+        "label": "Compare Jaipur serviced apartments"
+      },
+      {
+        "href": "/contact",
+        "label": "Enquire about theatre team accommodation"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://www.business-standard.com/entertainment/mumbai-s-theatre-scene-finds-a-new-audience-for-its-next-big-act-126121801424_1.html",
+        "label": "Business Standard: theatre audience trends (18 December 2026)"
+      },
+      {
+        "href": "https://jkk.artandculture.rajasthan.gov.in/content/ArtandCulture/en/jawahar-kala-kendra/jkk-calendar/JKKsEVENT.html",
+        "label": "Jawahar Kala Kendra official events calendar"
+      },
+      {
+        "href": "https://www.tourism.rajasthan.gov.in/jaipur.html",
+        "label": "Rajasthan Tourism: Ram Niwas Garden and Ravindra Manch"
+      },
+      {
+        "href": "https://ricjaipur.org/",
+        "label": "Rajasthan International Centre official website"
+      },
+      {
+        "href": "https://in.bookmyshow.com/explore/experience-stage-craft-jaipur",
+        "label": "Browse Jaipur’s theatre listings on BookMyShow"
+      }
+    ]
+  },
+  {
     "slug": "jaipur-marathon-2027-bib-pickup-start",
     "title": "AU Jaipur Marathon 2027: Bib Pickup and the 3 am Start",
     "metaDescription": "Plan your full Jaipur Marathon weekend for 14 February 2027, from collecting your bib at the expo to reaching Albert Hall before the 3 am start.",
