@@ -10,7 +10,7 @@ const qa = [
 ];
 
 export default function HeroChat() {
-  const [msgs, setMsgs] = useState<Msg[]>([{ from: "ai", text: "Hi! I am the Ritumbhara AI concierge. Tap a question to see how I reply." }]);
+  const [msgs, setMsgs] = useState<Msg[]>([{ from: "ai", text: "This is a mockup of the Ritumbhara AI concierge. Tap a question to see a sample reply." }]);
   const [typing, setTyping] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -31,9 +31,8 @@ export default function HeroChat() {
   return (
     <div className="ai-float bg-ivory rounded-2xl shadow-[0_18px_50px_-18px_rgba(38,34,31,0.35)] border border-line overflow-hidden">
       <div className="flex items-center gap-3 px-5 py-3 bg-burgundy text-ivory">
-        <span aria-hidden className="w-2 h-2 rounded-full bg-[#7BD88F]" />
         <span className="text-sm font-semibold">Ritumbhara AI concierge</span>
-        <span className="ml-auto text-xs text-ivory/70">Sample replies</span>
+        <span className="ml-auto text-xs text-ivory/70">Mockup · sample replies</span>
       </div>
       <div ref={box} className="h-[280px] overflow-y-auto px-5 py-4 space-y-3" aria-live="polite">
         {msgs.map((m, i) => (
