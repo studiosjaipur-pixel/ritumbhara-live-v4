@@ -19,6 +19,102 @@ export interface JournalPost {
 }
 
 export const journalPosts: JournalPost[] = [
+  // Studio 807 cover matches its live Ritumbhara booking card and property gallery.
+  {
+    "slug": "alwar-by-train-fateh-jung-purjan-vihar",
+    "title": "Fateh Jung’s Tomb and Purjan Vihar by Train",
+    "metaDescription": "Arrive in Alwar by train and plan a half-day around Fateh Jung’s Tomb and Purjan Vihar, with time for breakfast and advice on where to stay.",
+    "excerpt": "Start near Alwar Junction with a sandstone tomb, then take a short ride to a historic city garden. Here’s how to fit both around your train.",
+    "destinationTag": "Alwar",
+    "publishedAt": "2026-12-23",
+    "readingMinutes": 4,
+    "heroImage": "/journal/studio-807-siliserh-guide.webp",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "If you arrive at Alwar Junction with half a day to spare, visit Fateh Jung’s Tomb near the station and then take a local ride to Purjan Vihar. The tomb gives you a building to look at closely. The garden gives you somewhere to slow down after the train. Keep about three hours for the two stops, a bite to eat and local rides. Add time if you need to drop bags or catch a connecting train."
+      },
+      {
+        "type": "heading",
+        "text": "Plan around the train and the tomb opening"
+      },
+      {
+        "type": "paragraph",
+        "text": "If you’re coming from Jaipur, search for trains to Alwar Junction (AWR) in Indian Railways’ National Train Enquiry System. Check the return before committing to a same-day trip and recheck running status on the morning you travel. Incredible India lists the tomb’s visiting hours as 10 am to 5 pm. Check current access before going, especially on a holiday. If your train arrives well before 10, start with tea and a pyaaz kachori, the onion-filled snack suggested in Incredible India’s Alwar itinerary."
+      },
+      {
+        "type": "paragraph",
+        "text": "With a suitcase, agree on a drop-off with your accommodation before counting on an early bag drop. If you are just in town for the day, bring what you are comfortable carrying and leave enough time to get back through the station. Set an alarm for when you want to leave the garden if you have a fixed onward train."
+      },
+      {
+        "type": "heading",
+        "text": "Look up before you go inside"
+      },
+      {
+        "type": "paragraph",
+        "text": "Fateh Jung’s Tomb is also called Fateh Jang Gumbad. Start outside and step back, where permitted, until you can see the dome and the four corner minarets in the same view. Incredible India describes a five-storey monument with square lower levels and octagonal minarets. Look for where the straight lines of the lower building give way to the curve of the dome. If the interior is open, ask which parts visitors can enter and allow time to read the signage. The exterior is worth a stop on its own."
+      },
+      {
+        "type": "heading",
+        "text": "Leave the second half for Purjan Vihar"
+      },
+      {
+        "type": "paragraph",
+        "text": "Take an auto-rickshaw or cab to Purjan Vihar, a historic garden in central Alwar laid out in 1868. You may also hear it called Company Bagh. The garden has a section known as Shimla. Ask which parts are open when you arrive, then take a short loop on the open paths. If you are meeting your driver again, choose a clear pickup point before you walk in. Save the garden entrance separately from the tomb on your map."
+      },
+      {
+        "type": "list",
+        "items": [
+          "In cooler weather, give yourself time to sit in the garden and stop for lunch before the return ride.",
+          "In hotter months, make the tomb your first stop once it opens. Keep the garden walk short and plan a seated meal afterwards.",
+          "If rain or a delayed arrival takes away an hour, keep the tomb as your main stop and leave the garden for another day."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Choose where to spend the night"
+      },
+      {
+        "type": "paragraph",
+        "text": "If this is a short stop between trains, look first at how you’ll get to and from Alwar Junction. An Alwar city stay also makes sense if you want a second day for the City Palace or local markets. If the next morning is about a Sariska safari, choose where to sleep after checking the gate and reporting time on your permit. Arrange the road transfer before you turn in."
+      },
+      {
+        "type": "paragraph",
+        "text": "For one or two travellers spending the night in Alwar, Studio 807 is at Wonder Megacity on 200 Ft Road. Its official booking photo, shown above, gives you a look at the bed and the slatted partition. Look up the drive from the station at your expected arrival time before booking and save the property pin for your driver."
+      }
+    ],
+    "relatedDestinationSlugs": [
+      "alwar"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/properties/studio-807-alwar#book",
+        "label": "Check dates and book Studio 807 in Alwar"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://www.incredibleindia.gov.in/en/rajasthan/alwar/tomb-of-fateh-jung",
+        "label": "Incredible India on Fateh Jung’s Tomb and visiting hours"
+      },
+      {
+        "href": "https://www.incredibleindia.gov.in/en/rajasthan/alwar/rajasthan-a-quick-guide-to-alwar",
+        "label": "Incredible India’s guide to Purjan Vihar and Alwar"
+      },
+      {
+        "href": "https://www.incredibleindia.gov.in/en/trips/trip-listing/timeless-tales-of-tranquil-alwar",
+        "label": "Incredible India’s Alwar itinerary and breakfast suggestion"
+      },
+      {
+        "href": "https://cris.org.in/loadpage?page=proNTES",
+        "label": "Indian Railways’ train enquiry system guide"
+      },
+      {
+        "href": "https://www.rajasthandirect.com/tourism/gardens/company-bagh-alwar",
+        "label": "Company Bagh and Purjan Vihar names"
+      }
+    ]
+  },
   {
     "slug": "live-theatre-in-jaipur",
     "title": "Live Theatre in Jaipur: A Guide to the Pink City’s Stage",
