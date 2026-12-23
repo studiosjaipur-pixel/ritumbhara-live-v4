@@ -12,7 +12,7 @@ import AiStickyBar from "@/components/AiStickyBar";
 import AiEarlyAccessForm from "@/components/AiEarlyAccessForm";
 
 const title = "Ritumbhara AI: Operations Platform for Short-Term Rental Hosts";
-const description = "Ritumbhara AI runs guest messaging, tickets and housekeeping for Indian short-term rental hosts. Built and tested across Ritumbhara's own stays in Jaipur, Sariska and Alwar.";
+const description = "Ritumbhara AI is being built to handle guest messaging, tickets and housekeeping for Indian short-term rental hosts. See the product mockups and join the early access list.";
 
 export const metadata = {
   title,
@@ -22,9 +22,9 @@ export const metadata = {
 };
 
 const stats = [
-  { value: "Guest AI", label: "guest messaging and team escalation" },
-  { value: "3", label: "destinations running on it: Jaipur, Sariska, Alwar" },
-  { value: "Hindi + English", label: "staff agent understands Hindi and Hinglish" },
+  { value: "Guest AI", label: "designed for guest messaging and team escalation" },
+  { value: "3", label: "destinations where we host: Jaipur, Sariska, Alwar" },
+  { value: "Hindi + English", label: "languages the staff agent is designed to understand, Hinglish included" },
   { value: "₹499", label: "per unit per month to start" },
 ];
 
@@ -41,7 +41,7 @@ const steps = [
   {
     eyebrow: "Guests",
     heading: "Answer every guest, on the channel they use",
-    body: "Guests on WhatsApp and the booking apps get quick, accurate replies about check-in, Wi-Fi, directions and house rules. Anything the AI cannot settle goes to your team with the full chat attached.",
+    body: "The concierge is designed to reply to guests on WhatsApp and the booking apps about check-in, Wi-Fi, directions and house rules. Anything the AI cannot settle will go to your team with the full chat attached.",
     chat: [
       ["guest", "What time is check-in? Can we come early?"],
       ["ai", "Check-in is from 1 pm. I'll ask the team about an early arrival and confirm shortly."],
@@ -50,7 +50,7 @@ const steps = [
   {
     eyebrow: "Staff",
     heading: "Give your team an agent that speaks their language",
-    body: "Caretakers and housekeepers send updates in Hindi or Hinglish. The agent turns them into tasks and tickets, so nothing lives only in a WhatsApp group.",
+    body: "Caretakers and housekeepers will be able to send updates in Hindi or Hinglish. The agent is designed to turn them into tasks and tickets, so nothing lives only in a WhatsApp group.",
     chat: [
       ["staff", "Room 3 mein AC kharab hai"],
       ["ai", "Ticket created: AC repair, Room 3. Assigned to maintenance, due today 6 pm."],
@@ -59,7 +59,7 @@ const steps = [
   {
     eyebrow: "You",
     heading: "See every property without being on site",
-    body: "Open one dashboard to check what is clean, what is broken and what is overdue. Housekeeping photos show the work was done, so you spend less time chasing.",
+    body: "One dashboard is planned to show what is clean, what is broken and what is overdue. Housekeeping photos will show the work was done, so you spend less time chasing.",
     chat: [
       ["ai", "Today: 4 check-ins, 3 rooms ready, 1 ticket overdue (geyser, Unit 7)."],
     ],
@@ -68,8 +68,8 @@ const steps = [
 
 const whoFor = [
   { name: "Self-managing hosts", text: "You handle a few units yourself and want your nights and weekends back." },
-  { name: "Growing operators", text: "You are scaling past 10 units and messages, tasks and staff are getting hard to track. This is who we built it for." },
-  { name: "Managed by Ritumbhara", text: "Prefer to hand over operations? Our FOCO model keeps the asset yours while we run it on this same system." },
+  { name: "Growing operators", text: "You are scaling past 10 units and messages, tasks and staff are getting hard to track. This is who we are building it for." },
+  { name: "Managed by Ritumbhara", text: "Prefer to hand over operations? Our FOCO model keeps the asset yours while our team runs it." },
 ];
 
 const tabs = [
@@ -98,22 +98,22 @@ const channels = ["Airbnb", "Booking.com", "Agoda", "MakeMyTrip", "Expedia", "Wh
 
 const plans = [
   { name: "Software", price: "₹499", unit: "per unit / month", points: ["Guest concierge and unified inbox", "Hindi and Hinglish staff agent", "SLA tickets and housekeeping proof", "Live dashboard", "AI add-ons priced separately"], cta: "Get early access", featured: false },
-  { name: "Managed by Ritumbhara", price: "Revenue share", unit: "up to 30% of booking revenue", points: ["You keep the asset, we run it (FOCO model)", "Our team, our standard, our platform", "Pricing, guest care and housekeeping handled", "Available in Jaipur, Sariska and Alwar"], cta: "Talk to us", featured: true },
+  { name: "Managed by Ritumbhara", price: "Revenue share", unit: "up to 30% of booking revenue", points: ["You keep the asset, we run it (FOCO model)", "Our team, our standard", "Pricing, guest care and housekeeping handled", "Available in Jaipur, Sariska and Alwar"], cta: "Talk to us", featured: true },
 ];
 
 const results = [
   { value: "12 months", label: "Airbnb Superhost status across our stays" },
-  { value: "Operations", label: "guest messaging, staff tasks and housekeeping in one system" },
+  { value: "In development", label: "guest messaging, staff tasks and housekeeping, designed as one system" },
   { value: "Managed stays", label: "asset-owner partnerships are separate from software subscriptions" },
 ];
 
 const faqs: Faq[] = [
-  { question: "What is Ritumbhara AI?", answer: "An operations platform for short-term rental hosts in India. It handles guest messages, staff tasks, tickets and housekeeping checks in one system." },
-  { question: "Where has it been used so far?", answer: "Ritumbhara built it for its own stays in Jaipur, Sariska and Alwar and has been running it there. We are now opening it to other hosts." },
+  { question: "What is Ritumbhara AI?", answer: "An operations platform we are building for short-term rental hosts in India. It is designed to handle guest messages, staff tasks, tickets and housekeeping checks in one system." },
+  { question: "Is the AI concierge live today?", answer: "Not yet. The chats, screens and demo video on this page are mockups that show how it is designed to work. Join the early access list and we will contact you as it becomes available." },
   { question: "How much does it cost?", answer: "SaaS plans start at ₹499 per unit per month. AI add-ons are priced separately. Contact us for a quote for your portfolio." },
-  { question: "Does it work with my existing setup?", answer: "It runs on top of the IntelliStay property management system, which connects to Airbnb, Booking.com and Agoda. Tell us what you use today and we will confirm the fit." },
-  { question: "Is it only for large portfolios?", answer: "It is built for hosts scaling beyond 10 units, though smaller hosts are welcome to ask." },
-  { question: "Can Ritumbhara manage my property instead?", answer: "Yes. Under our FOCO model you keep the asset and we operate it, using the same platform." },
+  { question: "Does it work with my existing setup?", answer: "It is designed to run on top of the IntelliStay property management system, which connects to Airbnb, Booking.com and Agoda. Tell us what you use today and we will confirm the fit." },
+  { question: "Is it only for large portfolios?", answer: "It is being built for hosts scaling beyond 10 units, though smaller hosts are welcome to ask." },
+  { question: "Can Ritumbhara manage my property instead?", answer: "Yes. Under our FOCO model you keep the asset and we operate it." },
 ];
 
 const btn = "inline-flex items-center justify-center min-h-[52px] px-7 bg-burgundy text-ivory font-semibold rounded-full shadow-[0_10px_30px_-10px_rgba(151,24,60,0.6)] hover-fine:bg-burgundy-deep hover-fine:-translate-y-0.5 active:scale-[0.97] transition-[background-color,transform,box-shadow] duration-200";
@@ -132,18 +132,18 @@ export default function AiPage() {
       <section className="ai-mesh pt-14 lg:pt-20 pb-16 lg:pb-28">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-[1.1fr_0.9fr] gap-12 items-center">
           <div>
-            <p className={eyebrow}><span aria-hidden className="w-1.5 h-1.5 rounded-full bg-burgundy" />Ritumbhara AI · Software for hosts · Now opening across India</p>
+            <p className={eyebrow}><span aria-hidden className="w-1.5 h-1.5 rounded-full bg-burgundy" />Ritumbhara AI · Software for hosts · In development</p>
             <h1 className="text-[2.5rem] sm:text-[3.2rem] lg:text-[4.2rem] text-charcoal mb-6">
               Run more rentals with <span className="ai-grad">less chasing</span>
             </h1>
             <p className="text-lg text-charcoal-soft leading-relaxed max-w-xl mb-8">
-              The AI operations platform for Indian short-term rental hosts. Guest chats, staff tasks and housekeeping checks, handled in one place.
+              We are building an AI operations platform for Indian short-term rental hosts, to bring guest chats, staff tasks and housekeeping checks into one place.
             </p>
             <div className="flex flex-wrap gap-4 mb-8">
               <Link href="/contact" className={btn}>Get early access</Link>
               <a href="#how-it-works" className={btnGhost}>See how it works</a>
             </div>
-            <p className="text-sm text-charcoal-muted">Works with Airbnb, Booking.com, Agoda and WhatsApp</p>
+            <p className="text-sm text-charcoal-muted">Designed to work with Airbnb, Booking.com, Agoda and WhatsApp. The screens and chats on this page are mockups.</p>
             <p className="text-sm text-charcoal-muted mt-2">A separate product from the Ritumbhara team. Looking for a place to stay? <Link href="/destinations" className="underline underline-offset-2">Browse our stays</Link>.</p>
           </div>
           <HeroChat />
@@ -152,16 +152,17 @@ export default function AiPage() {
 
       <section className="max-w-5xl mx-auto px-6 lg:px-10 pt-4 pb-16 lg:pb-20">
         <Reveal>
-          <p className={eyebrow}>Product demo</p>
-          <h2 className="text-[2rem] lg:text-[2.7rem] text-charcoal mb-3">See Ritumbhara OS in action</h2>
-          <p className="text-[16px] text-charcoal-soft max-w-2xl mb-8">A tour of the app our team uses every day, from the unified inbox and the AI agent to bookings, operations, leads, memberships, inventory, analytics and SEO. Guest names and messages shown are samples.</p>
+          <p className={eyebrow}>Product mockup</p>
+          <h2 className="text-[2rem] lg:text-[2.7rem] text-charcoal mb-3">See how Ritumbhara OS is designed to work</h2>
+          <p className="text-[16px] text-charcoal-soft max-w-2xl mb-8">A mockup tour, from the unified inbox and the AI agent to bookings, operations, leads, memberships, inventory, analytics and SEO. The guest names, messages and figures shown are samples.</p>
           <DemoVideo src="/ritumbhara-os-demo.mp4" poster="/ritumbhara-os-demo-poster.jpg" />
         </Reveal>
       </section>
 
       <section className="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-20">
         <p className={eyebrow}>What do you need help with?</p>
-        <h2 className="text-[2rem] lg:text-[2.7rem] text-charcoal mb-8">Pick the part of hosting that eats your time</h2>
+        <h2 className="text-[2rem] lg:text-[2.7rem] text-charcoal mb-3">Pick the part of hosting that eats your time</h2>
+        <p className="text-[16px] text-charcoal-soft max-w-2xl mb-8">This is what we are building for each one.</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {audiences.map((a, i) => (
             <Reveal key={a.name} delay={i * 70}>
@@ -177,7 +178,7 @@ export default function AiPage() {
 
       <section className="px-4 lg:px-10"><div className="bg-charcoal text-ivory py-14 lg:py-16 rounded-3xl max-w-7xl mx-auto">
         <div className="px-6 lg:px-12">
-          <h2 className="text-[1.8rem] lg:text-[2.2rem] mb-10">Built where it counts: our own properties</h2>
+          <h2 className="text-[1.8rem] lg:text-[2.2rem] mb-10">Designed by hosts who run their own properties</h2>
           <dl className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {stats.map((s, i) => (
               <Reveal key={s.label} delay={i * 90}>
@@ -198,6 +199,7 @@ export default function AiPage() {
               {s.chat.map((m, j) => (
                 <div key={j} className={"max-w-[85%] rounded-2xl px-4 py-3 text-sm " + (m[0] === "ai" ? "ml-auto bg-burgundy text-ivory" : "bg-ivory text-charcoal")}>{m[1]}</div>
               ))}
+              <p className="text-xs text-charcoal-muted pt-1">Mockup with sample messages</p>
             </div>
             <div>
               <p className={eyebrow}>{s.eyebrow}</p>
@@ -228,13 +230,14 @@ export default function AiPage() {
 
       <section id="features" className="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-24 scroll-mt-32">
         <p className={eyebrow}>Everything in one platform</p>
-        <h2 className="text-[2rem] lg:text-[2.7rem] text-charcoal mb-8">Explore what it covers</h2>
+        <h2 className="text-[2rem] lg:text-[2.7rem] text-charcoal mb-8">Explore what it is designed to cover</h2>
         <AiFeatureTabs tabs={tabs} />
       </section>
 
       <section id="agents" className="max-w-7xl mx-auto px-6 lg:px-10 pb-16 lg:pb-24 scroll-mt-32">
         <p className={eyebrow}>The agents</p>
-        <h2 className="text-[2rem] lg:text-[2.7rem] text-charcoal mb-8">Six agents, one system</h2>
+        <h2 className="text-[2rem] lg:text-[2.7rem] text-charcoal mb-3">Six agents, designed as one system</h2>
+        <p className="text-[16px] text-charcoal-soft max-w-2xl mb-8">These are in development. This is what each one is designed to do.</p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-4 lg:gap-5">
           {agents.map((a, i) => {
             const span = ["lg:col-span-4", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-6"][i];
@@ -254,9 +257,9 @@ export default function AiPage() {
 
       <section className="max-w-7xl mx-auto px-6 lg:px-10 pb-16 lg:pb-24">
         <Reveal>
-          <p className={eyebrow}>Proven on our own stays</p>
-          <h2 className="text-[2rem] lg:text-[2.7rem] text-charcoal mb-3">We run on it every day</h2>
-          <p className="text-[16px] text-charcoal-soft max-w-2xl mb-8">Ritumbhara AI started as the system behind our own properties in Jaipur, Sariska and Alwar. What works for us is what we are opening up to you.</p>
+          <p className={eyebrow}>Where it comes from</p>
+          <h2 className="text-[2rem] lg:text-[2.7rem] text-charcoal mb-3">Shaped by running our own stays</h2>
+          <p className="text-[16px] text-charcoal-soft max-w-2xl mb-8">We host guests at our own properties in Jaipur, Sariska and Alwar. Ritumbhara AI is designed around the problems we deal with there.</p>
         </Reveal>
         <div className="grid sm:grid-cols-3 gap-4 lg:gap-5">
           {results.map((r, i) => (
@@ -291,11 +294,11 @@ export default function AiPage() {
 
       <section className="max-w-7xl mx-auto px-6 lg:px-10 py-16 lg:py-20 overflow-hidden">
         <Reveal>
-          <p className={eyebrow}>Connects with</p>
+          <p className={eyebrow}>Planned connections</p>
           <h2 className="text-[2rem] lg:text-[2.7rem] text-charcoal mb-3">Your channels, one inbox</h2>
-          <p className="text-[16px] text-charcoal-soft max-w-3xl mb-8">Runs on top of the IntelliStay property management system, which links your booking-site listings. Guests and staff are reached on WhatsApp.</p>
+          <p className="text-[16px] text-charcoal-soft max-w-3xl mb-8">Designed to run on top of the IntelliStay property management system, which links your booking-site listings, and to reach guests and staff on WhatsApp.</p>
         </Reveal>
-        <div className="ai-marquee-wrap relative" aria-label="Supported channels">
+        <div className="ai-marquee-wrap relative" aria-label="Planned channels">
           <div className="flex w-max ai-marquee gap-3">
             {[...channels, ...channels].map((c, i) => (
               <span key={c + i} aria-hidden={i >= channels.length} className="px-6 py-3 rounded-full border border-line bg-ivory text-[14px] font-semibold text-charcoal whitespace-nowrap">{c}</span>
@@ -307,7 +310,8 @@ export default function AiPage() {
       <section id="pricing" className="max-w-7xl mx-auto px-6 lg:px-10 pb-16 lg:pb-24 scroll-mt-32">
         <Reveal>
           <p className={eyebrow}>Pricing</p>
-          <h2 className="text-[2rem] lg:text-[2.7rem] text-charcoal mb-8">Simple, per unit</h2>
+          <h2 className="text-[2rem] lg:text-[2.7rem] text-charcoal mb-3">Simple, per unit</h2>
+          <p className="text-[16px] text-charcoal-soft max-w-2xl mb-8">The software is in development. Join the early access list and we will contact you as it opens.</p>
         </Reveal>
         <div className="grid md:grid-cols-2 gap-5 lg:gap-6">
           {plans.map((pl, i) => (
@@ -350,7 +354,7 @@ export default function AiPage() {
         <div id="early-access" className="bg-burgundy text-ivory rounded-3xl px-6 py-12 sm:px-14 scroll-mt-32">
           <div className="w-full">
             <h2 className="text-[1.9rem] lg:text-[2.4rem] leading-tight mb-2">Ready to spend less time on the phone?</h2>
-            <p className="text-ivory/80 mb-6">Tell us about your units and we will show you how it would run.</p>
+            <p className="text-ivory/80 mb-6">Tell us about your units and we will contact you as early access opens.</p>
             <AiEarlyAccessForm />
           </div>
         </div>
