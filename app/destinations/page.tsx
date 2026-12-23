@@ -37,7 +37,7 @@ const faqs: Faq[] = [
   },
   {
     question: "How far are the Jaipur studios from the airport and railway stations?",
-    answer: "Most of our Jaipur studios are in Karolan Ka Barh, Jeerota village, about 19 km from central Jaipur. Jaipur International Airport is around 15 km away (about 26 minutes by car), Getor Jagatpura Railway Station about 7 to 8 km, and Gandhinagar Jaipur Station about 10 to 12 km. Studio 925 is at a different address, in Jagatpura, so these distances do not apply to it.",
+    answer: "Our Jaipur studios are at Ashadeep Rainbow Studios in Karolan Ka Barh, Jeerota village, about 19 km from central Jaipur. Jaipur International Airport is around 15 km away, Getor Jagatpura Railway Station about 7 to 8 km, and Gandhinagar Jaipur Station about 10 to 12 km. Check your individual listing and current route before travelling.",
   },
   {
     question: "Can I book through this website?",
@@ -101,7 +101,7 @@ export default async function DestinationsPage() {
                                                              React.createElement("p", { className: "text-charcoal-soft max-w-2xl mb-8 leading-relaxed" }, "Each destination suits a different kind of trip. Distances are approximate and match what is published on our destination and property pages."),
                                                              React.createElement("div", { className: "grid md:grid-cols-3 gap-x-10 lg:gap-x-14 gap-y-10" },
                                                                                  destinationBlock("jaipur", "Jaipur", "/destinations/jaipur", [
-                                                                                     "Ritumbhara's founding destination, with ten studios, a designer flat and a private pool farmstay. Most studios are in " + jaipurLoc.area.replace(", Jaipur", "") + ", about 19 km from central Jaipur. Studio 925 is at " + propertyLocations["studio-925"].area + ".",
+                                                                                     "Ritumbhara’s Jaipur stays are furnished studios at Ashadeep Rainbow Studios in " + jaipurLoc.area.replace(", Jaipur", "") + ", about 19 km from central Jaipur. Compare individual studios for cooking facilities and guest capacity before choosing dates.",
                                                                                      React.createElement(React.Fragment, null, "From the Karolan Ka Barh studios, Chokhi Dhani is about 6 minutes by car, the Jaipur Exhibition & Convention Centre about 7 minutes, and Hawa Mahal and City Palace are about 20 minutes each. Jaipur International Airport is around 15 km away. Travelling for an exhibition? See our ", React.createElement(Link, { href: "/stay-near-jecc-jaipur", className: linkClass }, "stay near JECC Jaipur"), " page."),
                                                                                  ], "/serviced-apartments-jaipur", "Serviced apartments in Jagatpura, Jaipur"),
                                                                                  destinationBlock("alwar", "Alwar", "/destinations/alwar", [
