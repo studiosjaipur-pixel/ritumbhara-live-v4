@@ -19,6 +19,94 @@ export interface JournalPost {
 }
 
 export const journalPosts: JournalPost[] = [
+  // Villa 65 pool photo matches the live booking card and property gallery.
+  {
+    "slug": "neelkanth-temple-sariska-day-trip",
+    "title": "A Daylight Trip to Neelkanth Temple in Sariska",
+    "metaDescription": "Plan a daylight visit to Neelkanth Temple near Tehla in Sariska, with advice on the hill road, what to look for at the shrine and where to stay.",
+    "excerpt": "Give Neelkanth Mahadev its own daylight outing. Check the hill road before you leave and take time to look closely at the temple’s carved stone.",
+    "destinationTag": "Sariska",
+    "publishedAt": "2026-12-24",
+    "readingMinutes": 3,
+    "heroImage": "/journal/villa-65-family-weekend.webp",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "Make Neelkanth Mahadev Temple the main stop of a daylight outing in Sariska. The Shiva shrine stands near Neelkanth village in the tiger reserve, on the Tehla side, and the final approach is steep. From Jaipur or Alwar, ask your driver about that approach when you plan the trip. If you’re also going on safari, give the temple a separate block of time so an early reporting slot or a slow drive doesn’t rush either visit."
+      },
+      {
+        "type": "heading",
+        "text": "Confirm the approach before you set out"
+      },
+      {
+        "type": "paragraph",
+        "text": "Save the pin for Neelkanth Mahadev Temple in Rajgarh tehsil, Alwar district. The National Monuments Authority places the nearest major bus services in Tehla. If you’re travelling without a car, arrange the last leg and return pickup before leaving your stay. Ask your driver about the final stretch, where they can drop you and how far you should expect to walk. If someone in your group has difficulty on steep or uneven ground, find out whether the approach suits them before making the journey."
+      },
+      {
+        "type": "paragraph",
+        "text": "Incredible India lists visiting hours of 10 am to 5 pm. Check current opening and road access before setting off, especially after rain or around a festival. The Rajasthan Forest Department lists contacts for the Sariska Tiger Project. Ask which public route to use and whether any entry rules apply on your travel date. Use the route they confirm and keep enough daylight for the return."
+      },
+      {
+        "type": "heading",
+        "text": "Look for the three shrines"
+      },
+      {
+        "type": "paragraph",
+        "text": "The National Monuments Authority dates the Neelkanth temple to the late tenth century. It describes three shrines sharing a hall. The central shrine, dedicated to Shiva, retains its tower, while the two side shrines have lost their upper structures. From wherever visitors are allowed to stand, see if you can pick out the three parts before moving closer. Then look for the figures carved into the pillars and the stone panels around the shrine."
+      },
+      {
+        "type": "paragraph",
+        "text": "This is a place of worship. Give people room to pass and follow the instructions at the entrance about shoes, photography and where visitors can stand. If you’re travelling with children, have them choose one pattern or figure to describe on the way back. Allow a little time to look quietly, even if the parts of the complex you can enter are limited that day."
+      },
+      {
+        "type": "heading",
+        "text": "Leave time for the ride back"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Start after breakfast and carry drinking water. Agree on a lunch stop with your driver so you can head straight there after the visit.",
+          "On a winter morning, bring a layer and let daylight guide your departure. In warmer weather, plan the visit towards opening time and save the longer meal for afterwards.",
+          "During the rains, ask about road conditions before committing to the drive. Keep an alternative in Alwar if the hill approach is unsuitable that day."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "If you’re staying two nights, put the temple and safari on different days. Before you leave for either outing, give everyone the meeting point and expected return time. Keep your driver’s number and the accommodation pin somewhere you can reach without a data connection."
+      },
+      {
+        "type": "heading",
+        "text": "Choose a stay around both journeys"
+      },
+      {
+        "type": "paragraph",
+        "text": "An Alwar city stay can make sense if your plans also include markets, a train journey or the City Palace. For a group spending time near Sariska, Villa 65 is a three-bedroom villa for up to six guests in Dhanwala. The cover shows its private pool. Check the road journey from the villa to the temple, and separately to the safari gate if you have a permit, before deciding which base works for your dates."
+      }
+    ],
+    "relatedDestinationSlugs": [
+      "sariska"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/properties/villa-65-sariska#book",
+        "label": "Check dates and book Villa 65 Sariska"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://www.incredibleindia.gov.in/en/rajasthan/alwar/neelkanth-temple",
+        "label": "Incredible India’s temple guide and visiting hours"
+      },
+      {
+        "href": "https://www.nma.gov.in/showfile.php?lang=2&level=2&lid=2049&ls_id=1649&nma_type=0#page=9",
+        "label": "National Monuments Authority on the temple, its setting and architecture"
+      },
+      {
+        "href": "https://forest.rajasthan.gov.in/content/raj/forest/en/contact-us0/telephone-list-of-forest-district-wise.html/1000",
+        "label": "Rajasthan Forest Department directory for the Sariska Tiger Project"
+      }
+    ]
+  },
   // Studio 807 cover matches its live Ritumbhara booking card and property gallery.
   {
     "slug": "alwar-by-train-fateh-jung-purjan-vihar",
