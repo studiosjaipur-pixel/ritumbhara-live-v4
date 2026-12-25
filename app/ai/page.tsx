@@ -109,7 +109,7 @@ const results = [
 
 const faqs: Faq[] = [
   { question: "What is Ritumbhara AI?", answer: "An operations platform we are building for short-term rental hosts in India. It is designed to handle guest messages, staff tasks, tickets and housekeeping checks in one system." },
-  { question: "Is the AI concierge live today?", answer: "Not yet. The chats, screens and demo video on this page are mockups that show how it is designed to work. Join the early access list and we will contact you as it becomes available." },
+  { question: "Is the AI concierge live today?", answer: "Not yet. The chats, screens and product tour on this page are mockups that show how it is designed to work. The guest request video was filmed on a test copy with simulated messages. Join the early access list and we will contact you as it becomes available." },
   { question: "How much does it cost?", answer: "SaaS plans start at ₹499 per unit per month. AI add-ons are priced separately. Contact us for a quote for your portfolio." },
   { question: "Does it work with my existing setup?", answer: "It is designed to run on top of the IntelliStay property management system, which connects to Airbnb, Booking.com and Agoda. Tell us what you use today and we will confirm the fit." },
   { question: "Is it only for large portfolios?", answer: "It is being built for hosts scaling beyond 10 units, though smaller hosts are welcome to ask." },
@@ -155,7 +155,22 @@ export default function AiPage() {
           <p className={eyebrow}>Product mockup</p>
           <h2 className="text-[2rem] lg:text-[2.7rem] text-charcoal mb-3">See how Ritumbhara OS is designed to work</h2>
           <p className="text-[16px] text-charcoal-soft max-w-2xl mb-8">A mockup tour, from the unified inbox and the AI agent to bookings, operations, leads, memberships, inventory, analytics and SEO. The guest names, messages and figures shown are samples.</p>
-          <DemoVideo src="/ritumbhara-os-demo.mp4" poster="/ritumbhara-os-demo-poster.jpg" />
+          <DemoVideo
+            src="/ritumbhara-os-demo.mp4"
+            poster="/ritumbhara-os-demo-poster.jpg"
+            label="Play the Ritumbhara OS mockup video"
+            alt="Ritumbhara OS mockup: unified inbox, AI agent, bookings, operations, leads, memberships, analytics and more"
+          />
+        </Reveal>
+        <Reveal>
+          <h2 className="text-[1.8rem] lg:text-[2.2rem] text-charcoal mt-14 lg:mt-20 mb-3">One guest request, from start to finish</h2>
+          <p className="text-[16px] text-charcoal-soft max-w-2xl mb-8">A guest reports an AC problem. A ticket is created and assigned, staff send a photo when the work is done, and the guest confirms it is fixed. Filmed on a test copy of Ritumbhara OS with made-up data, simulated WhatsApp messages and a scripted AI reply.</p>
+          <DemoVideo
+            src="/ritumbhara-os-guest-request.mp4"
+            poster="/ritumbhara-os-guest-request-poster.jpg"
+            label="Play the guest request demo video"
+            alt="Ritumbhara OS test copy: a closed maintenance ticket with the staff photo, beside the guest's phone where the guest has replied yes"
+          />
         </Reveal>
       </section>
 
