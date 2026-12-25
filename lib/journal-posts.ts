@@ -19,6 +19,99 @@ export interface JournalPost {
 }
 
 export const journalPosts: JournalPost[] = [
+  // Studio 1212 cover matches the current booking card and property gallery.
+  {
+    "slug": "jaipur-kite-festival-2027-jal-mahal",
+    "title": "How to Visit Jaipur’s 2027 Kite Festival at Jal Mahal",
+    "metaDescription": "Plan a visit to Jaipur’s Kite Festival at Jal Mahal on 14 January 2027, with advice on the lakeside programme, transport, food and where to stay.",
+    "excerpt": "Spend Makar Sankranti by Man Sagar Lake. Plan where to meet, when to eat and how to get back from Jal Mahal.",
+    "destinationTag": "Jaipur",
+    "publishedAt": "2026-12-25",
+    "readingMinutes": 4,
+    "heroImage": "/journal/studio-1212-amrapali-guide.webp",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "If you’re visiting Jaipur for Makar Sankranti, plan one outing around Jal Mahal on Thursday, 14 January 2027. Incredible India lists the Kite Festival and Patang Atish Utsav at Jal Mahal on Amber Road, with kite displays and cultural performances. A lakeside visit gives you a straightforward plan for the day. Decide whether you want to watch kites in daylight or stay for the evening programme, then arrange your ride and meal around that choice."
+      },
+      {
+        "type": "heading",
+        "text": "Use the lakeside venue as your starting point"
+      },
+      {
+        "type": "paragraph",
+        "text": "Jal Mahal stands in Man Sagar Lake. Rajasthan Tourism describes its kite festival venue as Jal Mahal ki Pal, on the lakeside. Save the precise visitor entrance or meeting pin once the organisers publish it. A map pin for the palace can point into the lake, which is useful for finding the view but less useful when you’re trying to meet a driver."
+      },
+      {
+        "type": "paragraph",
+        "text": "The official listing gives the date and venue and describes illuminated kites and performances towards evening. Check the organiser’s latest notice for timings, entry arrangements and any changes before you travel. If you only have an hour, decide which part you most want to see and leave the rest of the day open. If you’re bringing children, ask them to spot one kite by its shape and another by its colour."
+      },
+      {
+        "type": "heading",
+        "text": "Make a plan for the return ride Let the event staff direct you to the public viewing area."
+      },
+      {
+        "type": "paragraph",
+        "text": "If you’re taking a cab or auto-rickshaw, tell the driver you’re going to the festival on Amber Road. Check traffic advisories on the day and confirm which drop-off and pickup points are available. Agree on a meeting point everyone can describe, such as a named junction outside the event area. Give that pin to the driver and to anyone arriving separately."
+      },
+      {
+        "type": "list",
+        "items": [
+          "For a daylight visit, start with breakfast in the city and give yourself a flexible departure time from the lake.",
+          "For the evening programme, have a meal beforehand or choose somewhere you can eat on the way back. Bring a layer for the lakeside after dark.",
+          "If your group splits up, pick a meeting time as well as a place. Keep the pickup address somewhere you can open without a data connection.",
+          "If your Jaipur stay is short, leave the departing train or flight well clear of the festival visit. Decide when you need to be back at your accommodation to collect bags."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Leave time for food and one other outing"
+      },
+      {
+        "type": "paragraph",
+        "text": "A pyaaz kachori, the onion-filled snack recommended in Incredible India’s Jaipur itinerary, is an easy breakfast before you set out. If you want a longer lunch, make time for it before heading to the lake. The official festival listing mentions winter food, but keep your meal plan flexible until you can see what’s being served."
+      },
+      {
+        "type": "paragraph",
+        "text": "Amber Fort is on the same road north of Jal Mahal. If the festival is your main reason for coming, put the fort on a different morning. If you do both on Thursday, give the fort a clear finishing time, then check the drive and festival access again before leaving. A single firm plan is easier to keep when several people in the group want to linger."
+      },
+      {
+        "type": "heading",
+        "text": "Choose a base around the journeys you’ll make"
+      },
+      {
+        "type": "paragraph",
+        "text": "If most of your plans are around Amber Road and the old city, compare the journey to Jal Mahal from each stay before booking. For two travellers whose weekend also takes them to south Jaipur, Studio 1212 in Jeerota has a queen bed and kitchenette. The cover shows that studio. Check the route to the festival at the time you expect to go, and plan the return separately if you’ll leave after the evening programme."
+      }
+    ],
+    "relatedDestinationSlugs": [
+      "jaipur"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/properties/studio-1212#book",
+        "label": "Check dates and book Studio 1212 in Jaipur"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://www.incredibleindia.gov.in/en/festivals-and-events/rajasthan/kite-festival",
+        "label": "Incredible India’s 2027 Kite Festival date and venue"
+      },
+      {
+        "href": "https://www.tourism.rajasthan.gov.in/travel-diaries/drishtisthan.html",
+        "label": "Rajasthan Tourism on kite flying and the Jal Mahal lakeside venue"
+      },
+      {
+        "href": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/7-best-jaipur-viewpoints-where",
+        "label": "Incredible India on Jal Mahal and Amer Road"
+      },
+      {
+        "href": "https://www.incredibleindia.gov.in/en/trips/trip-listing/a-royal-getaway-in-jaipur",
+        "label": "Incredible India’s Jaipur itinerary and breakfast suggestions"
+      }
+    ]
+  },
   // Villa 65 pool photo matches the live booking card and property gallery.
   {
     "slug": "neelkanth-temple-sariska-day-trip",
