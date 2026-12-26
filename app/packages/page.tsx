@@ -4,9 +4,9 @@ import JsonLd from "@/components/JsonLd";
 import { socialMetadata } from "@/lib/seo";
 import { breadcrumbSchema, pageSchema } from "@/lib/schema";
 
-const packagesTitle = "Packages: Christmas, New Year & Workation Stays";
+const packagesTitle = "Packages: New Year & Workation Stays";
 const packagesDescription =
-  "New Year's Eve and Christmas packages at Villa 65, a private pool villa near Sariska, plus weekday workation stays in Jaipur and Alwar. Book direct, no OTA fees.";
+  "New Year's Eve packages at Villa 65, a private pool villa near Sariska, plus weekday workation stays in Jaipur and Alwar. Book direct, no OTA fees.";
 
 export const metadata: Metadata = {
   title: packagesTitle,
@@ -66,23 +66,6 @@ const villaPackages: Pkg[] = [
     ],
     href: "/properties/villa-65-sariska",
     waText: "Hi, I'd like to book the NYE Night package at Villa 65 (31 Dec - 1 Jan).",
-  },
-  {
-    id: "christmas-weekend",
-    tag: "Christmas",
-    title: "Christmas Weekend",
-    stay: "Villa 65 · Sariska",
-    dates: "25 – 27 Dec (2 nights)",
-    guests: "Up to 6 guests",
-    price: "₹29,999",
-    priceNote: "for the whole villa, 2 nights",
-    includes: [
-      "Private pool villa, 3 bedrooms, 3 baths",
-      "Bonfire on one night",
-      "Breakfast on both mornings",
-    ],
-    href: "/properties/villa-65-sariska",
-    waText: "Hi, I'd like to book the Christmas Weekend package at Villa 65 (25 - 27 Dec).",
   },
 ];
 
@@ -170,7 +153,7 @@ export default function PackagesPage() {
       </p>
       <h1 className="text-[2.6rem] lg:text-[3.5rem] text-charcoal mb-4">Packages</h1>
       <p className="text-charcoal-soft max-w-2xl mb-12 pb-6 border-b border-line leading-relaxed">
-        Christmas and New Year at our private pool villa near Sariska, and weekday
+        New Year at our private pool villa near Sariska, and weekday
         workations in Jaipur and Alwar. One fixed price, no OTA fees.
       </p>
 
