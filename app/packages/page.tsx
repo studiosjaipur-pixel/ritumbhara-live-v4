@@ -3,6 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { socialMetadata } from "@/lib/seo";
 import { breadcrumbSchema, pageSchema } from "@/lib/schema";
+import { WHATSAPP_BASE_URL } from "@/lib/whatsapp";
 
 const packagesTitle = "Packages: New Year & Workation Stays";
 const packagesDescription =
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   ...socialMetadata("/packages", packagesTitle + " | Ritumbhara", packagesDescription),
 };
 
-const WA = "https://wa.me/919503002629?text=";
+const WA = WHATSAPP_BASE_URL + "?text=";
 
 type Pkg = {
   id: string;
