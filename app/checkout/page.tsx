@@ -25,12 +25,18 @@ export default async function CheckoutPage(props: { searchParams: Promise<Record
   const r = payuEnabled() ? await quoteForCheckout(stay, checkIn, checkOut, adults) : { ok: false as const, reason: "Online payment isn't switched on yet." };
 
   if (!r.ok) {
+    const retryHref = "retryable" in r && r.retryable
+      ? "/checkout?" + new URLSearchParams({ stay, in: checkIn, out: checkOut, g: String(adults) }).toString()
+      : null;
     return (
       <main className="min-h-[100svh] pt-32 lg:pt-36 pb-16 px-6 max-w-xl mx-auto w-full">
         <h1 className="text-[2.2rem] leading-tight text-charcoal mb-3">Let’s fix your booking</h1>
         <p className="text-charcoal-soft mb-6">{r.reason}</p>
         <div className="flex flex-col gap-3">
-          <Link href={stay ? "/properties/" + stay : "/book"} className="rounded-full bg-burgundy px-6 py-3 text-center font-semibold text-white">Choose dates again</Link>
+          {retryHref ? (
+            <a href={retryHref} className="rounded-full bg-burgundy px-6 py-3 text-center font-semibold text-white">Retry live price</a>
+          ) : null}
+          <Link href={stay ? "/properties/" + stay : "/book"} className={retryHref ? "rounded-full border border-charcoal/20 px-6 py-3 text-center font-semibold text-charcoal" : "rounded-full bg-burgundy px-6 py-3 text-center font-semibold text-white"}>Choose dates again</Link>
           <a href={WHATSAPP_BASE_URL} className="rounded-full border border-charcoal/20 px-6 py-3 text-center font-semibold text-charcoal">Book on WhatsApp</a>
         </div>
       </main>
