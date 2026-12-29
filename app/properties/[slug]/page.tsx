@@ -255,7 +255,18 @@ export default async function PropertyPage(props: { params: Promise<{ slug: stri
     React.createElement("main", { className: "max-w-7xl mx-auto px-6 lg:px-10 pt-10 lg:pt-14 pb-28 lg:pb-24" },
     React.createElement("div", { className: "grid lg:grid-cols-[1fr_380px] gap-10 lg:gap-16 items-start" },
       React.createElement("div", { className: "min-w-0" },
-        React.createElement("p", { className: "text-lg lg:text-xl text-charcoal leading-relaxed mb-10 max-w-2xl" }, property.description),
+        React.createElement("p", { className: "text-lg lg:text-xl text-charcoal leading-relaxed mb-6 max-w-2xl" }, property.description),
+        React.createElement("section", { "aria-label": "Book direct and earn member points", className: "mb-10 max-w-2xl rounded-lg border border-burgundy/30 bg-sand/60 px-5 py-4" },
+          React.createElement("p", { className: "font-semibold text-charcoal" }, "Book direct and earn 10% back in member points"),
+          React.createElement("p", { className: "mt-1 text-sm leading-relaxed text-charcoal-soft" }, "Skip OTA fees. Create your free member login before you book, so your points dashboard is ready for your next stay."),
+          React.createElement("div", { className: "mt-1 flex flex-wrap gap-x-5" },
+            React.createElement(Link, { href: "#book", className: "inline-flex min-h-[44px] items-center text-sm font-semibold text-burgundy underline underline-offset-4" }, "Check dates and book direct"),
+            React.createElement(Link, { href: "/member", className: "inline-flex min-h-[44px] items-center text-sm font-semibold text-burgundy underline underline-offset-4" }, "Join free as a member"),
+            property.slug === "villa-65-sariska" && React.createElement(Link, { href: "/new-year-party", className: "inline-flex min-h-[44px] items-center text-sm font-semibold text-burgundy underline underline-offset-4" }, "New Year party, 31 December"),
+            property.slug === "villa-65-sariska" && React.createElement(Link, { href: "/packages", className: "inline-flex min-h-[44px] items-center text-sm font-semibold text-burgundy underline underline-offset-4" }, "Villa 65 stay packages"),
+            property.slug === "villa-65-sariska" && React.createElement(Link, { href: "/journal/sariska-family-villa-weekend", className: "inline-flex min-h-[44px] items-center text-sm font-semibold text-burgundy underline underline-offset-4" }, "Planning a Sariska villa weekend")
+          )
+        ),
         stayAnswer && React.createElement("section", {
           id: "stay-at-a-glance",
           "aria-labelledby": "stay-at-a-glance-title",
