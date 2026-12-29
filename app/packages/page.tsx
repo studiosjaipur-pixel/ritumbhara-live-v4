@@ -4,9 +4,9 @@ import JsonLd from "@/components/JsonLd";
 import { socialMetadata } from "@/lib/seo";
 import { breadcrumbSchema, pageSchema } from "@/lib/schema";
 
-const packagesTitle = "Packages: New Year & Workation Stays";
+const packagesTitle = "New Year Villa Packages near Sariska & Workation Stays";
 const packagesDescription =
-  "New Year's Eve packages at Villa 65, a private pool villa near Sariska, plus weekday workation stays in Jaipur and Alwar. Book direct, no OTA fees.";
+  "New Year stay packages at Villa 65, a private pool villa near Sariska, plus weekday workation stays in Jaipur and Alwar. Book direct, no OTA fees, earn 10% back in member points.";
 
 export const metadata: Metadata = {
   title: packagesTitle,
@@ -154,8 +154,14 @@ export default function PackagesPage() {
       <h1 className="text-[2.6rem] lg:text-[3.5rem] text-charcoal mb-4">Packages</h1>
       <p className="text-charcoal-soft max-w-2xl mb-12 pb-6 border-b border-line leading-relaxed">
         New Year at our private pool villa near Sariska, and weekday
-        workations in Jaipur and Alwar. One fixed price, no OTA fees.
+        workations in Jaipur and Alwar. One fixed price, no OTA fees. Book
+        direct and earn 10% back in member points for your next stay.
       </p>
+      <nav aria-label="Related New Year and member pages" className="-mt-6 mb-12 flex flex-wrap gap-x-6">
+        <Link href="/new-year-party" className="inline-flex items-center min-h-[44px] text-sm font-semibold text-burgundy underline underline-offset-4">Only want the 31 December poolside party?</Link>
+        <Link href="/member" className="inline-flex items-center min-h-[44px] text-sm font-semibold text-burgundy underline underline-offset-4">Join free, earn 10% back in points</Link>
+        <Link href="/journal/sariska-family-villa-weekend" className="inline-flex items-center min-h-[44px] text-sm font-semibold text-burgundy underline underline-offset-4">Planning a Sariska villa weekend</Link>
+      </nav>
 
       <div>
         <section className="mb-16">
