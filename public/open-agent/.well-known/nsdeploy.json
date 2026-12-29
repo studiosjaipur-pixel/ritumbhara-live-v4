@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "ritumbhara_booking",
+        "ritumbhara_booking_assistant"
+      ],
+      "front_man": "ritumbhara_booking_assistant",
+      "network": "ritumbhara_booking",
+      "url": "ritumbhara_booking"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}
