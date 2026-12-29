@@ -138,6 +138,11 @@ export default function NewYearPartyPage() {
           Ritumbhara, book direct with no OTA fees, and earn 10% back in
           member points for your next stay.
         </p>
+        <nav aria-label="Stay options for New Year" className="mt-4 flex flex-wrap gap-x-6">
+          <Link href="/properties/villa-65-sariska" className="inline-flex items-center min-h-[44px] text-sm font-semibold text-burgundy underline underline-offset-4">Villa 65 private pool villa near Sariska</Link>
+          <Link href="/packages" className="inline-flex items-center min-h-[44px] text-sm font-semibold text-burgundy underline underline-offset-4">New Year stay packages</Link>
+          <Link href="/journal/sariska-family-villa-weekend" className="inline-flex items-center min-h-[44px] text-sm font-semibold text-burgundy underline underline-offset-4">Planning a Sariska villa weekend</Link>
+        </nav>
       </section>
 
       <section className="py-10 md:py-12">

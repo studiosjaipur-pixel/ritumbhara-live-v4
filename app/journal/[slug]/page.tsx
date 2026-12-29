@@ -158,6 +158,16 @@ export default async function JournalPostPage(props: { params: Promise<{ slug: s
           })
         )
       : null,
+    post.slug === "sariska-family-villa-weekend" &&
+      React.createElement("section", { "aria-label": "Book Villa 65 direct", className: "mb-10 rounded-lg border border-burgundy/30 bg-sand/60 px-5 py-4" },
+        React.createElement("p", { className: "font-semibold text-charcoal" }, "Staying at Villa 65? Book direct and earn 10% back in member points"),
+        React.createElement("div", { className: "mt-1 flex flex-wrap gap-x-5" },
+          React.createElement(Link, { href: "/properties/villa-65-sariska#book", className: "inline-flex min-h-[44px] items-center text-sm font-semibold text-burgundy underline underline-offset-4" }, "Check Villa 65 dates"),
+          React.createElement(Link, { href: "/member", className: "inline-flex min-h-[44px] items-center text-sm font-semibold text-burgundy underline underline-offset-4" }, "Join free as a member"),
+          React.createElement(Link, { href: "/new-year-party", className: "inline-flex min-h-[44px] items-center text-sm font-semibold text-burgundy underline underline-offset-4" }, "New Year party, 31 December"),
+          React.createElement(Link, { href: "/packages", className: "inline-flex min-h-[44px] items-center text-sm font-semibold text-burgundy underline underline-offset-4" }, "Villa 65 stay packages")
+        )
+      ),
     React.createElement("div", { "data-article-body": "" }, renderBody(post.body, primaryDestination ? primaryDestination.slug : undefined, primaryDestination ? primaryDestination.name : undefined)),
 
     relatedDestinations.length > 0 &&
