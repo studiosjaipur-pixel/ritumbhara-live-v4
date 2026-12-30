@@ -46,7 +46,7 @@ const agentAccess = [
 
 const otherProducts = [
   "## Other products",
-  "- Ritumbhara AI (" + SITE + "/ai): operations software in development for short-term rental hosts and property operators, from the same team. The AI concierge is not live yet and the product screens shown are mockups. It is separate from the guest stays listed here.",
+  "- Ritumbhara AI (" + SITE + "/ai): operations software in development for short-term rental hosts and property operators, from the same team. Its WhatsApp assistant already answers guests at Ritumbhara's own stays; the platform for other hosts is not open yet and the product screens shown are mockups. It is separate from the guest stays listed here.",
 ];
 
 const contact = [
