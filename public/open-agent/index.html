@@ -5,9 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ritumbhara assistant</title>
     <meta name="description" content="Ask about Ritumbhara stays in Jaipur, Alwar and Sariska, check live availability and totals, and get a secure checkout link to book.">
-    <link rel="agent-manifest" href="agent-manifest.json">
-    <link rel="stylesheet" href="assistant.css">
-    <script type="module" src="site.js"></script>
+    <!-- Absolute paths: Next.js redirects /open-agent/ to /open-agent, where
+         relative asset paths would resolve against the site root and 404. -->
+    <link rel="agent-manifest" href="/open-agent/agent-manifest.json">
+    <link rel="stylesheet" href="/open-agent/assistant.css">
+    <script type="module" src="/open-agent/site.js"></script>
     <style>
       body { margin: 0 auto; max-width: 1100px; padding: 24px 16px; font: 16px/1.5 system-ui, sans-serif; background: #F8F3EA; color: #26221F; }
       a { color: #97183C; }
