@@ -7,7 +7,7 @@ import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 
 const pageTitle = "Serviced Apartments in Jagatpura, Jaipur Near JECC | Ritumbhara";
-const pageDescription = "Serviced studios in Jagatpura, Jaipur, about 7 minutes from JECC and 15 km from the airport. Studio 1212 sleeps two with a work desk and kitchenette — check your dates.";
+const pageDescription = "Compare serviced studios at Ashadeep Rainbow Studios in Jagatpura, Jaipur, near JECC. Check kitchen facilities, guest capacity and live rates for your dates.";
 const canonicalPath = "/serviced-apartments-jaipur";
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  { q: "Where exactly are the apartments located?", a: "In Karolan Ka Barh, Jeerota village — about 19 km from central Jaipur, close to both local life and city amenities." },
+  { q: "Where exactly are the apartments located?", a: "At Ashadeep Rainbow Studios, Karolan Ka Barh, Jeerota village, in the Jagatpura area — about 19 km from central Jaipur." },
   { q: "How far is the airport?", a: "Jaipur International Airport (JAI, Sanganer) is around 15 km away, about a 26-minute drive." },
   { q: "Is the property well connected by train?", a: "Yes — Getor Jagatpura Railway Station is about 7–8 km away (7–10 minutes), Gandhinagar Jaipur Station is 10–12 km (14–15 minutes), Durgapura Railway Station is a 15–20 minute drive, and the Main Jaipur Railway Station is 18–20.7 km." },
   { q: "What's nearby for sightseeing?", a: "Chokhi Dhani is about 6 minutes by car, the Jaipur Exhibition & Convention Centre about 7 minutes, World Trade Park about 12 minutes, and Hawa Mahal and City Palace are each about 20 minutes away." },
@@ -42,8 +42,9 @@ export default function JaipurServicedApartmentsPage() {
                   React.createElement("p", { className: "text-lg text-charcoal-soft max-w-2xl mb-8" }, "Ritumbhara’s Jaipur stays are at Ashadeep Rainbow Studios in the Jagatpura area. Studio 1212 is a furnished option for up to two guests near Bombay Hospital, with a queen bed, work desk and kitchenette."),
                   React.createElement(
                             "div",
-                    { className: "flex" },
-                            React.createElement(Link, { href: "/properties/studio-1212#book", className: "inline-flex items-center min-h-[48px] px-6 bg-burgundy text-ivory font-semibold rounded-sm" }, "Check dates for Studio 1212")
+                    { className: "flex flex-wrap items-center gap-4" },
+                            React.createElement(Link, { href: "/properties/studio-1212#book", className: "inline-flex items-center min-h-[48px] px-6 bg-burgundy text-ivory font-semibold rounded-sm" }, "Check dates for Studio 1212"),
+                            React.createElement(Link, { href: "/destinations/jaipur", className: "inline-flex items-center min-h-[48px] text-burgundy font-semibold underline underline-offset-4" }, "Compare all Jaipur studios")
                           )
                 ),
           React.createElement("section", { className: "py-10 md:py-12 border-b border-line max-w-3xl" },
