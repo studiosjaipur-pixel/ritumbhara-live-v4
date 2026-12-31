@@ -4,6 +4,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 import JsonLd from "@/components/JsonLd";
 import { socialMetadata } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { WHATSAPP_BASE_URL } from "@/lib/whatsapp";
 
 const pageTitle = "New Year Party 31 December, Poolside at Ritumbhara Resort | Ritumbhara";
 const pageDescription =
@@ -103,7 +104,7 @@ export default function NewYearPartyPage() {
         </p>
         <div className="flex flex-wrap gap-4">
           <a
-            href="https://wa.me/919503002629?text=31ST%20New%20Year%20party%2C%20we%20are%20"
+            href={WHATSAPP_BASE_URL + "?text=31ST%20New%20Year%20party%2C%20we%20are%20"}
             className="inline-flex items-center rounded-full bg-burgundy px-6 py-3 text-white font-medium"
           >
             Reserve on WhatsApp

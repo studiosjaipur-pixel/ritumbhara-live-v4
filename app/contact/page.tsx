@@ -33,7 +33,7 @@ const faqs: Faq[] = [
   },
   {
     question: "Is the phone number the same as the WhatsApp number?",
-    answer: "Yes. Calls and WhatsApp messages both go to +91 95030 02629.",
+    answer: "No. Calls go to +91 95030 02629. WhatsApp messages go to a separate number, shown on this page.",
   },
   {
     question: "Where is Ritumbhara located?",
