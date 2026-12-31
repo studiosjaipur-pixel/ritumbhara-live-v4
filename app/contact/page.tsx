@@ -41,7 +41,7 @@ const faqs: Faq[] = [
   },
   {
     question: "I own a property. How do I work with Ritumbhara?",
-    answer: "Ritumbhara partners with owners under a Franchise-Owned, Company-Operated model. Read how it works on our Our Story page, then use Partner With Us to start an application.",
+    answer: "Ritumbhara partners with owners under a Franchise-Owned, Company-Operated model. Share your property location, type, bedroom or unit count, readiness and amenities first. If there is a fit, our team can discuss formal onboarding.",
   },
 ];
 
@@ -77,12 +77,14 @@ export default function ContactPage() {
                                     React.createElement(
                                               "div",
                                         { className: "mt-6 pt-5 border-t border-line max-w-md" },
-                                              React.createElement("p", { className: "text-sm font-semibold text-charcoal mb-1" }, "Property owners"),
+                                              React.createElement("h2", { className: "text-lg font-semibold text-charcoal mb-1" }, "Property owners"),
+                                              React.createElement("p", { className: "text-sm text-charcoal-soft leading-relaxed mb-2" }, "Own a villa, studio or serviced apartment in Jaipur, Alwar or near Sariska? Start with an initial fit discussion. No documents or bank details are needed at this stage."),
                                               React.createElement(
                                                           "div",
                                                           { className: "flex flex-wrap gap-x-6" },
+                                                          React.createElement("a", { href: buildWhatsAppUrl("Hi Ritumbhara, I'd like to discuss a property partnership.\nProperty location:\nProperty type (villa / studio / serviced apartment / other):\nBedrooms or units:\nGuest-ready or expected opening date:\nExisting amenities (if any):", "W-OWNER-CONTACT"), target: "_blank", rel: "noopener", "data-wa-ref": "W-OWNER-CONTACT", "data-wa-cta": "owner-enquiry", className: "inline-flex items-center min-h-[44px] text-sm font-semibold text-burgundy underline decoration-burgundy/30 underline-offset-4 hover-fine:decoration-burgundy" }, "Discuss your property on WhatsApp"),
                                                           React.createElement(Link, { href: "/about#foco", className: "inline-flex items-center min-h-[44px] text-sm font-semibold text-burgundy underline decoration-burgundy/30 underline-offset-4 hover-fine:decoration-burgundy" }, "Our FOCO model"),
-                                                          React.createElement("a", { href: "/partner-onboarding.html", className: "inline-flex items-center min-h-[44px] text-sm font-semibold text-burgundy underline decoration-burgundy/30 underline-offset-4 hover-fine:decoration-burgundy" }, "Partner With Us")
+                                                          React.createElement("a", { href: "/partner-onboarding.html", className: "inline-flex items-center min-h-[44px] text-sm font-semibold text-burgundy underline decoration-burgundy/30 underline-offset-4 hover-fine:decoration-burgundy" }, "Already in touch? Start owner onboarding")
                                                         )
                                             )
                                   ),

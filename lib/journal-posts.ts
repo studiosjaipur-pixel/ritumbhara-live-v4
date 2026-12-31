@@ -19,6 +19,283 @@ export interface JournalPost {
 }
 
 export const journalPosts: JournalPost[] = [
+  // Studio 1212 cover matches the current booking card and property gallery.
+  {
+    "slug": "jaipur-kite-festival-2027-jal-mahal",
+    "title": "How to Visit Jaipur’s 2027 Kite Festival at Jal Mahal",
+    "metaDescription": "Plan a visit to Jaipur’s Kite Festival at Jal Mahal on 14 January 2027, with advice on the lakeside programme, transport, food and where to stay.",
+    "excerpt": "Spend Makar Sankranti by Man Sagar Lake. Plan where to meet, when to eat and how to get back from Jal Mahal.",
+    "destinationTag": "Jaipur",
+    "publishedAt": "2026-12-25",
+    "readingMinutes": 4,
+    "heroImage": "/journal/studio-1212-amrapali-guide.webp",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "If you’re visiting Jaipur for Makar Sankranti, plan one outing around Jal Mahal on Thursday, 14 January 2027. Incredible India lists the Kite Festival and Patang Atish Utsav at Jal Mahal on Amber Road, with kite displays and cultural performances. A lakeside visit gives you a straightforward plan for the day. Decide whether you want to watch kites in daylight or stay for the evening programme, then arrange your ride and meal around that choice."
+      },
+      {
+        "type": "heading",
+        "text": "Use the lakeside venue as your starting point"
+      },
+      {
+        "type": "paragraph",
+        "text": "Jal Mahal stands in Man Sagar Lake. Rajasthan Tourism describes its kite festival venue as Jal Mahal ki Pal, on the lakeside. Save the precise visitor entrance or meeting pin once the organisers publish it. A map pin for the palace can point into the lake, which is useful for finding the view but less useful when you’re trying to meet a driver."
+      },
+      {
+        "type": "paragraph",
+        "text": "The official listing gives the date and venue and describes illuminated kites and performances towards evening. Check the organiser’s latest notice for timings, entry arrangements and any changes before you travel. If you only have an hour, decide which part you most want to see and leave the rest of the day open. If you’re bringing children, ask them to spot one kite by its shape and another by its colour."
+      },
+      {
+        "type": "heading",
+        "text": "Make a plan for the return ride Let the event staff direct you to the public viewing area."
+      },
+      {
+        "type": "paragraph",
+        "text": "If you’re taking a cab or auto-rickshaw, tell the driver you’re going to the festival on Amber Road. Check traffic advisories on the day and confirm which drop-off and pickup points are available. Agree on a meeting point everyone can describe, such as a named junction outside the event area. Give that pin to the driver and to anyone arriving separately."
+      },
+      {
+        "type": "list",
+        "items": [
+          "For a daylight visit, start with breakfast in the city and give yourself a flexible departure time from the lake.",
+          "For the evening programme, have a meal beforehand or choose somewhere you can eat on the way back. Bring a layer for the lakeside after dark.",
+          "If your group splits up, pick a meeting time as well as a place. Keep the pickup address somewhere you can open without a data connection.",
+          "If your Jaipur stay is short, leave the departing train or flight well clear of the festival visit. Decide when you need to be back at your accommodation to collect bags."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Leave time for food and one other outing"
+      },
+      {
+        "type": "paragraph",
+        "text": "A pyaaz kachori, the onion-filled snack recommended in Incredible India’s Jaipur itinerary, is an easy breakfast before you set out. If you want a longer lunch, make time for it before heading to the lake. The official festival listing mentions winter food, but keep your meal plan flexible until you can see what’s being served."
+      },
+      {
+        "type": "paragraph",
+        "text": "Amber Fort is on the same road north of Jal Mahal. If the festival is your main reason for coming, put the fort on a different morning. If you do both on Thursday, give the fort a clear finishing time, then check the drive and festival access again before leaving. A single firm plan is easier to keep when several people in the group want to linger."
+      },
+      {
+        "type": "heading",
+        "text": "Choose a base around the journeys you’ll make"
+      },
+      {
+        "type": "paragraph",
+        "text": "If most of your plans are around Amber Road and the old city, compare the journey to Jal Mahal from each stay before booking. For two travellers whose weekend also takes them to south Jaipur, Studio 1212 in Jeerota has a queen bed and kitchenette. The cover shows that studio. Check the route to the festival at the time you expect to go, and plan the return separately if you’ll leave after the evening programme."
+      }
+    ],
+    "relatedDestinationSlugs": [
+      "jaipur"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/properties/studio-1212#book",
+        "label": "Check dates and book Studio 1212 in Jaipur"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://www.incredibleindia.gov.in/en/festivals-and-events/rajasthan/kite-festival",
+        "label": "Incredible India’s 2027 Kite Festival date and venue"
+      },
+      {
+        "href": "https://www.tourism.rajasthan.gov.in/travel-diaries/drishtisthan.html",
+        "label": "Rajasthan Tourism on kite flying and the Jal Mahal lakeside venue"
+      },
+      {
+        "href": "https://www.incredibleindia.gov.in/en/rajasthan/jaipur/7-best-jaipur-viewpoints-where",
+        "label": "Incredible India on Jal Mahal and Amer Road"
+      },
+      {
+        "href": "https://www.incredibleindia.gov.in/en/trips/trip-listing/a-royal-getaway-in-jaipur",
+        "label": "Incredible India’s Jaipur itinerary and breakfast suggestions"
+      }
+    ]
+  },
+  // Villa 65 pool photo matches the live booking card and property gallery.
+  {
+    "slug": "neelkanth-temple-sariska-day-trip",
+    "title": "A Daylight Trip to Neelkanth Temple in Sariska",
+    "metaDescription": "Plan a daylight visit to Neelkanth Temple near Tehla in Sariska, with advice on the hill road, what to look for at the shrine and where to stay.",
+    "excerpt": "Give Neelkanth Mahadev its own daylight outing. Check the hill road before you leave and take time to look closely at the temple’s carved stone.",
+    "destinationTag": "Sariska",
+    "publishedAt": "2026-12-24",
+    "readingMinutes": 3,
+    "heroImage": "/journal/villa-65-family-weekend.webp",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "Make Neelkanth Mahadev Temple the main stop of a daylight outing in Sariska. The Shiva shrine stands near Neelkanth village in the tiger reserve, on the Tehla side, and the final approach is steep. From Jaipur or Alwar, ask your driver about that approach when you plan the trip. If you’re also going on safari, give the temple a separate block of time so an early reporting slot or a slow drive doesn’t rush either visit."
+      },
+      {
+        "type": "heading",
+        "text": "Confirm the approach before you set out"
+      },
+      {
+        "type": "paragraph",
+        "text": "Save the pin for Neelkanth Mahadev Temple in Rajgarh tehsil, Alwar district. The National Monuments Authority places the nearest major bus services in Tehla. If you’re travelling without a car, arrange the last leg and return pickup before leaving your stay. Ask your driver about the final stretch, where they can drop you and how far you should expect to walk. If someone in your group has difficulty on steep or uneven ground, find out whether the approach suits them before making the journey."
+      },
+      {
+        "type": "paragraph",
+        "text": "Incredible India lists visiting hours of 10 am to 5 pm. Check current opening and road access before setting off, especially after rain or around a festival. The Rajasthan Forest Department lists contacts for the Sariska Tiger Project. Ask which public route to use and whether any entry rules apply on your travel date. Use the route they confirm and keep enough daylight for the return."
+      },
+      {
+        "type": "heading",
+        "text": "Look for the three shrines"
+      },
+      {
+        "type": "paragraph",
+        "text": "The National Monuments Authority dates the Neelkanth temple to the late tenth century. It describes three shrines sharing a hall. The central shrine, dedicated to Shiva, retains its tower, while the two side shrines have lost their upper structures. From wherever visitors are allowed to stand, see if you can pick out the three parts before moving closer. Then look for the figures carved into the pillars and the stone panels around the shrine."
+      },
+      {
+        "type": "paragraph",
+        "text": "This is a place of worship. Give people room to pass and follow the instructions at the entrance about shoes, photography and where visitors can stand. If you’re travelling with children, have them choose one pattern or figure to describe on the way back. Allow a little time to look quietly, even if the parts of the complex you can enter are limited that day."
+      },
+      {
+        "type": "heading",
+        "text": "Leave time for the ride back"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Start after breakfast and carry drinking water. Agree on a lunch stop with your driver so you can head straight there after the visit.",
+          "On a winter morning, bring a layer and let daylight guide your departure. In warmer weather, plan the visit towards opening time and save the longer meal for afterwards.",
+          "During the rains, ask about road conditions before committing to the drive. Keep an alternative in Alwar if the hill approach is unsuitable that day."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "If you’re staying two nights, put the temple and safari on different days. Before you leave for either outing, give everyone the meeting point and expected return time. Keep your driver’s number and the accommodation pin somewhere you can reach without a data connection."
+      },
+      {
+        "type": "heading",
+        "text": "Choose a stay around both journeys"
+      },
+      {
+        "type": "paragraph",
+        "text": "An Alwar city stay can make sense if your plans also include markets, a train journey or the City Palace. For a group spending time near Sariska, Villa 65 is a three-bedroom villa for up to six guests in Dhanwala. The cover shows its private pool. Check the road journey from the villa to the temple, and separately to the safari gate if you have a permit, before deciding which base works for your dates."
+      }
+    ],
+    "relatedDestinationSlugs": [
+      "sariska"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/properties/villa-65-sariska#book",
+        "label": "Check dates and book Villa 65 Sariska"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://www.incredibleindia.gov.in/en/rajasthan/alwar/neelkanth-temple",
+        "label": "Incredible India’s temple guide and visiting hours"
+      },
+      {
+        "href": "https://www.nma.gov.in/showfile.php?lang=2&level=2&lid=2049&ls_id=1649&nma_type=0#page=9",
+        "label": "National Monuments Authority on the temple, its setting and architecture"
+      },
+      {
+        "href": "https://forest.rajasthan.gov.in/content/raj/forest/en/contact-us0/telephone-list-of-forest-district-wise.html/1000",
+        "label": "Rajasthan Forest Department directory for the Sariska Tiger Project"
+      }
+    ]
+  },
+  // Studio 807 cover matches its live Ritumbhara booking card and property gallery.
+  {
+    "slug": "alwar-by-train-fateh-jung-purjan-vihar",
+    "title": "Fateh Jung’s Tomb and Purjan Vihar by Train",
+    "metaDescription": "Arrive in Alwar by train and plan a half-day around Fateh Jung’s Tomb and Purjan Vihar, with time for breakfast and advice on where to stay.",
+    "excerpt": "Start near Alwar Junction with a sandstone tomb, then take a short ride to a historic city garden. Here’s how to fit both around your train.",
+    "destinationTag": "Alwar",
+    "publishedAt": "2026-12-23",
+    "readingMinutes": 4,
+    "heroImage": "/journal/studio-807-siliserh-guide.webp",
+    "body": [
+      {
+        "type": "paragraph",
+        "text": "If you arrive at Alwar Junction with half a day to spare, visit Fateh Jung’s Tomb near the station and then take a local ride to Purjan Vihar. The tomb gives you a building to look at closely. The garden gives you somewhere to slow down after the train. Keep about three hours for the two stops, a bite to eat and local rides. Add time if you need to drop bags or catch a connecting train."
+      },
+      {
+        "type": "heading",
+        "text": "Plan around the train and the tomb opening"
+      },
+      {
+        "type": "paragraph",
+        "text": "If you’re coming from Jaipur, search for trains to Alwar Junction (AWR) in Indian Railways’ National Train Enquiry System. Check the return before committing to a same-day trip and recheck running status on the morning you travel. Incredible India lists the tomb’s visiting hours as 10 am to 5 pm. Check current access before going, especially on a holiday. If your train arrives well before 10, start with tea and a pyaaz kachori, the onion-filled snack suggested in Incredible India’s Alwar itinerary."
+      },
+      {
+        "type": "paragraph",
+        "text": "With a suitcase, agree on a drop-off with your accommodation before counting on an early bag drop. If you are just in town for the day, bring what you are comfortable carrying and leave enough time to get back through the station. Set an alarm for when you want to leave the garden if you have a fixed onward train."
+      },
+      {
+        "type": "heading",
+        "text": "Look up before you go inside"
+      },
+      {
+        "type": "paragraph",
+        "text": "Fateh Jung’s Tomb is also called Fateh Jang Gumbad. Start outside and step back, where permitted, until you can see the dome and the four corner minarets in the same view. Incredible India describes a five-storey monument with square lower levels and octagonal minarets. Look for where the straight lines of the lower building give way to the curve of the dome. If the interior is open, ask which parts visitors can enter and allow time to read the signage. The exterior is worth a stop on its own."
+      },
+      {
+        "type": "heading",
+        "text": "Leave the second half for Purjan Vihar"
+      },
+      {
+        "type": "paragraph",
+        "text": "Take an auto-rickshaw or cab to Purjan Vihar, a historic garden in central Alwar laid out in 1868. You may also hear it called Company Bagh. The garden has a section known as Shimla. Ask which parts are open when you arrive, then take a short loop on the open paths. If you are meeting your driver again, choose a clear pickup point before you walk in. Save the garden entrance separately from the tomb on your map."
+      },
+      {
+        "type": "list",
+        "items": [
+          "In cooler weather, give yourself time to sit in the garden and stop for lunch before the return ride.",
+          "In hotter months, make the tomb your first stop once it opens. Keep the garden walk short and plan a seated meal afterwards.",
+          "If rain or a delayed arrival takes away an hour, keep the tomb as your main stop and leave the garden for another day."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Choose where to spend the night"
+      },
+      {
+        "type": "paragraph",
+        "text": "If this is a short stop between trains, look first at how you’ll get to and from Alwar Junction. An Alwar city stay also makes sense if you want a second day for the City Palace or local markets. If the next morning is about a Sariska safari, choose where to sleep after checking the gate and reporting time on your permit. Arrange the road transfer before you turn in."
+      },
+      {
+        "type": "paragraph",
+        "text": "For one or two travellers spending the night in Alwar, Studio 807 is at Wonder Megacity on 200 Ft Road. Its official booking photo, shown above, gives you a look at the bed and the slatted partition. Look up the drive from the station at your expected arrival time before booking and save the property pin for your driver."
+      }
+    ],
+    "relatedDestinationSlugs": [
+      "alwar"
+    ],
+    "relatedLinks": [
+      {
+        "href": "/properties/studio-807-alwar#book",
+        "label": "Check dates and book Studio 807 in Alwar"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://www.incredibleindia.gov.in/en/rajasthan/alwar/tomb-of-fateh-jung",
+        "label": "Incredible India on Fateh Jung’s Tomb and visiting hours"
+      },
+      {
+        "href": "https://www.incredibleindia.gov.in/en/rajasthan/alwar/rajasthan-a-quick-guide-to-alwar",
+        "label": "Incredible India’s guide to Purjan Vihar and Alwar"
+      },
+      {
+        "href": "https://www.incredibleindia.gov.in/en/trips/trip-listing/timeless-tales-of-tranquil-alwar",
+        "label": "Incredible India’s Alwar itinerary and breakfast suggestion"
+      },
+      {
+        "href": "https://cris.org.in/loadpage?page=proNTES",
+        "label": "Indian Railways’ train enquiry system guide"
+      },
+      {
+        "href": "https://www.rajasthandirect.com/tourism/gardens/company-bagh-alwar",
+        "label": "Company Bagh and Purjan Vihar names"
+      }
+    ]
+  },
   {
     "slug": "live-theatre-in-jaipur",
     "title": "Live Theatre in Jaipur: A Guide to the Pink City’s Stage",

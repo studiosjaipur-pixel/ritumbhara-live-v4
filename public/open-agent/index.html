@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ritumbhara assistant</title>
+    <meta name="description" content="Ask about Ritumbhara stays in Jaipur, Alwar and Sariska, check live availability and totals, and get a secure checkout link to book.">
+    <!-- Absolute paths: Next.js redirects /open-agent/ to /open-agent, where
+         relative asset paths would resolve against the site root and 404. -->
+    <link rel="agent-manifest" href="/open-agent/agent-manifest.json">
+    <link rel="stylesheet" href="/open-agent/assistant.css">
+    <script type="module" src="/open-agent/site.js"></script>
+    <style>
+      body { margin: 0 auto; max-width: 1100px; padding: 24px 16px; font: 16px/1.5 system-ui, sans-serif; background: #F8F3EA; color: #26221F; }
+      a { color: #97183C; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Ritumbhara assistant</h1>
+      <p>Serviced studios, apartments and villas in Jaipur, Alwar and Sariska. Answers come from live public Ritumbhara availability. To book and pay, use the secure checkout link the assistant gives you.</p>
+      <p><a href="https://www.ritumbhara.com/">Back to ritumbhara.com</a></p>
+    </header>
+    <main>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Ritumbhara</h2>
+        <p>List stays, check live availability and totals for your dates, and get a secure checkout link.</p>
+        <p class="assistant-note">Your messages and the stay data the assistant reads go to the LLM provider you choose in the settings below. You confirm before a checkout link is prepared. No payment is taken here.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still book on ritumbhara.com directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

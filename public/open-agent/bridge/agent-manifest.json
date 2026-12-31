@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "ritumbhara_booking"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

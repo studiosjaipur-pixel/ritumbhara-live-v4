@@ -101,13 +101,15 @@ export const properties: Property[] = [
     slug: "studio-909",
     hostexListingId: "124488",
     seoTitle: "Studio 909 | Skyline studio with balcony in Jaipur",
-    seoDescription: "Stay in Jeerota, Jaipur, in a studio for two with skyline views, a Juliet balcony and Wi-Fi.",
+    seoDescription: "Stay in Jeerota, Jaipur, in a studio for two with skyline views, a Juliet balcony, kitchen and Wi-Fi.",
     bedrooms: 1,
     destinationSlug: "jaipur",
     propertyType: "Studio",
     heroImage: "https://multimedia.hotel-spider.com/03u69e20bdb541a7/03u69e76b0ca1fb0/03u69e855a8f3a9b.jpg",
-    amenities: [],
-    description: "A skyline-view studio for two in Jeerota, Jaipur, with a Juliet balcony and Wi-Fi.",
+    // Hostex public listing 124488, checked 27 Dec 2026: max guests 2; kitchen, queen bed, AC, Wi-Fi, workspace, balcony and Smart TV listed in description.
+    amenities: ["Kitchen", "Queen bed", "Air conditioning", "Wi-Fi", "Dedicated workspace", "Juliet balcony", "Smart TV"],
+    maxGuests: 2,
+    description: "A skyline-view studio for up to two guests in Jeerota, Jaipur, with a Juliet balcony, queen bed, kitchen, dedicated workspace and Wi-Fi.",
     // Room ID 03u69e76b0ca1fb0 is not listed on the Hotel-Spider engine (verified Oct 2026), so no room link.
     contact: { phone: "+91 9503002629", email: "shivam@ritumbhara.com" },
     featured: false,

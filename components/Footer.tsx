@@ -31,7 +31,7 @@ export default function Footer() {
           React.createElement(Link, { href: "/#policies", className: linkClass }, "Booking Policies"),
           React.createElement(Link, { href: "/terms-of-stay", className: linkClass }, "Terms of Stay"),
           React.createElement(Link, { href: "/privacy-policy", className: linkClass }, "Privacy Policy"),
-          React.createElement("a", { href: "/partner-onboarding.html", className: linkClass }, "Partner With Us"),
+          React.createElement(Link, { href: "/about#foco", className: linkClass }, "Property Owner Partnerships"),
           React.createElement(Link, { href: "/stay-audit", className: linkClass }, "Free Stay Audit")
         )
       ),

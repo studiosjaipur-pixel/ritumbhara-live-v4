@@ -1,11 +1,11 @@
 import React from "react";
 import Link from "next/link";
 import { socialMetadata } from "@/lib/seo";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { breadcrumbSchema, faqSchema, pageSchema } from "@/lib/schema";
 import type { Faq } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import FaqSection from "@/components/FaqSection";
-import { WHATSAPP_BASE_URL } from "@/lib/whatsapp";
 
 const aboutTitle = "About Us: Hosted Stays Across Rajasthan";
 const aboutDescription = "Ritumbhara is a hospitality management company built to bring one consistent standard to hotels, studios, villas and serviced apartments across India.";
@@ -40,7 +40,7 @@ const faqs: Faq[] = [
   },
   {
     question: "How do I become a Ritumbhara partner?",
-    answer: "Start by telling us where your property is, how many bedrooms it has, and whether it is ready for guests. We can discuss whether it fits before you complete formal onboarding.",
+    answer: "Start by sharing its location, property type, number of bedrooms or units, readiness and amenities. We can discuss operational fit before you complete formal onboarding.",
   },
 ];
 
@@ -65,7 +65,7 @@ export default function AboutPage() {
                                                                      return React.createElement("section", { key: s.heading, id: isFoco ? "foco" : undefined, "data-about-card": true },
                                                                                                         React.createElement("h2", { className: "text-[1.6rem] leading-tight text-charcoal mb-2" }, s.heading),
                                                                                                         React.createElement("p", { className: "text-[15px] text-charcoal-soft leading-relaxed" }, s.body),
-                                                                                                        isFoco && React.createElement(Link, { href: "/contact", className: "inline-flex items-center gap-1 min-h-[44px] mt-2 text-sm font-semibold text-burgundy underline decoration-burgundy/30 underline-offset-4 hover-fine:decoration-burgundy" }, "Partner with our team", React.createElement("span", { "aria-hidden": true }, "→"))
+                                                                                                        isFoco && React.createElement(Link, { href: "#owner-enquiry", className: "inline-flex items-center gap-1 min-h-[44px] mt-2 text-sm font-semibold text-burgundy underline decoration-burgundy/30 underline-offset-4 hover-fine:decoration-burgundy" }, "Partner with our team", React.createElement("span", { "aria-hidden": true }, "→"))
                                                                                                       );
                                                              })
                                                            ),
@@ -75,11 +75,12 @@ export default function AboutPage() {
                                                                                  React.createElement("p", { className: "text-[15px] text-charcoal-soft leading-relaxed mb-2" }, "Ritumbhara hosts guests in Jaipur and Alwar, Rajasthan, and near Sariska Tiger Reserve in Alwar district. Today the portfolio is studios, serviced apartments and a villa."),
                                                                                  React.createElement(Link, { href: "/destinations", className: linkClass + " inline-flex items-center min-h-[44px]" }, "Browse destinations")
                                                                                ),
-                                                             React.createElement("section", null,
+                                                             React.createElement("section", { id: "owner-enquiry", className: "scroll-mt-32" },
                                                                                  React.createElement("h2", { className: "text-[1.6rem] leading-tight text-charcoal mb-2" }, "For property owners"),
-                                                                                 React.createElement("p", { className: "text-[15px] text-charcoal-soft leading-relaxed mb-2" }, "Own a villa or other hospitality property in Jaipur, Alwar or near Sariska? Tell us where it is, how many bedrooms it has, and whether it’s ready for guests. In a Franchise-Owned, Company-Operated partnership, you retain ownership while Ritumbhara runs the agreed operations."),
+                                                                                 React.createElement("p", { className: "text-[15px] text-charcoal-soft leading-relaxed mb-2" }, "Own a villa, studio or serviced apartment in Jaipur, Alwar or near Sariska? Share its location, type, bedrooms or units, amenities and whether it is guest-ready or under development. In a Franchise-Owned, Company-Operated partnership, you retain ownership while Ritumbhara runs the agreed operations."),
+                                                                                 React.createElement("p", { className: "text-sm text-charcoal-soft mb-2" }, "Start with an initial fit discussion; no documents or bank details are needed at this stage. Any commercial terms are discussed separately."),
                                                                                  React.createElement("div", { className: "flex flex-wrap gap-x-6" },
-                                                                                                     React.createElement("a", { href: WHATSAPP_BASE_URL + "?text=Hi%20Ritumbhara%2C%20I%E2%80%99d%20like%20to%20discuss%20a%20property%20partnership.%0AProperty%20location%3A%0ABedrooms%3A%0AGuest-ready%20or%20under%20development%3A%0ARef%3A%20WEBSITE-OWNER-ABOUT", className: linkClass + " inline-flex items-center min-h-[44px] font-semibold" }, "Discuss your property on WhatsApp"),
+                                                                                                     React.createElement("a", { href: buildWhatsAppUrl("Hi Ritumbhara, I'd like to discuss a property partnership.\nProperty location:\nProperty type (villa / studio / serviced apartment / other):\nBedrooms or units:\nGuest-ready or expected opening date:\nExisting amenities (if any):", "W-OWNER-ABOUT"), "data-wa-ref": "W-OWNER-ABOUT", "data-wa-cta": "owner-enquiry", target: "_blank", rel: "noopener", className: linkClass + " inline-flex items-center min-h-[44px] font-semibold" }, "Discuss your property on WhatsApp"),
                                                                                                      React.createElement("a", { href: "/partner-onboarding.html", className: linkClass + " inline-flex items-center min-h-[44px]" }, "Already in touch? Start owner onboarding")
                                                                                                    )
                                                                                ),

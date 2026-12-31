@@ -1,6 +1,6 @@
 // Shared server-side checks for website checkout: the stay, dates and live price always come from
 // our config and Hostex, never from the browser.
-import { properties, isPublicProperty, Property } from "@/config/properties.config";
+import { properties, isPublicProperty, type Property } from "@/config/properties.config";
 import { fetchHostexQuote } from "@/lib/hostex";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -24,7 +24,7 @@ export function nightsBetween(a: string, b: string): number {
   return Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86400000);
 }
 
-export async function quoteForCheckout(slug: string, checkIn: string, checkOut: string, adults: number): Promise<{ ok: true; quote: CheckoutQuote } | { ok: false; reason: string }> {
+export async function quoteForCheckout(slug: string, checkIn: string, checkOut: string, adults: number): Promise<{ ok: true; quote: CheckoutQuote } | { ok: false; reason: string; retryable?: true }> {
   const property = properties.find(function (p) { return p.slug === slug; });
   if (property && !isPublicProperty(property)) return { ok: false, reason: "This stay is not offered for new bookings on our website." };
   if (!property || !property.hostexListingId) return { ok: false, reason: "This stay can't be booked online yet." };
@@ -37,11 +37,12 @@ export async function quoteForCheckout(slug: string, checkIn: string, checkOut: 
   try {
     q = await fetchHostexQuote(property.hostexListingId, checkIn, checkOut, adults);
   } catch {
-    return { ok: false, reason: "We couldn't load the live price. Please try again in a minute." };
+    return { ok: false, reason: "We couldn't load the live price. Please try again in a minute.", retryable: true };
   }
-  if (!q.available || !q.totalStr) return { ok: false, reason: "Sorry, this stay is no longer available for these dates." };
+  if (!q.available) return { ok: false, reason: "Sorry, this stay is not available for these dates." };
+  if (!q.totalStr) return { ok: false, reason: "We couldn't load the live price. Please try again in a minute.", retryable: true };
   const total = Number(String(q.totalStr).replace(/[^0-9.]/g, ""));
-  if (!(total > 0)) return { ok: false, reason: "We couldn't load the live price. Please try again in a minute." };
+  if (!Number.isFinite(total) || !(total > 0)) return { ok: false, reason: "We couldn't load the live price. Please try again in a minute.", retryable: true };
   return { ok: true, quote: { property: property, listingId: property.hostexListingId, checkIn: checkIn, checkOut: checkOut, adults: adults, nights: nights, total: total, totalStr: q.totalStr } };
 }
 

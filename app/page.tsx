@@ -60,6 +60,14 @@ return React.createElement("main", null,
                            <ImmersiveHero stops={openDestinations.map(function (d) { return { slug: d.slug, name: d.name }; })}>
                              <div>
                                <CheckAvailabilityWidget variant="hero" />
+                               <div className="px-5 pt-4 text-center">
+                                 <p className="text-sm text-charcoal-soft">Book direct, no OTA fees, and earn <strong className="text-charcoal">10% back in member points</strong> for your next stay.</p>
+                                 <div className="mt-1 flex flex-wrap items-center justify-center gap-x-5">
+                                   <Link href="/member" className="inline-flex items-center min-h-[44px] text-sm font-semibold text-burgundy underline underline-offset-4">Join free as a member</Link>
+                                   <Link href="/new-year-party" className="inline-flex items-center min-h-[44px] text-sm font-semibold text-burgundy underline underline-offset-4">New Year party, 31 December</Link>
+                                   <Link href="/packages" className="inline-flex items-center min-h-[44px] text-sm font-semibold text-burgundy underline underline-offset-4">Stay packages</Link>
+                                 </div>
+                               </div>
                                <div className="px-5 pb-5 text-center">
                                  <a href={buildWhatsAppUrl("Hi, I need help choosing a Ritumbhara stay.", "W-HOME-TRIP-HELP")} data-wa-ref="W-HOME-TRIP-HELP" data-wa-cta="home-trip-help" target="_blank" rel="noopener" className="inline-flex items-center justify-center min-h-[44px] text-sm font-semibold text-burgundy underline underline-offset-4">Not sure where to stay? Ask us on WhatsApp</a>
                                </div>
@@ -79,6 +87,8 @@ return React.createElement("main", null,
                                    <Link href="/stays-in-sariska" className="inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4">Private pool villa near Sariska</Link>
                                    <Link href="/stay-near-jecc-jaipur" className="inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4">Stay near JECC Jaipur for exhibitions</Link>
                                    <Link href="/book" className="inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4">Check dates and book direct</Link>
+                                   <Link href="/member" className="inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4">Members earn 10% back in points</Link>
+                                   <Link href="/packages" className="inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4">New Year and workation packages</Link>
                                  </nav>
                                </Reveal>
                                <Reveal delay={120}><IndiaMap /></Reveal>

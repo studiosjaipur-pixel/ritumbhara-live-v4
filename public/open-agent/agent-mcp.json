@@ -1,0 +1,7 @@
+{
+  "available": false,
+  "front_man": "ritumbhara_booking_assistant",
+  "network": "ritumbhara_booking",
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "reason": "This static bundle calls the public read-only Ritumbhara APIs. The separate MCP endpoint is documented at /agent-api."
+}
