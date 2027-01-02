@@ -5,9 +5,9 @@ import { socialMetadata } from "@/lib/seo";
 import { breadcrumbSchema, pageSchema } from "@/lib/schema";
 import { WHATSAPP_BASE_URL } from "@/lib/whatsapp";
 
-const packagesTitle = "New Year Villa Packages near Sariska & Workation Stays";
+const packagesTitle = "Villa Stays near Sariska & Workation Packages";
 const packagesDescription =
-  "New Year stay packages at Villa 65, a private pool villa near Sariska, plus weekday workation stays in Jaipur and Alwar. Book direct, no OTA fees, earn 10% back in member points.";
+  "Explore stays at Villa 65, a private pool villa near Sariska, plus weekday workation stays in Jaipur and Alwar. Book direct, no OTA fees, earn 10% back in member points.";
 
 export const metadata: Metadata = {
   title: packagesTitle,
@@ -32,43 +32,6 @@ type Pkg = {
   waText: string;
 };
 
-const villaPackages: Pkg[] = [
-  {
-    id: "nye-long-weekend",
-    tag: "Most popular",
-    title: "NYE Long Weekend",
-    stay: "Villa 65 · Sariska",
-    dates: "31 Dec – 2 Jan (2 nights)",
-    guests: "Up to 6 guests",
-    price: "₹1,00,000",
-    priceNote: "for the whole villa, 2 nights",
-    includes: [
-      "Private pool villa, 3 bedrooms, 3 baths",
-      "Bonfire and BBQ dinner on 31 Dec",
-      "Breakfast on 1 and 2 Jan",
-      "Help booking a Sariska jungle safari",
-    ],
-    href: "/properties/villa-65-sariska",
-    waText: "Hi, I'd like to book the NYE Long Weekend package at Villa 65 (31 Dec - 2 Jan).",
-  },
-  {
-    id: "nye-night",
-    tag: "New Year's Eve",
-    title: "NYE Night",
-    stay: "Villa 65 · Sariska",
-    dates: "31 Dec – 1 Jan (1 night)",
-    guests: "Up to 6 guests",
-    price: "₹74,999",
-    priceNote: "for the whole villa, 1 night",
-    includes: [
-      "Private pool villa, 3 bedrooms, 3 baths",
-      "Bonfire and BBQ dinner on 31 Dec",
-      "Breakfast on 1 Jan",
-    ],
-    href: "/properties/villa-65-sariska",
-    waText: "Hi, I'd like to book the NYE Night package at Villa 65 (31 Dec - 1 Jan).",
-  },
-];
 
 const workation: Pkg = {
   id: "workweek",
@@ -150,16 +113,16 @@ export default function PackagesPage() {
       <JsonLd data={pageSchema("WebPage", packagesTitle, "/packages", packagesDescription)} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Packages", path: "/packages" }])} />
       <p className="text-xs uppercase tracking-[0.18em] font-semibold text-burgundy mb-3">
-        Winter 2026 · Book direct
+        Book direct
       </p>
       <h1 className="text-[2.6rem] lg:text-[3.5rem] text-charcoal mb-4">Packages</h1>
       <p className="text-charcoal-soft max-w-2xl mb-12 pb-6 border-b border-line leading-relaxed">
-        New Year at our private pool villa near Sariska, and weekday
-        workations in Jaipur and Alwar. One fixed price, no OTA fees. Book
+        Private pool villa stays near Sariska, and weekday
+        workations in Jaipur and Alwar. No OTA fees. Book
         direct and earn 10% back in member points for your next stay.
       </p>
-      <nav aria-label="Related New Year and member pages" className="-mt-6 mb-12 flex flex-wrap gap-x-6">
-        <Link href="/new-year-party" className="inline-flex items-center min-h-[44px] text-sm font-semibold text-burgundy underline underline-offset-4">Only want the 31 December poolside party?</Link>
+      <nav aria-label="Related stay and member pages" className="-mt-6 mb-12 flex flex-wrap gap-x-6">
+
         <Link href="/member" className="inline-flex items-center min-h-[44px] text-sm font-semibold text-burgundy underline underline-offset-4">Join free, earn 10% back in points</Link>
         <Link href="/journal/sariska-family-villa-weekend" className="inline-flex items-center min-h-[44px] text-sm font-semibold text-burgundy underline underline-offset-4">Planning a Sariska villa weekend</Link>
       </nav>
@@ -171,13 +134,9 @@ export default function PackagesPage() {
           </h2>
           <p className="text-lg text-charcoal-soft max-w-2xl leading-relaxed mb-10">
             A 3-bedroom private pool villa with a garden near Sariska Tiger Reserve, about
-            3.5 hours from Delhi. Sleeps 6. Dates are limited, so reserve early.
+            3.5 hours from Delhi. Sleeps 6. Check your dates for availability and pricing.
           </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8">
-            {villaPackages.map((p) => (
-              <PackageCard key={p.id} p={p} />
-            ))}
-          </div>
+          <Link href="/properties/villa-65-sariska" className="inline-flex items-center min-h-[44px] text-burgundy font-semibold underline underline-offset-4">View Villa 65 and check dates</Link>
         </section>
 
         <section className="mb-16">
